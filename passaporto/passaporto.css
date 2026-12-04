@@ -407,3 +407,9 @@
 .section-passaporto-builder .avviso-box {
     margin: 0 auto 36px;
 }
+.privacy-note a {
+    color: var(--viola);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

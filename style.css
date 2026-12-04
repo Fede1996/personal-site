@@ -1732,3 +1732,90 @@ body::before { opacity: 0.55; }
     .invito-libro { transition: none; }
     .invito-libro:hover { transform: none; }
 }
+
+/* ============ BANNER COOKIE E LINK DEL FOOTER ============ */
+/* Rifiuta e Accetta hanno lo stesso aspetto: rifiutare è facile quanto accettare. */
+.cookie-banner {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9500;
+    max-width: 620px;
+    padding: 20px 22px;
+    background: var(--crema);
+    border: 2px solid var(--viola);
+    border-radius: 15px;
+    box-shadow: var(--ombra);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.cookie-testo {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--inchiostro);
+}
+.cookie-testo a {
+    color: var(--viola);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.cookie-azioni { display: flex; flex-wrap: wrap; gap: 12px; }
+.cookie-btn {
+    flex: 1 1 140px;
+    padding: 12px 20px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--crema);
+    background: var(--viola);
+    border: 2px solid var(--viola);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.cookie-btn:hover { color: var(--viola); background: var(--crema); }
+.cookie-btn:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 2px; }
+footer a,
+footer .footer-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+footer .footer-link {
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+footer a:focus-visible,
+footer .footer-link:focus-visible { outline: 2px solid var(--viola); outline-offset: 3px; }
+
+/* Piè di pagina su due righe: la firma e, sotto, i link. Ogni riga si centra
+   da sola; su telefono la firma va a capo senza lasciare il puntino appeso. */
+footer p { margin: 0; }
+.footer-firma span + span::before { content: "\00a0\2022\00a0"; }
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 26px;
+    margin-top: 14px;
+}
+@media (max-width: 600px) {
+    .footer-firma span { display: block; }
+    .footer-firma span + span::before { content: none; }
+}
+.footer-links a,
+.footer-links .footer-link {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+}

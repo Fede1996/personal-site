@@ -11,7 +11,7 @@ const PIANETI = [
         tema: "Umore e Stress",
         blob: "blob-1",
         lune: [
-            { id: "burnout", nome: "Burnout", icona: "../Asset/thumb/burnout.png", motto: "Non è debolezza: è aver reggito troppo a lungo." },
+            { id: "burnout", nome: "Burnout", icona: "../Asset/thumb/burnout.png", motto: "Non è debolezza: è aver retto troppo a lungo." },
             { id: "stress", nome: "Stress", icona: "../Asset/thumb/stress.png", motto: "Utile a piccole dosi. Logorante quando non si spegne." },
             { id: "distimia", nome: "Distimia", icona: "../Asset/thumb/distimia.png", motto: "Non è il proprio carattere: è una condizione che dura anni." },
             { id: "depressione", nome: "Depressione", icona: "../Asset/thumb/depressione.png", motto: "Non si supera con la forza di volontà." },

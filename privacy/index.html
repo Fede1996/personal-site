@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy e cookie - Una Voce Dal Profondo</title>
+    <meta name="description" content="Quali dati passano da questo sito e cosa ne succede: il passaporto non salva nulla, newsletter e statistiche sono facoltative.">
+    <link rel="icon" type="image/png" href="../Asset/icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="privacy.css">
+</head>
+<body>
+<!-- BOZZA da far rivedere a chi ti segue sul piano legale prima della pubblicazione.
+     Descrive solo ciò che il codice del sito fa davvero: se cambia qualcosa
+     (nuovi strumenti, nuovi servizi esterni), va aggiornata. -->
+
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+    <div class="aurora-bg"></div>
+
+    <header>
+        <div>
+            <img src="../Asset/firme.png" class="logo" alt="Federico Gorrino" width="2397" height="339">
+            <img src="../Asset/firme-mobile.png" class="logo logo-mobile" alt="Federico Gorrino" width="460" height="200">
+        </div>
+        <nav class="desktop-nav" aria-label="Navigazione principale">
+            <a href="#titolare">Titolare</a>
+            <a href="#passaporto">Passaporto</a>
+            <a href="#newsletter">Newsletter</a>
+            <a href="#cookie">Cookie</a>
+            <a href="#diritti">Diritti</a>
+        </nav>
+        <div><a href="../" class="amazon-btn home-btn">HOME</a></div>
+        <button class="hamburger" onclick="toggleMenu()" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <nav class="mobile-menu" id="menu-mobile" aria-label="Menu">
+        <button class="close-btn" onclick="toggleMenu()" aria-label="Chiudi il menu"><span aria-hidden="true">×</span></button>
+        <a href="#titolare">Titolare</a>
+        <a href="#passaporto">Passaporto</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="#cookie">Cookie</a>
+        <a href="#diritti">Diritti</a>
+        <a href="../" class="amazon-btn mobile-home">HOME</a>
+    </nav>
+
+    <main id="contenuto">
+    <section class="section-privacy">
+        <h1 class="section-title">PRIVACY E <span class="title-white">COOKIE</span></h1>
+        <p class="license-text lead">Qui trovi, in modo semplice, quali dati passano da questo sito e cosa ne succede.</p>
+
+        <div class="cosa-trovi-grid privacy-sintesi">
+            <div class="info-card">
+                <h3>Passaporto</h3>
+                <p>Nome e lune restano sul tuo dispositivo. Non salvo nulla.</p>
+                <a href="#passaporto" class="text-link">I dettagli</a>
+            </div>
+            <div class="info-card">
+                <h3>Newsletter</h3>
+                <p>Facoltativa. Puoi cancellarti quando vuoi.</p>
+                <a href="#newsletter" class="text-link">I dettagli</a>
+            </div>
+            <div class="info-card">
+                <h3>Statistiche</h3>
+                <p>Partono solo se accetti, e puoi cambiare idea in ogni momento.</p>
+                <a href="#cookie" class="text-link">I dettagli</a>
+            </div>
+        </div>
+
+        <section class="privacy-blocco" id="titolare">
+            <h2>Chi tratta i tuoi dati</h2>
+            <p>Il titolare del trattamento è Federico Silvio Gorrino. Per qualsiasi richiesta sui tuoi dati puoi scrivere a <a href="mailto:fs.gorrino.pub@gmail.com">fs.gorrino.pub@gmail.com</a>.</p>
+        </section>
+
+        <section class="privacy-blocco" id="passaporto">
+            <h2>Il passaporto: nessun dato salvato</h2>
+            <p>Nome, nome da esploratore e lune che scegli restano nel tuo browser. Il PDF si crea sul tuo dispositivo e si scarica da lì: non li ricevo, non li salvo e non li invio a nessuno.</p>
+            <p>Per scaricarlo non serve registrarsi né lasciare l'email.</p>
+        </section>
+
+        <section class="privacy-blocco" id="newsletter">
+            <h2>Newsletter (facoltativa)</h2>
+            <dl class="privacy-dl">
+                <dt>Cosa raccolgo</dt>
+                <dd>La tua email e la prova del tuo consenso.</dd>
+                <dt>Perché</dt>
+                <dd>Per inviarti novità su libri, storie e nuove lune. La base giuridica è il tuo consenso, che dai spuntando la casella nel modulo.</dd>
+                <dt>Chi la gestisce</dt>
+                <dd>Brevo, il servizio che invia le email per mio conto, secondo <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">la sua informativa</a>.</dd>
+                <dt>Per quanto</dt>
+                <dd>Finché non ti cancelli: puoi farlo in ogni momento dal link in fondo a ogni email o scrivendomi.</dd>
+                <dt>Nel tuo browser</dt>
+                <dd>Per non iscriverti due volte, il browser ricorda in locale le email già iscritte. Restano sul tuo dispositivo e puoi cancellarle dai dati del sito.</dd>
+            </dl>
+            <p>La newsletter è pensata per chi ha almeno 14 anni: sotto i 14 anni serve il consenso di un genitore.</p>
+        </section>
+
+        <section class="privacy-blocco" id="cookie">
+            <h2>Statistiche e cookie</h2>
+            <p>Uso Google Analytics, solo se accetti dal banner, per capire quali pagine vengono lette. Se accetti, Google imposta dei cookie (<code>_ga</code> e <code>_ga_…</code>, che durano fino a due anni) e raccoglie dati di navigazione come pagine viste, tipo di dispositivo e provenienza approssimativa, secondo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">la sua informativa</a>. La base giuridica è il tuo consenso. Se rifiuti, Analytics non viene nemmeno caricato.</p>
+            <p>Puoi cambiare idea quando vuoi: se revochi, il sito smette di inviare dati e cancella i cookie di Analytics che trova sul tuo browser.</p>
+            <p>Oltre a questi, il sito salva nel tuo browser solo due cose che servono a farlo funzionare: la scelta che fai sui cookie e, se ti iscrivi alla newsletter, le email già iscritte (vedi sopra). Non usa altri cookie.</p>
+            <p class="privacy-azione"><button type="button" class="amazon-btn" data-gestisci-cookie>Gestisci le tue preferenze</button></p>
+        </section>
+
+        <section class="privacy-blocco" id="tecnici">
+            <h2>Dati tecnici e servizi esterni</h2>
+            <p>Come ogni sito, chi ospita le pagine registra dati tecnici di accesso, come l'indirizzo IP, per farle funzionare e per sicurezza.</p>
+            <p>Alcune librerie (per esempio le icone e il generatore del PDF) si caricano da servizi esterni come cdnjs: per farlo il tuo browser comunica loro il tuo indirizzo IP.</p>
+            <p>Il sito contiene link ad Amazon, Redbubble, Instagram, Discord e Telegram: se li apri, valgono le loro informative.</p>
+        </section>
+
+        <section class="privacy-blocco" id="diritti">
+            <h2>I tuoi diritti</h2>
+            <p>Puoi chiedermi di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso, opporti al trattamento o riceverli in un formato portabile. Puoi revocare in qualsiasi momento un consenso che hai dato, senza che questo cambi ciò che è avvenuto prima.</p>
+            <p>Se ritieni che i tuoi dati non siano trattati correttamente, puoi presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+        </section>
+
+        <div class="privacy-contatto">
+            <h2>Hai dubbi o vuoi esercitare un diritto?</h2>
+            <p>Scrivimi: bastano poche righe.</p>
+            <a href="mailto:fs.gorrino.pub@gmail.com" class="amazon-btn">Scrivimi</a>
+        </div>
+
+        <p class="privacy-aggiornamento">Ultimo aggiornamento: 4 dicembre 2026.</p>
+    </section>
+    </main>
+
+    <footer>
+        <p class="footer-firma"><span>UNA VOCE DAL PROFONDO</span><span>Federico Gorrino &copy; 2026</span></p>
+        <div class="footer-links">
+            <a href="./">Privacy e cookie</a>
+            <button type="button" class="footer-link" data-gestisci-cookie>Gestisci cookie</button>
+        </div>
+    </footer>
+
+    <button class="back-to-top" type="button" aria-label="Torna su">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+
+    <script src="../site.js" defer></script>
+</body>
+</html>

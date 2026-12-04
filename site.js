@@ -213,8 +213,8 @@
                 msg.textContent = testo;
             }
 
-            // Dice a chi contiene il form (il gate del passaporto) come è
-            // andata, così può procedere o restare dov'è.
+            // Dice a chi contiene il form come è andata (evento brevo:esito),
+            // nel caso una pagina voglia reagire all'iscrizione.
             function notifica(esito, testo) {
                 form.dispatchEvent(new CustomEvent('brevo:esito', {
                     bubbles: true,
@@ -256,7 +256,7 @@
 
             // Nuova iscrizione: serve l'opt-in. È validato qui e non con
             // required sul checkbox, così chi è già iscritto non deve
-            // spuntarlo di nuovo per scaricare il passaporto.
+            // spuntarlo di nuovo.
             const optIn = form.querySelector('input[name="OPT_IN"]');
             if (optIn && !optIn.checked) {
                 const testo = 'Serve il tuo consenso: spunta la casella dell\'informativa per iscriverti.';
@@ -368,4 +368,131 @@
         });
     });
     }
+})();
+
+// ---------- Consenso agli analytics ----------
+// Google Analytics si carica SOLO dopo un "Accetta" esplicito: prima di
+// quel momento non parte nessuna richiesta verso Google e non si imposta
+// nessun cookie. Rifiutare è alla pari di accettare. La scelta si ricorda
+// nel browser (è un dato tecnico, non serve altro consenso) e si cambia da
+// "Gestisci cookie" nel piè di pagina (qualunque elemento con
+// data-gestisci-cookie riapre il banner).
+(function () {
+    'use strict';
+
+    const GA_ID = 'G-GPJ7HE51SH';
+    const CHIAVE = 'uvdp-consenso-analytics'; // 'si' | 'no'
+
+    // Radice del sito, ricavata da dove è caricato site.js (sta in radice):
+    // così il link alla privacy è giusto da qualunque cartella.
+    const questoScript = document.currentScript ||
+        Array.from(document.scripts).find((s) => /site\.js(\?|$)/.test(s.src));
+    const radice = questoScript && questoScript.src
+        ? new URL('./', questoScript.src).href
+        : '/';
+
+    let inMemoria = null; // se localStorage non c'è, almeno per questa visita
+
+    function leggi() {
+        try {
+            const v = localStorage.getItem(CHIAVE);
+            if (v === 'si' || v === 'no') return v;
+            return inMemoria;
+        } catch (e) {
+            return inMemoria;
+        }
+    }
+
+    function salva(v) {
+        inMemoria = v;
+        try { localStorage.setItem(CHIAVE, v); } catch (e) { /* localStorage non disponibile */ }
+    }
+
+    let caricato = false;
+    function caricaAnalytics() {
+        window['ga-disable-' + GA_ID] = false;
+        if (caricato) return;
+        caricato = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', GA_ID);
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+    }
+
+    // Chi revoca: smettiamo di inviare e cancelliamo i cookie di Analytics
+    // che il browser ha già.
+    function fermaAnalytics() {
+        window['ga-disable-' + GA_ID] = true;
+        const nomi = document.cookie.split(';')
+            .map((c) => c.split('=')[0].trim())
+            .filter((n) => n === '_ga' || n.indexOf('_ga_') === 0);
+        const parti = location.hostname.split('.');
+        const domini = [location.hostname];
+        for (let i = 0; i < parti.length - 1; i++) domini.push('.' + parti.slice(i).join('.'));
+        const scaduto = '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        nomi.forEach((n) => {
+            document.cookie = n + scaduto;
+            domini.forEach((d) => { document.cookie = n + scaduto + '; domain=' + d; });
+        });
+    }
+
+    function chiudiBanner(banner, ritorno) {
+        banner.remove();
+        if (ritorno && ritorno.focus) ritorno.focus();
+    }
+
+    function mostraBanner(daElemento) {
+        if (document.querySelector('.cookie-banner')) return;
+
+        const banner = document.createElement('div');
+        banner.className = 'cookie-banner';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Preferenze sui cookie');
+
+        const testo = document.createElement('p');
+        testo.className = 'cookie-testo';
+        testo.appendChild(document.createTextNode(
+            'Uso Google Analytics, solo se accetti, per capire quali pagine vengono lette. ' +
+            'Il passaporto non c\'entra: nome e lune scelte non vengono mai inviati. '));
+        const link = document.createElement('a');
+        link.href = new URL('privacy/', radice).href;
+        link.textContent = 'Privacy e cookie';
+        testo.appendChild(link);
+
+        const azioni = document.createElement('div');
+        azioni.className = 'cookie-azioni';
+        [['no', 'Rifiuta'], ['si', 'Accetta']].forEach(([scelta, etichetta]) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'cookie-btn';
+            b.textContent = etichetta;
+            b.addEventListener('click', () => {
+                salva(scelta);
+                if (scelta === 'si') caricaAnalytics(); else fermaAnalytics();
+                chiudiBanner(banner, daElemento);
+            });
+            azioni.appendChild(b);
+        });
+
+        banner.appendChild(testo);
+        banner.appendChild(azioni);
+        document.body.appendChild(banner);
+        // Se l'ha aperto l'utente dal piè di pagina, la tastiera passa al banner
+        if (daElemento) azioni.querySelector('button').focus();
+    }
+
+    document.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-gestisci-cookie]');
+        if (!t) return;
+        e.preventDefault();
+        mostraBanner(t);
+    });
+
+    const scelta = leggi();
+    if (scelta === 'si') caricaAnalytics();
+    else if (scelta === null) mostraBanner(null);
 })();

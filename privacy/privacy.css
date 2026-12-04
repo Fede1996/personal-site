@@ -1,0 +1,136 @@
+/* Pagina Privacy e cookie. Estende style.css: qui solo il layout della pagina. */
+
+.section-privacy {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(110px, 14vw, 150px) clamp(16px, 5vw, 40px) clamp(50px, 8vw, 90px);
+    text-align: center;
+}
+.section-privacy .section-title { margin-bottom: 22px; }
+.section-privacy .license-text.lead { margin-bottom: 10px; }
+
+/* Sintesi: tre card, come "Da dove partire" nella home */
+.privacy-sintesi { margin: 36px 0 54px; }
+
+/* Blocchi: card crema, ognuna con il suo "pianeta" accanto al titolo */
+.privacy-blocco {
+    --luna: radial-gradient(circle at 35% 30%, #e8c595, #b98c5b 75%);
+    background: rgba(247, 231, 212, 0.92);
+    border-radius: 20px;
+    box-shadow: var(--ombra);
+    padding: clamp(22px, 4vw, 34px);
+    margin: 0 0 22px;
+    text-align: left;
+    scroll-margin-top: calc(var(--header-alto) + var(--aria-ancora));
+}
+.privacy-blocco:nth-of-type(1) { --luna: radial-gradient(circle at 35% 30%, #e8c595, #b98c5b 75%); } /* Mercurio */
+.privacy-blocco:nth-of-type(2) { --luna: radial-gradient(circle at 35% 30%, #ffe27a, #f0a030 75%); } /* Venere */
+.privacy-blocco:nth-of-type(3) { --luna: radial-gradient(circle at 35% 30%, #ff9a73, #b3342a 75%); } /* Marte */
+.privacy-blocco:nth-of-type(4) { --luna: radial-gradient(circle at 35% 30%, #ffc27a, #d9692a 75%); } /* Giove */
+.privacy-blocco:nth-of-type(5) { --luna: radial-gradient(circle at 35% 30%, #a6e1f2, #3a9ec2 75%); } /* Urano */
+.privacy-blocco:nth-of-type(6) { --luna: radial-gradient(circle at 35% 30%, #cbbaf0, #7e63c7 75%); } /* Nettuno */
+
+.privacy-blocco h2,
+.privacy-contatto h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--sans);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--inchiostro);
+    margin-bottom: 16px;
+}
+.privacy-blocco h2::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--luna);
+    box-shadow: 0 3px 10px rgba(33, 21, 51, 0.28);
+}
+.privacy-blocco p,
+.privacy-blocco dd {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.65;
+}
+.privacy-blocco p + p { margin-top: 12px; }
+.privacy-blocco a:not(.amazon-btn),
+.privacy-blocco dd a {
+    color: var(--viola);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.privacy-blocco code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: rgba(96, 43, 160, 0.1);
+    padding: 1px 6px;
+    border-radius: 6px;
+}
+
+/* Elenco a due colonne: etichetta a sinistra, testo a destra */
+.privacy-dl {
+    display: grid;
+    grid-template-columns: minmax(120px, 170px) 1fr;
+    column-gap: 0;
+    margin: 0 0 16px;
+}
+.privacy-dl dt,
+.privacy-dl dd {
+    padding: 14px 0;
+    border-top: 1px solid rgba(96, 43, 160, 0.14);
+}
+.privacy-dl dt:first-of-type,
+.privacy-dl dt:first-of-type + dd { border-top: 0; padding-top: 0; }
+.privacy-dl dt {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--viola);
+    padding: 17px 26px 14px 0;
+}
+.privacy-dl dt:first-of-type { padding-top: 3px; }
+.privacy-dl dd { padding-left: 0; }
+.privacy-dl dd { margin: 0; }
+.privacy-azione { margin-top: 20px; }
+
+/* Invito finale */
+.privacy-contatto {
+    margin: 36px 0 20px;
+    padding: clamp(24px, 4vw, 34px);
+    background: var(--crema);
+    border: 2px solid var(--viola);
+    border-radius: 15px;
+    box-shadow: var(--ombra);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.privacy-contatto h2 { justify-content: center; margin-bottom: 10px; }
+.privacy-contatto p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+}
+.privacy-aggiornamento {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: #5a4778;
+    margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+    .privacy-dl { grid-template-columns: 1fr; }
+    .privacy-dl dt { padding: 14px 0 2px; border-top: 1px solid rgba(96, 43, 160, 0.14); }
+    .privacy-dl dt:first-of-type { padding-top: 0; border-top: 0; }
+    .privacy-dl dd { padding: 0 0 4px; border-top: 0; }
+    .privacy-dl dt:first-of-type + dd { padding-top: 0; }
+}

@@ -6,8 +6,6 @@
 (function () {
     'use strict';
 
-    const GATE_KEY = 'uvdp-passaporto-iscrizione';
-
     const picker = document.getElementById('planet-picker');
     const nomeInput = document.getElementById('nome');
     const soprannomeInput = document.getElementById('soprannome');
@@ -19,7 +17,7 @@
     const avanzamento = document.getElementById('avanzamento');
     const avanzFill = document.getElementById('avanzamento-fill');
     const avanzTesto = document.getElementById('avanzamento-testo');
-    const gate = document.getElementById('newsletter-gate');
+    const invito = document.getElementById('newsletter-invito');
 
     if (!picker || typeof PIANETI === 'undefined') return;
 
@@ -180,16 +178,9 @@
     soprannomeInput.addEventListener('input', update);
     update();
 
-    // ---------- Gate newsletter ----------
-    // Il via libera all'iscrizione: in localStorage se possibile, almeno per
-    // questa sessione se localStorage non è disponibile (es. navigazione
-    // privata di Safari), altrimenti il gate si riaprirebbe all'infinito.
-    let sbloccato = false;
-    function isSubscribed() {
-        if (sbloccato) return true;
-        try { return localStorage.getItem(GATE_KEY) === 'ok'; }
-        catch (e) { return false; }
-    }
+    // ---------- Generazione del PDF ----------
+    // Nessun passaggio obbligato: nome e almeno una luna bastano. La
+    // newsletter è un invito facoltativo che compare dopo il download.
 
     // Messaggio accanto al pulsante di generazione: è l'unico posto dove
     // l'utente guarda quando non succede nulla.
@@ -227,14 +218,6 @@
             return false;
         }
 
-        if (!isSubscribed()) {
-            gate.hidden = false;
-            // Il form del gate è HTML in pagina (non più iframe): si vede
-            // subito, senza assegnare alcun src.
-            gate.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return false;
-        }
-
         if (typeof window.generaPassaportoPDF !== 'function') {
             messaggio('Qualcosa non ha funzionato nel caricamento del generatore: ricarica la pagina e riprova.', 'errore');
             return false;
@@ -259,6 +242,7 @@
             );
             aggiornaAvanzamento('Fatto!', 1, 1);
             messaggio('Fatto! Il passaporto è stato scaricato: controlla la cartella dei download.', 'info');
+            if (invito) invito.hidden = false;
             return true;
         } catch (e) {
             messaggio('Non sono riuscito a generare il PDF' + (e && e.message ? ': ' + e.message : '') + '. Riprova, o ricarica la pagina.', 'errore');
@@ -274,27 +258,4 @@
     }
 
     generaBtn.addEventListener('click', () => { generate(); });
-
-    // Quello che conta è che l'email passi per il form: sia che la mail sia
-    // nuova in lista, sia che sia già iscritta (site.js la riconosce e non
-    // la reinvia), il passaporto si genera lo stesso. Il pulsante "Ho già
-    // fatto l'iscrizione" è sparito: l'iscrizione è l'unico passaggio.
-    gate.addEventListener('brevo:esito', async (e) => {
-        const esito = e.detail && e.detail.esito;
-        if (esito !== 'ok' && esito !== 'gia-iscritto') return;
-
-        sbloccato = true;
-        try { localStorage.setItem(GATE_KEY, 'ok'); } catch (err) { /* localStorage non disponibile */ }
-        // Il via libera è dato: il gate non serve più. Se poi manca il nome
-        // o le lune, è generate() a dirlo con un messaggio chiaro.
-        gate.hidden = true;
-
-        const fatto = await generate();
-        // Col gate chiuso il messaggio del form non si vede più: se la mail
-        // era già in lista lo riscriviamo accanto al pulsante, dove l'utente
-        // guarda per il download.
-        if (fatto && esito === 'gia-iscritto') {
-            messaggio('Utente già iscritto: la tua email era già in lista, non è stata aggiunta di nuovo. Il passaporto è stato scaricato lo stesso.', 'info');
-        }
-    });
 })();

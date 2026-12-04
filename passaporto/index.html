@@ -12,15 +12,6 @@
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="passaporto.css">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GPJ7HE51SH"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-GPJ7HE51SH');
-    </script>
 </head>
 <body>
 
@@ -89,7 +80,7 @@
 
         <div class="avviso-box" role="note">
             <h3>I tuoi dati restano tuoi</h3>
-            <p>Nome, nome da esploratore e lune che scegli non vengono salvati né inviati a nessuno: il passaporto si crea direttamente sul tuo dispositivo e si scarica come PDF. Il sito non conserva nulla di ciò che inserisci qui.</p>
+            <p>Nome, nome da esploratore e lune che scegli non vengono salvati né inviati a nessuno: il passaporto si crea direttamente sul tuo dispositivo e si scarica come PDF, senza registrazione e senza lasciare l'email. Il sito non conserva nulla di ciò che inserisci qui.</p>
         </div>
 
         <form class="passport-form" id="passport-form" novalidate>
@@ -129,13 +120,12 @@
             </div>
         </div>
 
-        <!-- Gate newsletter: appare al click su "Genera il PDF".
-             Il form Brevo è HTML in pagina (non un iframe): si può
-             stilizzare come il resto del sito e non serve più assegnargli
-             il src quando il gate diventa visibile. -->
-        <section class="newsletter-gate" id="newsletter-gate" hidden>
-            <h3 class="gate-title">Un ultimo passaggio</h3>
-            <p class="license-text">Il passaporto è un regalo: per riceverlo, iscriviti alla newsletter di Una Voce Dal Profondo. Bastano pochi secondi, e resterai aggiornato su libri, storie e nuove lune.</p>
+        <!-- Invito alla newsletter: compare DOPO il download e solo se il PDF è
+             stato generato. È facoltativo: il passaporto non dipende da questo
+             modulo. Il form Brevo è HTML in pagina (non un iframe). -->
+        <section class="newsletter-gate" id="newsletter-invito" hidden>
+            <h3 class="gate-title">Se ti va, resta in contatto</h3>
+            <p class="license-text">Il passaporto è già tuo: per scaricarlo non serviva iscriversi. Se vuoi ricevere novità su libri, storie e nuove lune, lascia la tua email. È facoltativo.</p>
 
             <div class="gate-frame-wrap">
                 <form class="brevo-form" method="POST" action="https://0b10e469.sibforms.com/serve/MUIFAJl_86y5tF4SC10YhiesUX0ctmW2isSlOitd4qObFtpvU6CzAvRbgdiul3QjQyUMvSI5teEelmD0wsEr7285X_0qlXNTh09NgWaO2fJUw0v-tIuG_NH-vyuMCIxmR5VO_xuc8Lo5Z0Sn0shgidXCooTWOn-Ovb3QT1RavdSVQN8wDPSTyE_BTtjqu5fPsxY7d1zlTvMR6Ssl">
@@ -158,7 +148,7 @@
                 </p>
             </div>
 
-            <p class="privacy-note">Iscrivendoti alla newsletter accetti di ricevere aggiornamenti da Una Voce Dal Profondo: la tua email viene gestita da Brevo. Nome, nome da esploratore e lune scelte non vengono salvati né inviati: il PDF si crea sul tuo dispositivo.</p>
+            <p class="privacy-note">L'iscrizione è facoltativa e non cambia nulla per il passaporto. La tua email viene gestita da Brevo: i dettagli sono nella <a href="../privacy/">pagina Privacy e cookie</a>. Nome, nome da esploratore e lune scelte non vengono mai salvati né inviati: il PDF si crea sul tuo dispositivo.</p>
         </section>
     </section>
 
@@ -205,7 +195,11 @@
     </main>
 
     <footer>
-        UNA VOCE DAL PROFONDO • Federico Gorrino &copy; 2026
+        <p class="footer-firma"><span>UNA VOCE DAL PROFONDO</span><span>Federico Gorrino &copy; 2026</span></p>
+        <div class="footer-links">
+            <a href="../privacy/">Privacy e cookie</a>
+            <button type="button" class="footer-link" data-gestisci-cookie>Gestisci cookie</button>
+        </div>
     </footer>
 
     <button class="back-to-top" type="button" aria-label="Torna su">
