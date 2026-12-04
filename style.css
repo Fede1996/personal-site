@@ -1488,3 +1488,247 @@ footer {
     70%  { transform: scale(1.18); opacity: 0; }
     100% { transform: scale(1.18); opacity: 0; }
 }
+
+/* ============ DA DOVE PARTIRE, CHI SCRIVE, AVVISO ============ */
+.section-percorsi,
+.section-autore {
+    --pad-top: clamp(45px, 6vw, 75px);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--pad-top) 20px;
+    scroll-margin-top: calc(var(--header-alto) + var(--aria-ancora) - var(--pad-top));
+    text-align: center;
+}
+.cosa-trovi-grid.cosa-trovi-due {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (max-width: 850px) {
+    .cosa-trovi-grid.cosa-trovi-due { grid-template-columns: 1fr; }
+}
+.avviso-box {
+    max-width: 720px;
+    margin: 40px auto 0;
+    padding: 26px 28px;
+    background: var(--crema);
+    border: 2px solid var(--viola);
+    border-radius: 15px;
+    text-align: left;
+}
+.avviso-box h3 {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+.avviso-box p {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+/* Segnaposto da riempire a mano: volutamente impossibile da non vedere */
+.da-compilare {
+    background: #fff1a8;
+    color: #211533;
+    outline: 1px dashed #8a6d00;
+    padding: 0 0.3em;
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-size: 0.85em;
+    font-style: normal;
+}
+.book-info .text-link.avvisami {
+    display: inline-block;
+    margin: 14px 0 0 18px;
+}
+#newsletter { scroll-margin-top: calc(var(--header-alto) + var(--aria-ancora)); }
+
+/* ============ BARRA E MENU: 9 voci ============ */
+/* Con nove voci la barra centrata tocca la firma sotto ~1180px: fra 1001 e
+   1180 passiamo già all'hamburger. Solo nella home (body.pagina-home): le
+   pagine interne hanno meno voci e restano come prima. */
+@media (min-width: 1001px) and (max-width: 1180px) {
+    body.pagina-home { --header-alto: 70px; }
+    body.pagina-home header,
+    body.pagina-home header.scrolled { padding: 20px; }
+    body.pagina-home .desktop-nav { display: none; }
+    body.pagina-home .hamburger { display: flex; }
+}
+/* Menu mobile: nove voci non entrano nei telefoni bassi con 40px di
+   distanza fissa. Spazio che scala con l'altezza dello schermo, area di
+   tocco più ampia e scorrimento se proprio non basta. */
+.mobile-menu {
+    gap: clamp(4px, 1.6vh, 24px);
+    overflow-y: auto;
+    padding: 70px 0 30px;
+}
+.mobile-menu a:not(.mobile-home) {
+    padding: 6px 16px;
+    line-height: 1.3;
+}
+.mobile-menu .close-btn { position: absolute; top: 14px; right: 18px; }
+
+/* ============ LEGGIBILITÀ ============ */
+/* 1. Aurora meno satura al centro. Con 0.8 il viola pieno al centro dello
+      schermo portava il testo scuro sotto 3:1; con 0.55 resta sopra 4.5:1.
+      Per tornare all'effetto originale rimetti 0.8. */
+body::before { opacity: 0.55; }
+
+/* 2. Parole accentate dei titoli (crema): contorno viola pieno, così si
+      leggono su qualunque punto del fondo. */
+.title-white,
+.subtitle-white {
+    text-shadow:
+        -1.5px -1.5px 0 var(--viola), 1.5px -1.5px 0 var(--viola),
+        -1.5px 1.5px 0 var(--viola), 1.5px 1.5px 0 var(--viola),
+        0 -1.5px 0 var(--viola), 0 1.5px 0 var(--viola),
+        -1.5px 0 0 var(--viola), 1.5px 0 0 var(--viola);
+}
+
+/* 3. Dimensioni e interlinea. Instrumental Serif è un carattere stretto:
+      sotto ~1.05rem fatica. Righe massimo ~70 caratteri. */
+.license-text.lead {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    max-width: 44rem;
+    margin-inline: auto;
+}
+.autore-testo .license-text.lead { margin-inline: 0; }
+.license-text.note-lead { font-size: 1.12rem; line-height: 1.6; }
+.license-text.note-lead a {
+    color: var(--inchiostro);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--viola);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+.info-card p { font-size: 1.1rem; line-height: 1.6; }
+.cos-e p { font-size: 1.12rem; }
+.luna-racconto { font-size: 1.12rem; line-height: 1.6; }
+.voce-label { font-size: 0.9rem; }
+.book-info p.desc { font-size: 1.2rem; }
+.book-meta li { font-size: 1.12rem; }
+.sun-badge small { font-size: 0.88rem; opacity: 1; }
+.card-col-num { font-size: 1rem; }
+.card-tagline,
+.moon-chip span { font-size: 1.05rem; }
+.flip-hint { font-size: clamp(0.78rem, 3.3cqw, 0.92rem); opacity: 1; }
+.back-title { font-size: 0.95rem; }
+.review-card .desc-user { font-size: 1.1rem; line-height: 1.5; font-style: normal; }
+.subtitle-user { font-size: 1.05rem; }
+.text-link { font-size: 0.92rem; }
+.support-box p.license-text { font-size: 1.12rem; }
+.support-box p.legal-note,
+.brevo-form p.brevo-decl { font-size: 0.95rem; }
+.brevo-label,
+.brevo-optin { font-size: 1rem; }
+
+/* 4. Testi viola sul fondo aurora (fuori dalle card): inchiostro, perché il
+      viola su viola sparisce al centro dello schermo. */
+
+/* 5. Fronte delle card dei pianeti: il testo piccolo sta sopra il pianeta
+      colorato (diverso per ognuno degli otto). Un alone crema lo stacca dal
+      colore senza cambiare i pianeti. */
+.card-col-num,
+.card-tagline {
+    color: #14091f;
+    text-shadow: 0 0 6px var(--crema), 0 0 3px var(--crema), 0 0 1px var(--crema);
+}
+
+/* Sottotitolo corsivo (tratti sottili): contorno più fine */
+.subtitle-white {
+    text-shadow:
+        -1px -1px 0 var(--viola), 1px -1px 0 var(--viola),
+        -1px 1px 0 var(--viola), 1px 1px 0 var(--viola);
+}
+
+/* ============ CHI SCRIVE: riquadro dell'autore ============ */
+/* Stesso componente di Silen (.book-card): sfondo crema e ombra, così il
+   testo non sta più direttamente sopra l'aurora. Testo a sinistra su
+   desktop (più leggibile in paragrafi lunghi), centrato su mobile. */
+.autore-card { margin-top: 10px; text-align: left; }
+.autore-card .autore-img {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: clamp(190px, 27vw, 300px);
+    height: auto;
+    border-radius: 0;
+}
+.autore-card .book-info { flex: 1 1 320px; }
+.autore-card .autore-taccuino {
+    font-family: var(--serif-it);
+    font-size: 1.3rem;
+    line-height: 1.4;
+    color: var(--viola);
+    border-left: 3px solid var(--viola);
+    padding-left: 14px;
+    margin: 0 0 18px;
+}
+.autore-card .autore-bio { font-size: 1.1rem; line-height: 1.65; margin-bottom: 14px; }
+.autore-card .autore-bio:last-child { margin-bottom: 0; }
+@media (max-width: 850px) {
+    .autore-card { text-align: center; }
+    .autore-card .autore-img { max-width: min(230px, 62vw); }
+    .autore-card .autore-taccuino { border-left: 0; padding-left: 0; }
+}
+
+/* ============ RECENSIONI: invito a lasciarne una ============ */
+/* Stessa card dei libri (.book-card): titolo, frase e, a destra, le due
+   copertine che portano alla pagina Amazon di ciascun volume. */
+.invito-card { flex-wrap: nowrap; justify-content: space-between; text-align: left; }
+.invito-card .book-info { flex: 1 1 auto; }
+.invito-testo { font-size: 1.1rem; line-height: 1.65; }
+.invito-card h3 { font-size: clamp(1.4rem, 3.2vw, 1.9rem); }
+.invito-libri {
+    flex: 0 0 auto;
+    display: flex;
+    gap: clamp(16px, 3vw, 28px);
+}
+.invito-libro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: clamp(112px, 14vw, 140px);
+    text-align: center;
+    text-decoration: none;
+    color: var(--inchiostro);
+    transition: transform 0.25s ease;
+}
+.invito-libro img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: var(--ombra);
+}
+.invito-titolo {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.25;
+}
+.invito-azione {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--viola);
+    border-bottom: 2px solid var(--viola);
+    padding-bottom: 2px;
+}
+.invito-libro:hover { transform: translateY(-4px); }
+.invito-libro:focus-visible { outline: 2px solid var(--viola); outline-offset: 4px; border-radius: 6px; }
+@media (max-width: 850px) {
+    .invito-card { flex-wrap: wrap; text-align: center; }
+    .invito-card .book-info { order: 1; }
+    .invito-libri { order: 2; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .invito-libro { transition: none; }
+    .invito-libro:hover { transform: none; }
+}

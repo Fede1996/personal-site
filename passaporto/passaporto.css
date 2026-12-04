@@ -401,3 +401,9 @@
     .planet-count { margin-left: 0; width: 100%; }
     .moon-choice img { width: 32px; height: 32px; }
 }
+
+/* ============ AVVISO PRIVACY ============ */
+/* .avviso-box è definito in style.css; qui solo lo spazio sotto, prima del form. */
+.section-passaporto-builder .avviso-box {
+    margin: 0 auto 36px;
+}

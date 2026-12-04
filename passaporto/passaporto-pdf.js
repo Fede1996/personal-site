@@ -300,6 +300,7 @@
         doc.setFontSize(9);
         doc.text('Passaporto generato da Una Voce Dal Profondo', W / 2, H - 28, { align: 'center' });
         doc.text('Le schede sono divulgazione: non sostituiscono il parere di un professionista.', W / 2, H - 20, { align: 'center' });
+        doc.text('I dati di questo passaporto non sono stati salvati: è stato creato sul tuo dispositivo.', W / 2, H - 12, { align: 'center' });
     }
 
     // ---------- Orchestrazione ----------
