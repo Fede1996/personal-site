@@ -12,6 +12,69 @@
     <!-- Collegamento al file CSS -->
     <link rel="stylesheet" href="style.css">
 
+    <!-- Vignette: i testi della home in un balloon con il volto del professore.
+         Colori ereditati dal sito: il testo resta del suo colore originale,
+         sfondo e bordo sono ricavati dallo stesso colore. Puoi spostare tutto in style.css. -->
+    <style>
+        .vignetta {
+            /* Inquadratura del volto dentro autore.png: regola questi tre valori */
+            --volto-zoom: 260%;
+            --volto-x: -80%;
+            --volto-y: 1%;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            max-width: 46rem;
+            margin: 1.25rem auto 1.75rem;
+            padding: 1.1rem 1.4rem;
+            box-sizing: border-box;
+            border-radius: 1.4rem;
+            background: rgba(255, 255, 255, 0.07);
+            background: color-mix(in srgb, currentColor 8%, transparent);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-color: color-mix(in srgb, currentColor 32%, transparent);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+        }
+        .volto {
+            position: relative;
+            flex: 0 0 auto;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-color: color-mix(in srgb, currentColor 32%, transparent);
+            background: color-mix(in srgb, currentColor 12%, transparent);
+        }
+        .volto img {
+            position: absolute;
+            width: var(--volto-zoom);
+            height: auto;
+            max-width: none;
+            left: var(--volto-x);
+            top: var(--volto-y);
+        }
+        .balloon {
+            flex: 1 1 auto;
+            min-width: 0;
+            text-align: left;
+        }
+        .vignetta .balloon p,
+        .vignetta .balloon .license-text,
+        .vignetta .balloon .intro {
+            max-width: none;
+            margin: 0 0 0.75em;
+            text-align: left;
+            line-height: 1.6;
+        }
+        .vignetta .balloon p:last-child { margin-bottom: 0; }
+        @media (max-width: 600px) {
+            .vignetta { gap: 0.8rem; padding: 0.9rem 1rem; margin-left: 0.5rem; margin-right: 0.5rem; border-radius: 1.1rem; }
+            .volto { width: 44px; height: 44px; }
+        }
+    </style>
+
 </head>
 <body class="pagina-home">
 
@@ -62,12 +125,22 @@
         <h1>Una Voce<br>Dal Profondo</h1>
         <p class="subtitle">guardarsi, formarsi, <span class="subtitle-white">scoprirsi</span>.</p>
         <div class="vertical-line"></div>
-        <p class="intro">Spiego come funzionano mente, emozioni e neurodivergenza. Poi racconto storie.</p>
+        <div class="vignetta">
+            <span class="volto" aria-hidden="true"><img src="./Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+            <div class="balloon">
+                <p class="intro">Spiego come funzionano mente, emozioni e neurodivergenza. Poi racconto storie.</p>
+            </div>
+        </div>
     </section>
 
     <section class="section-percorsi" id="percorsi">
         <h2 class="section-title">DA DOVE <span class="title-white">PARTIRE</span></h2>
-        <p class="license-text lead">Tre ingressi, a seconda di chi sei. Tutto il sito è divulgazione e narrazione: non è una diagnosi.</p>
+        <div class="vignetta">
+            <span class="volto" aria-hidden="true"><img src="./Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+            <div class="balloon">
+                <p class="license-text lead">Tre ingressi, a seconda di chi sei. Tutto il sito è divulgazione e narrazione: non è una diagnosi.</p>
+            </div>
+        </div>
         <div class="cosa-trovi-grid">
             <div class="info-card">
                 <h3>Sono un genitore</h3>
@@ -81,7 +154,7 @@
             </div>
             <div class="info-card">
                 <h3>Sono una ragazza o un ragazzo</h3>
-                <p>Vuoi sapere se il tuo modo di funzionare ha un nome? Ogni scheda prova a spiegarlo, e il passaporto ti fa raccogliere quelle che ti riguardano.</p>
+                <p>Vuoi capire come funziona la mente, la tua e quella di chi ti sta vicino? Ogni scheda prova a spiegarlo, e il passaporto ti aiuta a mettere in ordine le domande da portare a un adulto di cui ti fidi.</p>
                 <a href="#collezioni" class="text-link">Esplora le schede</a>
             </div>
         </div>
@@ -89,7 +162,12 @@
 
     <section class="section-cosa-trovi" id="progetto">
         <h2 class="section-title">IL MIO <span class="title-white">PROGETTO</span></h2>
-        <p class="license-text lead">Due cose, dette chiaramente: divulgare la psicologia e raccontarla in storie. Le schede servono alla prima, i libri alla seconda. Nessuna delle due nasconde l'altra. Il sito si legge in tre mosse:</p>
+        <div class="vignetta">
+            <span class="volto" aria-hidden="true"><img src="./Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+            <div class="balloon">
+                <p class="license-text lead">Due cose, dette chiaramente: divulgare la psicologia e raccontarla in storie. Le schede servono alla prima, i libri alla seconda. Nessuna delle due nasconde l'altra. Il sito si legge in tre mosse:</p>
+            </div>
+        </div>
         <div class="cosa-trovi-grid">
             <div class="info-card">
                 <h3>Silen</h3>
@@ -98,7 +176,7 @@
             </div>
             <div class="info-card">
                 <h3>Le collezioni</h3>
-                <p>Quarantotto schede, una per ogni tema: disturbi, neurodivergenze e differenze individuali. È la parte di divulgazione del progetto. Due voci per scheda: <strong>Cos'è</strong> spiega, <strong>La luna racconta</strong> dice cosa può aiutare. Non è una diagnosi.</p>
+                <p>Quarantotto schede, una per ogni tema: differenze individuali, neurodivergenze, disturbi e malattie neurologiche. Alcune aiutano a capire se stessi, altre a capire chi ci sta vicino. È la parte di divulgazione del progetto. Due voci per scheda: <strong>Cos'è</strong> spiega, <strong>La luna racconta</strong> dice cosa può aiutare. Non è una diagnosi.</p>
                 <a href="#collezioni" class="text-link">Esplora le collezioni</a>
             </div>
             <div class="info-card">
@@ -107,7 +185,12 @@
                 <a href="#libri" class="text-link">Scopri i libri</a>
             </div>
         </div>
-        <p class="license-text note-lead">È un progetto di consapevolezza: attivismo visivo, empatia culturale. Non sostituisce un testo scientifico né un professionista — fa una cosa che nessuno dei due fa: far sentire a chi legge che il proprio modo di funzionare ha un nome. Chi scrive e come sono fatte le schede: <a href="#autore">qui</a>.</p>
+        <div class="vignetta">
+            <span class="volto" aria-hidden="true"><img src="./Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+            <div class="balloon">
+                <p class="license-text note-lead">È un progetto di consapevolezza: attivismo visivo, empatia culturale. Non sostituisce un testo scientifico né un professionista — fa una cosa che nessuno dei due fa: dare parole semplici per capire come funziona la mente, la propria e quella degli altri. Chi scrive e come sono fatte le schede: <a href="#autore">qui</a>.</p>
+            </div>
+        </div>
     </section>
 
     <section class="section-autore" id="autore">
@@ -136,7 +219,7 @@
         </div>-->
         <div class="avviso-box" role="note">
             <h3>Se ti riconosci in una scheda</h3>
-            <p>Riconoscersi non vuol dire avere una diagnosi. Per capire cosa ti succede parla con uno psicologo, un neuropsichiatra o il tuo medico. Se stai male in questo momento o temi per la tua sicurezza, chiama il 112.</p>
+            <p>Riconoscersi non vuol dire avere una diagnosi. Per capire cosa ti succede parla con uno psicologo, un neuropsichiatra o il tuo medico. Se stai male in questo momento o temi per la tua sicurezza, chiama il 112. Se hai meno di 18 anni puoi chiamare anche Telefono Azzurro al 19696.</p>
         </div>
     </section>
 
@@ -159,9 +242,15 @@
     <section class="section-cards">
         <div class="desc-section-box">
             <h2 class="section-title" id="collezioni">LE <span class="title-white">OTTO</span> COLLEZIONI</h2>
-            <p class="license-text lead">Otto collezioni, una per pianeta: quarantotto schede che spiegano una condizione e dicono cosa può aiutare.</p>
-            <p class="license-text note-lead"><strong>Come funziona:</strong> passa il mouse, tocca o premi Invio su un pianeta per vedere i temi. Clicca un tema per aprirne la scheda, oppure apri tutta la collezione.</p>
-            <p class="license-text note-lead">I pianeti sono una mappa, non un oroscopo. L'universo qui è cartografia della mente: ogni pianeta raccoglie un tema, ogni luna una condizione precisa.</p>
+            <div class="vignetta">
+                <span class="volto" aria-hidden="true"><img src="./Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+                <div class="balloon">
+                    <p class="license-text lead">Otto collezioni, una per pianeta: quarantotto schede che spiegano una condizione e dicono cosa può aiutare.</p>
+                    <p class="license-text note-lead"><strong>Come funziona:</strong> passa il mouse, tocca o premi Invio su un pianeta per vedere i temi. Clicca un tema per aprirne la scheda, oppure apri tutta la collezione.</p>
+                    <p class="license-text note-lead">I pianeti sono una mappa, non un oroscopo. L'universo qui è cartografia della mente: ogni pianeta raccoglie un tema, ogni luna una condizione precisa.</p>
+                    <p class="license-text note-lead">Non tutte le lune sono uguali: alcune descrivono tratti che molte persone condividono, altre disturbi o malattie che solo un professionista può riconoscere.</p>
+                </div>
+            </div>
         </div>
         <div class="grid-container">
             <div class="flip-card">
@@ -468,9 +557,14 @@
     <section class="section-books">
         <div class="desc-section-box">
             <h2 class="section-title" id="libri">I <span class="title-white">TRE</span> VOLUMI</h2>
-            <p class="license-text lead">Se le collezioni spiegano, i libri raccontano: è la parte narrativa del progetto. Due volumi sono già su Amazon, il terzo arriva nel 2027. Un tema per volume: speranza, verità, equilibrio.</p>
-            <p class="license-text note-lead"><strong>Come funziona:</strong> ogni volume ha un tempo atmosferico che lo raccomanda — pioggia, nebbia, sereno. Guarda com'è il cielo oggi e scopri quale tema ti accompagna.</p>
-            <p class="license-text note-lead">Ogni libro ha due voci: <strong>Perché questo tema</strong>, che spiega il legame fra il tempo e il tema, e <strong>Il libro racconta</strong>, che dice di cosa parla il volume.</p>
+            <div class="vignetta">
+                <span class="volto" aria-hidden="true"><img src="./Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+                <div class="balloon">
+                    <p class="license-text lead">Se le collezioni spiegano, i libri raccontano: è la parte narrativa del progetto. Due volumi sono già su Amazon, il terzo arriva nel 2027. Un tema per volume: speranza, verità, equilibrio.</p>
+                    <p class="license-text note-lead"><strong>Come funziona:</strong> ogni volume ha un tempo atmosferico che lo raccomanda — pioggia, nebbia, sereno. Guarda com'è il cielo oggi e scopri quale tema ti accompagna.</p>
+                    <p class="license-text note-lead">Ogni libro ha due voci: <strong>Perché questo tema</strong>, che spiega il legame fra il tempo e il tema, e <strong>Il libro racconta</strong>, che dice di cosa parla il volume.</p>
+                </div>
+            </div>
         </div>
 
         <div class="book-card" id="sogni-di-liberta">
@@ -579,7 +673,12 @@
 
     <section class="section-community" id="esploratori">
         <h2 class="section-title">COSA DICONO GLI <span class="title-white">ESPLORATORI</span></h2>
-        <p class="license-text lead community-lead">Recensioni di chi ha letto i libri della collana.</p>
+        <div class="vignetta">
+            <span class="volto" aria-hidden="true"><img src="./Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+            <div class="balloon">
+                <p class="license-text lead community-lead">Recensioni di chi ha letto i libri della collana.</p>
+            </div>
+        </div>
         <div class="community-grid">
             <div class="review-card">
                 <img src="./Asset/user/roberto.jpg" alt="Roberto" width="218" height="275">
@@ -625,7 +724,13 @@
 
     <section class="section-passaporto" id="passaporto">
         <h2 class="section-title">IL TUO <span class="title-white">PASSAPORTO</span> NEURODIVERGENTE</h2>
-        <p class="license-text lead community-lead">Scegli le condizioni che ti riguardano fra le quarantotto disponibili, dagli un nome e un nomignolo, e scarica un PDF con le tue scelte.</p>
+        <div class="vignetta">
+            <span class="volto" aria-hidden="true"><img src="./Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+            <div class="balloon">
+                <p class="license-text lead community-lead">Scegli fra le quarantotto lune quelle che vuoi esplorare, dagli un nome e un nomignolo, e scarica un PDF con le tue scelte.</p>
+                <p class="license-text note-lead">Non è un certificato e non è una diagnosi: è un modo per mettere in ordine le tue domande e portarle a un adulto di cui ti fidi.</p>
+            </div>
+        </div>
         <div class="btn-group">
             <a href="passaporto/" class="amazon-btn">Crea il tuo passaporto</a>
         </div>
@@ -634,7 +739,12 @@
     <section class="section-support" id="contatti">
         <div class="support-box">
             <h2 class="section-title">INFORMAZIONI E LICENZE</h2>
-            <p class="license-text">Una Voce Dal Profondo è un progetto di divulgazione psicologica e narrazione. Le opere sono tutelate da diritto d'autore: i libri escono su Amazon e le illustrazioni sono riprodotte su oggetti da Redbubble — entrambe le piattaforme gestiscono la vendita e mi corrispondono le royalties. Per collaborazioni, richieste professionali o licenze:</p>
+            <div class="vignetta">
+                <span class="volto" aria-hidden="true"><img src="./Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+                <div class="balloon">
+                    <p class="license-text">Una Voce Dal Profondo è un progetto di divulgazione psicologica e narrazione. Le opere sono tutelate da diritto d'autore: i libri escono su Amazon e le illustrazioni sono riprodotte su oggetti da Redbubble — entrambe le piattaforme gestiscono la vendita e mi corrispondono le royalties. Per collaborazioni, richieste professionali o licenze:</p>
+                </div>
+            </div>
 
             <div class="btn-group">
                 <a href="mailto:fs.gorrino.pub@gmail.com" class="amazon-btn">Email</a>
