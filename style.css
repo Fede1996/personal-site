@@ -1632,11 +1632,12 @@ body::before { opacity: 0.55; }
 
 /* 5. Fronte delle card dei pianeti: il testo piccolo sta sopra il pianeta
       colorato (diverso per ognuno degli otto). Un alone crema lo stacca dal
-      colore senza cambiare i pianeti. */
+      colore senza cambiare i pianeti. Alone volutamente sottile: prima
+      era 6px + 3px + 1px e faceva un contorno marcato attorno alle parole. */
 .card-col-num,
 .card-tagline {
     color: #14091f;
-    text-shadow: 0 0 6px var(--crema), 0 0 3px var(--crema), 0 0 1px var(--crema);
+    text-shadow: 0 0 2px rgba(247, 231, 212, 0.7), 0 0 1px rgba(247, 231, 212, 0.9);
 }
 
 /* Sottotitolo corsivo (tratti sottili): contorno più fine */
@@ -1818,4 +1819,73 @@ footer p { margin: 0; }
     font: inherit;
     letter-spacing: inherit;
     text-transform: inherit;
+}
+
+/* ============ VIGNETTE ============ */
+/* I testi liberi della home sono detti dal cartografo: un balloon color
+   crema con il bordo viola (come .avviso-box), l'ombra del sito e il volto
+   dell'autore dentro, centrato in verticale rispetto al testo. Stanno in fondo al file apposta: devono vincere su
+   .license-text.lead, .note-lead e .hero p.intro definiti più sopra. */
+.vignetta {
+    /* Inquadratura del volto dentro autore.png (415x1000): se nel tondo
+       non c'è solo la faccia, regola questi tre valori */
+    --volto-zoom: 260%;
+    --volto-x: -80%;
+    --volto-y: 1%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    /* width: i genitori .hero e .desc-section-box sono flex centrati e
+       senza larghezza il balloon si stringerebbe sul testo */
+    width: 100%;
+    max-width: 46rem;
+    margin: 18px auto 28px;
+    padding: 22px 26px;
+    background: var(--crema);
+    border: 2px solid var(--viola);
+    border-radius: 20px;
+    box-shadow: var(--ombra);
+    text-align: left;
+}
+.volto {
+    position: relative;
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--viola);
+    background: var(--crema);
+}
+.volto img {
+    position: absolute;
+    width: var(--volto-zoom);
+    max-width: none;
+    height: auto;
+    left: var(--volto-x);
+    top: var(--volto-y);
+}
+.balloon {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.vignetta .balloon p,
+.vignetta .balloon .license-text,
+.vignetta .balloon .intro {
+    max-width: none;
+    width: auto;
+    margin: 0 0 0.75em;
+    text-align: left;
+}
+.vignetta .balloon p:last-child { margin-bottom: 0; }
+/* La hero ha già la sua aria fra linee e testo */
+.hero .vignetta { margin-top: 0; margin-bottom: 16px; }
+@media (max-width: 560px) {
+    .vignetta {
+        gap: 12px;
+        padding: 18px 18px;
+        border-radius: 15px;
+    }
+    .volto { width: 48px; height: 48px; }
 }
