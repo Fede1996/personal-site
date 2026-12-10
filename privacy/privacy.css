@@ -12,9 +12,8 @@
 /* Sintesi: tre card, come "Da dove partire" nella home */
 .privacy-sintesi { margin: 36px 0 54px; }
 
-/* Blocchi: card crema, ognuna con il suo "pianeta" accanto al titolo */
+/* Blocchi: card crema, ognuna con il suo strumento dell'esploratore (vedi STRUMENTI) */
 .privacy-blocco {
-    --luna: radial-gradient(circle at 35% 30%, #e8c595, #b98c5b 75%);
     background: rgba(247, 231, 212, 0.92);
     border-radius: 20px;
     box-shadow: var(--ombra);
@@ -23,12 +22,6 @@
     text-align: left;
     scroll-margin-top: calc(var(--header-alto) + var(--aria-ancora));
 }
-.privacy-blocco:nth-of-type(1) { --luna: radial-gradient(circle at 35% 30%, #e8c595, #b98c5b 75%); } /* Mercurio */
-.privacy-blocco:nth-of-type(2) { --luna: radial-gradient(circle at 35% 30%, #ffe27a, #f0a030 75%); } /* Venere */
-.privacy-blocco:nth-of-type(3) { --luna: radial-gradient(circle at 35% 30%, #ff9a73, #b3342a 75%); } /* Marte */
-.privacy-blocco:nth-of-type(4) { --luna: radial-gradient(circle at 35% 30%, #ffc27a, #d9692a 75%); } /* Giove */
-.privacy-blocco:nth-of-type(5) { --luna: radial-gradient(circle at 35% 30%, #a6e1f2, #3a9ec2 75%); } /* Urano */
-.privacy-blocco:nth-of-type(6) { --luna: radial-gradient(circle at 35% 30%, #cbbaf0, #7e63c7 75%); } /* Nettuno */
 
 .privacy-blocco h2,
 .privacy-contatto h2 {
@@ -41,15 +34,6 @@
     letter-spacing: 2px;
     color: var(--inchiostro);
     margin-bottom: 16px;
-}
-.privacy-blocco h2::before {
-    content: "";
-    flex: 0 0 auto;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--luna);
-    box-shadow: 0 3px 10px rgba(33, 21, 51, 0.28);
 }
 .privacy-blocco p,
 .privacy-blocco dd {
@@ -100,6 +84,39 @@
 .privacy-dl dd { padding-left: 0; }
 .privacy-dl dd { margin: 0; }
 .privacy-azione { margin-top: 20px; }
+
+/* ============ STRUMENTI ============
+   Le schede hanno i pianeti, i libri il tempo atmosferico: i punti della
+   privacy hanno uno strumento dello zaino dell'esploratore. Stesso disegno
+   del badge meteo dei libri (.meteo-icon, viola, tratto 2.4) e stessa
+   coppia nome in serif + tema in maiuscoletto, ma allineato a sinistra. */
+.strumento {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--viola);
+    line-height: 1.15;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(96, 43, 160, 0.14);
+}
+.strumento-testo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.strumento-nome {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+}
+.strumento small {
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
 
 /* Invito finale */
 .privacy-contatto {
