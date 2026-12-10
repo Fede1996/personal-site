@@ -1889,3 +1889,21 @@ footer p { margin: 0; }
     }
     .volto { width: 48px; height: 48px; }
 }
+
+/* ============ SCHEDA LUNA: TERZA VOCE ============
+   "Prima di darti questo nome" distingue la condizione da un'esperienza
+   che capita a tutti. Stessa famiglia di .cos-e (etichetta viola, testo
+   sans, filo a sinistra) ma senza fondo e con il filo tratteggiato: si
+   capisce che è una nota di cautela, non una terza spiegazione. */
+.prima-del-nome {
+    border-left: 3px dashed var(--viola);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 18px;
+    margin-top: 20px;
+    text-align: left;
+}
+.prima-del-nome p {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
