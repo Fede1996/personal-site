@@ -1907,3 +1907,95 @@ footer p { margin: 0; }
     font-size: 1.05rem;
     line-height: 1.6;
 }
+
+/* ============ SCHEDARIO DELLE LUNE ============
+   schede.js raccoglie le voci di ogni scheda in una cartella con le
+   linguette: se ne vede una alla volta. Senza JavaScript queste regole
+   non si applicano e le voci restano una sotto l'altra. */
+.schedario {
+    margin: 6px 0 20px;
+    text-align: left;
+}
+.schedario-linguette {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 2px;
+    position: relative;
+    z-index: 1;
+}
+.schedario-linguette::-webkit-scrollbar { display: none; }
+.schedario-linguetta {
+    flex: 0 0 auto;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--inchiostro);
+    background: rgba(96, 43, 160, 0.08);
+    border: 2px solid rgba(96, 43, 160, 0.35);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    padding: 9px 14px 8px;
+    margin-bottom: -2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+}
+.schedario-linguetta:hover { background: rgba(96, 43, 160, 0.15); }
+.schedario-linguetta[aria-selected="true"] {
+    color: var(--viola);
+    background: var(--crema);
+    border-color: var(--viola);
+    padding-bottom: 10px;
+}
+.schedario-linguetta:focus-visible {
+    outline: 3px solid var(--viola);
+    outline-offset: 2px;
+}
+.schedario-cartella {
+    background: var(--crema);
+    border: 2px solid var(--viola);
+    border-radius: 0 15px 15px 15px;
+    box-shadow: var(--ombra);
+    padding: 18px 20px;
+}
+/* Dentro la cartella le voci perdono il loro riquadro: la cornice è una sola */
+.schedario .schedario-pannello {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+.schedario .schedario-pannello .voce-label { display: none; }
+.schedario .schedario-pannello:focus-visible {
+    outline: 3px solid var(--viola);
+    outline-offset: 6px;
+    border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .schedario-linguetta { transition: none; }
+}
+@media (max-width: 560px) {
+    /* Su telefono tutte le linguette restano visibili: si dividono la
+       larghezza e il testo va a capo, invece di scorrere fuori schermo */
+    .schedario-linguette { gap: 4px; overflow: visible; padding: 0; }
+    .schedario-linguetta {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
+        font-size: 0.64rem;
+        letter-spacing: 0.2px;
+        overflow-wrap: anywhere;
+        padding: 8px 4px 7px;
+        border-radius: 10px 10px 0 0;
+    }
+    .schedario-linguetta[aria-selected="true"] { padding-bottom: 9px; }
+    .schedario-cartella { padding: 16px; border-radius: 0 12px 12px 12px; }
+}
