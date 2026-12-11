@@ -40,6 +40,7 @@
         var cartella = document.createElement('div');
         cartella.className = 'schedario-cartella';
 
+        info.classList.add('ha-schedario');
         info.insertBefore(schedario, voci[0]);
         schedario.appendChild(barra);
         schedario.appendChild(cartella);

@@ -1916,32 +1916,36 @@ footer p { margin: 0; }
     margin: 6px 0 20px;
     text-align: left;
 }
+/* La scheda è un flex con wrap (copertina | testo): senza min-width: 0 il
+   testo non potrebbe restringersi e la card andrebbe a capo, con la
+   copertina sopra. Lo mette schede.js sul .book-info che contiene lo schedario. */
+.book-info.ha-schedario { min-width: 0; }
 .schedario-linguette {
     display: flex;
     gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
     padding: 0 2px;
     position: relative;
     z-index: 1;
 }
-.schedario-linguette::-webkit-scrollbar { display: none; }
 .schedario-linguetta {
-    flex: 0 0 auto;
+    flex: 1 1 0;
+    min-width: 0;
     font-family: var(--sans);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
+    line-height: 1.25;
     text-transform: uppercase;
+    text-align: center;
+    overflow-wrap: anywhere;
     color: var(--inchiostro);
     background: rgba(96, 43, 160, 0.08);
     border: 2px solid rgba(96, 43, 160, 0.35);
     border-bottom: 0;
     border-radius: 12px 12px 0 0;
-    padding: 9px 14px 8px;
+    padding: 9px 8px 8px;
     margin-bottom: -2px;
     cursor: pointer;
-    white-space: nowrap;
     transition: background 0.2s, color 0.2s;
 }
 .schedario-linguetta:hover { background: rgba(96, 43, 160, 0.15); }
@@ -1981,18 +1985,10 @@ footer p { margin: 0; }
     .schedario-linguetta { transition: none; }
 }
 @media (max-width: 560px) {
-    /* Su telefono tutte le linguette restano visibili: si dividono la
-       larghezza e il testo va a capo, invece di scorrere fuori schermo */
-    .schedario-linguette { gap: 4px; overflow: visible; padding: 0; }
+    .schedario-linguette { gap: 4px; padding: 0; }
     .schedario-linguetta {
-        flex: 1 1 0;
-        min-width: 0;
-        white-space: normal;
-        text-align: center;
-        line-height: 1.25;
         font-size: 0.64rem;
         letter-spacing: 0.2px;
-        overflow-wrap: anywhere;
         padding: 8px 4px 7px;
         border-radius: 10px 10px 0 0;
     }
