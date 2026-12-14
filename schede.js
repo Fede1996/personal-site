@@ -11,6 +11,15 @@
     var SELETTORE_VOCI = ':scope > .cos-e, :scope > .luna-racconto, :scope > .prima-del-nome';
     var contatore = 0;
 
+    // Versione corta del nome della linguetta, per telefono o per le schede
+    // con cinque voci (l'epilessia): il nome intero resta per i lettori di schermo.
+    var BREVI = {
+        "La luna racconta": "Racconto",
+        "Prima di darti questa etichetta": "Etichetta",
+        "Se pensi a qualcuno che conosci": "Chi conosci",
+        "Se assisti a una crisi": "Crisi"
+    };
+
     function attiva(linguette, pannelli, indice, spostaFocus) {
         linguette.forEach(function (tab, i) {
             var scelto = i === indice;
@@ -30,7 +39,7 @@
         var n = ++contatore;
 
         var schedario = document.createElement('div');
-        schedario.className = 'schedario';
+        schedario.className = 'schedario' + (voci.length > 4 ? ' schedario-corte' : '');
 
         var barra = document.createElement('div');
         barra.className = 'schedario-linguette';
@@ -56,7 +65,17 @@
             tab.type = 'button';
             tab.className = 'schedario-linguetta';
             tab.id = idTab;
-            tab.textContent = testo;
+            tab.setAttribute('aria-label', testo);
+            var lungo = document.createElement('span');
+            lungo.className = 'lungo';
+            lungo.textContent = testo;
+            var breve = document.createElement('span');
+            breve.className = 'breve';
+            breve.setAttribute('aria-hidden', 'true');
+            breve.textContent = BREVI[testo] || testo;
+            lungo.setAttribute('aria-hidden', 'true');
+            tab.appendChild(lungo);
+            tab.appendChild(breve);
             tab.setAttribute('role', 'tab');
             barra.appendChild(tab);
             linguette.push(tab);

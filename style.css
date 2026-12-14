@@ -1995,3 +1995,89 @@ footer p { margin: 0; }
     .schedario-linguetta[aria-selected="true"] { padding-bottom: 9px; }
     .schedario-cartella { padding: 16px; border-radius: 0 12px 12px 12px; }
 }
+
+/* ============ PAGINA TEAM ============ */
+/* Pagina a sé (team/index.html): stessa aria sotto l'header della pagina
+   Privacy. La scheda di Federico è la stessa .autore-card della home. */
+.pagina-team {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: clamp(110px, 14vw, 150px) clamp(16px, 5vw, 40px) clamp(40px, 6vw, 70px);
+    text-align: center;
+}
+.pagina-team .section-title { margin-bottom: 22px; }
+.team-collaboratori {
+    margin-top: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* Titolo e scheda al centro, larghi quanto serve e non quanto la pagina */
+.team-collaboratori .section-title {
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+.team-card {
+    width: 100%;
+    max-width: 560px;
+    margin: 4px auto 0;
+    align-items: center;
+    text-align: center;
+}
+.team-card p { font-size: 1.1rem; line-height: 1.65; }
+.team-card p + p { margin-top: 12px; }
+
+/* Riquadri di avviso con più paragrafi (es. "Se pensi che riguardi te…") */
+.avviso-box p + p { margin-top: 12px; }
+
+/* Nome corto delle linguette: su telefono e nelle schede con cinque voci */
+.schedario-linguetta .breve { display: none; }
+.schedario-corte .schedario-linguetta .lungo { display: none; }
+.schedario-corte .schedario-linguetta .breve { display: inline; }
+@media (max-width: 560px) {
+    .schedario-linguetta .lungo { display: none; }
+    .schedario-linguetta .breve { display: inline; }
+}
+
+/* Cinque linguette nella colonna del testo: più strette, senza spezzare le parole */
+.schedario-corte .schedario-linguette { gap: 4px; }
+.schedario-corte .schedario-linguetta {
+    font-size: 0.66rem;
+    letter-spacing: 0.2px;
+    padding: 9px 3px 8px;
+    overflow-wrap: normal;
+}
+
+/* Cinque linguette su telefono: due righe di pastiglie, perché in una riga sola
+   i nomi si toccano. La cartella sotto torna a bordi tondi su tutti gli angoli. */
+@media (max-width: 560px) {
+    .schedario-corte .schedario-linguette { flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .schedario-corte .schedario-linguetta {
+        flex: 1 1 28%;
+        font-size: 0.7rem;
+        letter-spacing: 0.5px;
+        padding: 8px 6px;
+        margin-bottom: 0;
+        border-bottom: 2px solid rgba(96, 43, 160, 0.35);
+        border-radius: 10px;
+    }
+    .schedario-corte .schedario-linguetta[aria-selected="true"] {
+        border-color: var(--viola);
+        padding-bottom: 8px;
+    }
+    .schedario-corte .schedario-cartella { border-radius: 12px; }
+}
+
+/* Quattro linguette su telefono: nomi corti senza spezzare le parole */
+@media (max-width: 560px) {
+    .schedario:not(.schedario-corte) .schedario-linguetta {
+        font-size: 0.62rem;
+        letter-spacing: 0;
+        padding: 8px 2px 7px;
+        overflow-wrap: normal;
+    }
+    .schedario:not(.schedario-corte) .schedario-linguetta[aria-selected="true"] { padding-bottom: 9px; }
+}
