@@ -2281,3 +2281,18 @@ footer p { margin: 0; }
 .g-tratteggio { stroke-dasharray: 5 4; }
 .g-nofill { fill: none; }
 .grafico-secondo { margin-top: 14px; max-width: 340px; margin-left: auto; margin-right: auto; }
+
+/* Mappa delle sei lune (nomi cliccabili) e ponti fra i pianeti */
+.g-chip { fill: rgba(255, 255, 255, 0.6); stroke: var(--viola); stroke-width: 1.5; cursor: pointer; transition: fill 0.2s; }
+a:hover > .g-chip, a:focus-visible > .g-chip { fill: rgba(96, 43, 160, 0.18); }
+.schema-mini figcaption a { color: inherit; text-decoration: none; }
+.schema-mini figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ponti-lista { text-align: left; }
+.ponti-lista p {
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    line-height: 1.6;
+}
+.ponti-lista p + p { margin-top: 14px; }
+.ponti-lista strong { font-family: var(--sans); font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--viola); }
+.ponti-lista a { color: var(--viola); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
