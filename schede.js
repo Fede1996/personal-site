@@ -8,7 +8,7 @@
 (function () {
     'use strict';
 
-    var SELETTORE_VOCI = ':scope > .cos-e, :scope > .luna-racconto, :scope > .prima-del-nome';
+    var SELETTORE_VOCI = ':scope > .cos-e, :scope > .luna-racconto, :scope > .prima-del-nome, :scope > .tratti-luna, :scope > .grafico-luna';
     var contatore = 0;
 
     // Versione corta del nome della linguetta, per telefono o per le schede
@@ -17,7 +17,14 @@
         "La luna racconta": "Racconto",
         "Prima di darti questa etichetta": "Etichetta",
         "Se pensi a qualcuno che conosci": "Chi conosci",
-        "Se assisti a una crisi": "Crisi"
+        "Se assisti a una crisi": "Crisi",
+        "I tratti": "Tratti",
+        "Il viaggio": "Viaggio",
+        "I passaggi": "Passaggi",
+        "La mappa": "Mappa",
+        "Il profilo": "Profilo",
+        "Come procede": "Procede",
+        "Il circolo": "Circolo"
     };
 
     function attiva(linguette, pannelli, indice, spostaFocus) {
