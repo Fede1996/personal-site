@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aiuto - Una Voce Dal Profondo</title>
+    <meta name="description" content="Se hai bisogno di aiuto: tutti i numeri utili in un posto solo, e a chi rivolgersi quando non è un'emergenza.">
+    <link rel="icon" type="image/png" href="../Asset/icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+    <div class="aurora-bg"></div>
+
+    <header>
+        <div>
+            <img src="../Asset/firme.png" class="logo" alt="Federico Gorrino" width="2397" height="339">
+            <img src="../Asset/firme-mobile.png" class="logo logo-mobile" alt="Federico Gorrino" width="460" height="200">
+        </div>
+        <nav class="desktop-nav" aria-label="Navigazione principale">
+            <a href="#farsi-del-male">Se stai male</a>
+            <a href="#a-chi-rivolgersi">A chi rivolgersi</a>
+            <a href="#emergenze-mediche">Emergenze mediche</a>
+        </nav>
+        <div><a href="../" class="amazon-btn home-btn">HOME</a></div>
+        <button class="hamburger" onclick="toggleMenu()" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <nav class="mobile-menu" id="menu-mobile" aria-label="Menu">
+        <button class="close-btn" onclick="toggleMenu()" aria-label="Chiudi il menu"><span aria-hidden="true">×</span></button>
+        <a href="#farsi-del-male">Se stai male</a>
+        <a href="#a-chi-rivolgersi">A chi rivolgersi</a>
+        <a href="#emergenze-mediche">Emergenze mediche</a>
+        <a href="../" class="amazon-btn mobile-home">HOME</a>
+    </nav>
+
+    <main id="contenuto">
+    <section class="pagina-servizio" id="aiuto">
+        <h1 class="section-title">SE HAI BISOGNO DI <span class="title-white">AIUTO</span></h1>
+        <div class="vignetta">
+            <span class="volto" aria-hidden="true"><img src="../Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+            <div class="balloon">
+                <p class="license-text lead">Se stai male adesso, o sei in pericolo, non serve capire cosa hai: chiama. Qui trovi tutti i numeri, in un posto solo.</p>
+            </div>
+        </div>
+
+        <div class="aiuto-griglia">
+            <div class="info-card aiuto-card emergenza">
+                <h3>Emergenza</h3>
+                <p class="aiuto-numero">112</p>
+                <p>Se sei in pericolo, se temi per la tua sicurezza o per quella di qualcuno, o se una persona sta male in modo grave.</p>
+                <a href="tel:112" class="amazon-btn">Chiama il 112</a>
+            </div>
+            <div class="info-card aiuto-card">
+                <h3>Per parlare con qualcuno</h3>
+                <p class="aiuto-numero">02 2327 2327</p>
+                <p>Telefono Amico Italia: ascolto quando stai male, anche se non è un'emergenza. Puoi scrivere anche su WhatsApp al <strong>324 011 7252</strong>. Gli orari possono cambiare: controllali su <a href="https://www.telefonoamico.it" target="_blank" rel="noopener">telefonoamico.it</a>.</p>
+                <a href="tel:+390223272327" class="amazon-btn">Chiama</a>
+            </div>
+            <div class="info-card aiuto-card">
+                <h3>Se hai meno di 18 anni</h3>
+                <p class="aiuto-numero">19696</p>
+                <p>Telefono Azzurro: per bambini e ragazzi che hanno un problema o un dubbio, e per gli adulti che si preoccupano per loro.</p>
+                <a href="tel:19696" class="amazon-btn">Chiama</a>
+            </div>
+            <div class="info-card aiuto-card">
+                <h3>Un minore in pericolo</h3>
+                <p class="aiuto-numero">114</p>
+                <p>Emergenza Infanzia: per segnalare una situazione di pericolo in cui sono coinvolti bambini e adolescenti.</p>
+                <a href="tel:114" class="amazon-btn">Chiama</a>
+            </div>
+            <div class="info-card aiuto-card">
+                <h3>Violenza e stalking</h3>
+                <p class="aiuto-numero">1522</p>
+                <p>Numero nazionale antiviolenza e stalking, attivo ogni giorno a ogni ora: per chi subisce violenza o stalking, o ne è testimone.</p>
+                <a href="tel:1522" class="amazon-btn">Chiama</a>
+            </div>
+        </div>
+
+        <section class="aiuto-blocco" id="farsi-del-male">
+            <h2>Se pensi di farti del male</h2>
+            <p>Non devi aspettare di stare peggio, e non devi farcela da solo. Parla subito con un adulto di cui ti fidi, oppure chiama uno dei numeri qui sopra. Se stai pensando di farlo adesso, o hai già fatto qualcosa, chiama il 112.</p>
+        </section>
+
+        <section class="aiuto-blocco" id="riguarda-te">
+            <h2>Se pensi che riguardi te</h2>
+            <p>Riconoscersi in una scheda non è una diagnosi, e non serve decidere da soli. Parlane con un adulto di cui ti fidi e con il tuo medico di famiglia o il pediatra, che può indirizzarti dallo specialista giusto.</p>
+        </section>
+
+        <section class="aiuto-blocco" id="persona-vicina">
+            <h2>Se pensi che riguardi una persona vicina</h2>
+            <p>Ascoltala senza darle un'etichetta e senza fare diagnosi al posto di nessuno. Puoi proporle di parlarne con il medico; se è minorenne, coinvolgi un genitore o un adulto di riferimento. Se parla di farsi del male, non tenerlo segreto: parlane con un adulto, e chiama il 112 se c'è un pericolo immediato.</p>
+        </section>
+
+        <section class="aiuto-blocco" id="a-chi-rivolgersi">
+            <h2>A chi rivolgersi quando non è un'emergenza</h2>
+            <ul class="aiuto-elenco">
+                <li><strong>Il medico di famiglia o il pediatra:</strong> il primo passo, e può indirizzarti allo specialista.</li>
+                <li><strong>Il servizio di neuropsichiatria infantile dell'ASL:</strong> per bambini e ragazzi.</li>
+                <li><strong>Il centro di salute mentale dell'ASL:</strong> per gli adulti.</li>
+                <li><strong>Il consultorio</strong>, dove spesso c'è uno spazio dedicato ai giovani.</li>
+                <li><strong>Lo psicologo o lo sportello d'ascolto della scuola:</strong> se c'è, è un punto di partenza vicino.</li>
+                <li><strong>Per le difficoltà di apprendimento:</strong> chiedi alla scuola chi è il referente per i DSA e i bisogni educativi speciali. Nella <a href="../insegnanti/">pagina per gli insegnanti</a> trovi le domande da fare.</li>
+            </ul>
+        </section>
+
+        <section class="aiuto-blocco" id="emergenze-mediche">
+            <h2>Due emergenze mediche da conoscere</h2>
+            <p><strong>Una crisi epilettica:</strong> resta calmo, guarda l'orologio, proteggi la testa, non mettere niente in bocca, gira la persona su un fianco quando le scosse finiscono, e chiama il 112 se dura più di cinque minuti o se è la prima volta. I passi sono in <a href="../uranus/#epilessia">Epilessia</a>.</p>
+            <p><strong>Un possibile ictus:</strong> se qualcuno ha la bocca storta, non riesce a muovere un braccio o fa fatica a parlare o a capire, chiama subito il 112, anche se i segni sembrano passare.</p>
+        </section>
+
+        <p class="aiuto-nota">I numeri sono scritti solo in questa pagina. Se uno non risponde o è cambiato, scrivi a <a href="mailto:fs.gorrino.pub@gmail.com">fs.gorrino.pub@gmail.com</a>. Questa pagina non sostituisce un medico o i servizi di emergenza.</p>
+    </section>
+    </main>
+
+    <footer>
+        <p class="footer-firma"><span>UNA VOCE DAL PROFONDO</span><span>Federico Gorrino &copy; 2026</span></p>
+        <div class="footer-links">
+            <a href="../aiuto/">Aiuto</a>
+            <a href="../indice/">Indice A–Z</a>
+            <a href="../insegnanti/">Insegnanti</a>
+            <a href="../privacy/">Privacy e cookie</a>
+            <button type="button" class="footer-link" data-gestisci-cookie>Gestisci cookie</button>
+        </div>
+    </footer>
+
+    <button class="back-to-top" type="button" aria-label="Torna su">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+
+    <script src="../site.js" defer></script>
+</body>
+</html>
