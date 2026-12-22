@@ -27,6 +27,7 @@
         <nav class="desktop-nav" aria-label="Navigazione principale">
             <a href="#come-funziona">Come funziona</a>
             <a href="#crea">Crea</a>
+            <a href="../aiuto/">Aiuto</a>
             <a href="#contatti">Contatti</a>
         </nav>
         <div><a href="../" class="amazon-btn home-btn">HOME</a></div>
@@ -41,6 +42,7 @@
         <button class="close-btn" onclick="toggleMenu()" aria-label="Chiudi il menu"><span aria-hidden="true">×</span></button>
         <a href="#come-funziona">Come funziona</a>
         <a href="#crea">Crea</a>
+        <a href="../aiuto/">Aiuto</a>
         <a href="#contatti">Contatti</a>
         <a href="../" class="amazon-btn mobile-home">HOME</a>
     </nav>
@@ -75,16 +77,16 @@
             </div>
             <div class="info-card">
                 <h3>2. Scegli le tue lune</h3>
-                <p>Apri i pianeti e scegli solo i temi che ti interessano: perché ti ci ritrovi un po', perché vuoi capirli meglio o perché pensi a qualcuno che conosci. Nessun obbligo, nessuna gerarchia: il passaporto è tuo.</p>
+                <p>Apri i pianeti, scegli le lune e, per ognuna, dì perché: ti ci ritrovi un po', vuoi capirla meglio o pensi a qualcuno che conosci. Nessun obbligo, nessuna gerarchia: il passaporto è tuo.</p>
             </div>
             <div class="info-card">
                 <h3>3. Scarica il PDF</h3>
-                <p>Una pagina per ogni pianeta scelto, con le lune che hai selezionato. All'ultima pagina c'è il QR del sito. Mostralo a un adulto di cui ti fidi: è un buon modo per iniziare a parlarne.</p>
+                <p>Un timbro e una pagina per ogni pianeta che visiti, con le lune che hai scelto e il perché. In fondo trovi le domande da portare a un adulto di cui ti fidi e il QR del sito: è un buon modo per iniziare a parlarne.</p>
             </div>
         </div>
         <div class="avviso-box" role="note">
             <h3>Un passaporto non è una diagnosi</h3>
-            <p>Scegliere una luna non vuol dire avere quella condizione: alcune lune descrivono tratti che molte persone condividono, altre disturbi o malattie che solo un professionista può riconoscere. Se una scheda ti fa pensare, parlane con un adulto di cui ti fidi, con uno psicologo o con il tuo medico. Se stai male in questo momento o temi per la tua sicurezza, chiama il 112; se hai meno di 18 anni puoi chiamare anche Telefono Azzurro al 19696.</p>
+            <p>Scegliere una luna non vuol dire avere quella condizione: alcune lune descrivono tratti che molte persone condividono, altre disturbi o malattie che solo un professionista può riconoscere. Se una scheda ti fa pensare, parlane con un adulto di cui ti fidi, con uno psicologo o con il tuo medico. Se stai male in questo momento o temi per la tua sicurezza, chiama il 112. Tutti i numeri utili sono nella <a href="../aiuto/">pagina Aiuto</a>.</p>
         </div>
     </section>
 
@@ -120,7 +122,7 @@
             </div>
 
             <div class="planet-picker" id="planet-picker">
-                <!-- Pannelli per pianeta, generati da passaporto.js -->
+                <!-- Pannelli per pianeta, generati da timbri.js -->
             </div>
         </form>
 
@@ -231,6 +233,9 @@
     <footer>
         <p class="footer-firma"><span>UNA VOCE DAL PROFONDO</span><span>Federico Gorrino &copy; 2026</span></p>
         <div class="footer-links">
+            <a href="../aiuto/">Aiuto</a>
+            <a href="../indice/">Indice A–Z</a>
+            <a href="../insegnanti/">Insegnanti</a>
             <a href="../privacy/">Privacy e cookie</a>
             <button type="button" class="footer-link" data-gestisci-cookie>Gestisci cookie</button>
         </div>
@@ -245,8 +250,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 
     <script src="../site.js" defer></script>
-    <script src="dati-lune.js" defer></script>
-    <script src="passaporto-pdf.js" defer></script>
-    <script src="passaporto.js" defer></script>
+    <script src="dati-timbri.js" defer></script>
+    <script src="timbri-pdf.js" defer></script>
+    <script src="timbri.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,175 @@
+/* Passaporto a timbri: interfaccia.
+   Niente viene salvato né inviato: nome, scelte e motivi stanno solo in questa
+   pagina e il PDF si crea sul dispositivo (vedi timbri-pdf.js). */
+(function () {
+    'use strict';
+    var D = window.TIMBRI_DATI;
+    if (!D) return;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var campoNome = $('nome'), campoSopr = $('soprannome');
+    var picker = $('planet-picker'), form = $('passport-form');
+    var btn = $('genera-pdf'), hint = $('generate-hint');
+    var pvIdent = $('preview-identity'), pvCount = $('preview-count'), pvList = $('preview-list');
+    var scelte = {}; // id luna -> id motivo
+
+    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+    function el(tag, cls, testo) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (testo != null) e.textContent = testo;
+        return e;
+    }
+
+    /* ---- timbro in SVG (anteprima) ---- */
+    function timbroSvg(p, n) {
+        var ns = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 120 120');
+        svg.setAttribute('class', 'timbro-svg');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', 'Timbro di ' + p.nome + ': ' + n + (n === 1 ? ' luna' : ' lune'));
+        svg.style.color = p.hex;
+        function c(r, w, dash) {
+            var e = document.createElementNS(ns, 'circle');
+            e.setAttribute('cx', 60); e.setAttribute('cy', 60); e.setAttribute('r', r);
+            e.setAttribute('fill', 'none'); e.setAttribute('stroke', 'currentColor');
+            e.setAttribute('stroke-width', w);
+            if (dash) e.setAttribute('stroke-dasharray', dash);
+            svg.appendChild(e);
+        }
+        function t(y, s, size, w) {
+            var e = document.createElementNS(ns, 'text');
+            e.setAttribute('x', 60); e.setAttribute('y', y); e.setAttribute('text-anchor', 'middle');
+            e.setAttribute('font-size', size); e.setAttribute('font-weight', w);
+            e.setAttribute('fill', 'currentColor'); e.setAttribute('font-family', 'Arial, Helvetica, sans-serif');
+            e.textContent = s; svg.appendChild(e);
+        }
+        c(56, 4); c(48, 1.5); c(41, 1, '3 3');
+        t(40, 'VISITATO', 8, 700);
+        t(66, p.nome.toUpperCase(), p.nome.length >= 8 ? 11 : (p.nome.length === 7 ? 12.5 : 18), 800);
+        t(84, n + (n === 1 ? ' luna' : ' lune'), 9, 600);
+        return svg;
+    }
+
+    /* ---- pannelli dei pianeti ---- */
+    function costruisciPicker() {
+        picker.textContent = '';
+        D.pianeti.forEach(function (p) {
+            var det = el('details', 'timbri-pianeta');
+            det.style.setProperty('--ink-p', p.hex);
+            var sum = el('summary');
+            sum.appendChild(el('span', 'timbri-nome', p.nome));
+            sum.appendChild(el('span', 'timbri-tema', p.tema));
+            var conta = el('span', 'timbri-conta', '0 lune');
+            conta.setAttribute('data-conta', p.id);
+            sum.appendChild(conta);
+            det.appendChild(sum);
+            var ul = el('ul', 'timbri-lune');
+            p.lune.forEach(function (l) {
+                var li = el('li', 'timbri-luna');
+                var lab = el('label', 'timbri-check');
+                var cb = document.createElement('input');
+                cb.type = 'checkbox'; cb.setAttribute('data-luna', l.id);
+                lab.appendChild(cb); lab.appendChild(el('span', null, l.nome));
+                var m = el('label', 'timbri-motivo');
+                m.hidden = true;
+                m.appendChild(el('span', 'sr-only', 'Perché hai scelto ' + l.nome));
+                var sel = document.createElement('select');
+                sel.setAttribute('data-motivo', l.id);
+                D.motivi.forEach(function (mo) {
+                    var o = document.createElement('option'); o.value = mo.id; o.textContent = mo.testo;
+                    if (mo.id === 'capire') o.selected = true;
+                    sel.appendChild(o);
+                });
+                m.appendChild(sel);
+                li.appendChild(lab); li.appendChild(m);
+                ul.appendChild(li);
+                cb.addEventListener('change', function () {
+                    if (cb.checked) scelte[l.id] = sel.value; else delete scelte[l.id];
+                    m.hidden = !cb.checked;
+                    aggiorna();
+                });
+                sel.addEventListener('change', function () { if (cb.checked) scelte[l.id] = sel.value; aggiorna(); });
+            });
+            det.appendChild(ul);
+            picker.appendChild(det);
+        });
+    }
+
+    function nomiMotivo(id) {
+        for (var i = 0; i < D.motivi.length; i++) if (D.motivi[i].id === id) return D.motivi[i].testo;
+        return '';
+    }
+    function stato() {
+        var out = [];
+        D.pianeti.forEach(function (p) {
+            var ls = p.lune.filter(function (l) { return scelte[l.id]; })
+                .map(function (l) { return { id: l.id, nome: l.nome, motivo: nomiMotivo(scelte[l.id]) }; });
+            if (ls.length) out.push({ id: p.id, nome: p.nome, tema: p.tema, rgb: p.rgb, hex: p.hex, lune: ls });
+        });
+        return { nome: campoNome.value.trim(), soprannome: campoSopr.value.trim(), pianeti: out };
+    }
+
+    function aggiorna() {
+        var s = stato();
+        var tot = s.pianeti.reduce(function (a, p) { return a + p.lune.length; }, 0);
+        D.pianeti.forEach(function (p) {
+            var n = p.lune.filter(function (l) { return scelte[l.id]; }).length;
+            var c = picker.querySelector('[data-conta="' + p.id + '"]');
+            if (c) c.textContent = n + (n === 1 ? ' luna' : ' lune');
+        });
+        pvIdent.textContent = s.nome
+            ? s.nome + (s.soprannome ? ' · ' + s.soprannome : '')
+            : 'Il tuo nome comparirà qui.';
+        pvCount.textContent = tot
+            ? tot + (tot === 1 ? ' luna scelta' : ' lune scelte') + ' su ' + s.pianeti.length + (s.pianeti.length === 1 ? ' pianeta' : ' pianeti') + '.'
+            : 'Nessuna luna selezionata: apri un pianeta e scegli quelle che vuoi esplorare.';
+        pvList.textContent = '';
+        s.pianeti.forEach(function (p) {
+            var li = el('li', 'timbro-item');
+            li.appendChild(timbroSvg(p, p.lune.length));
+            var ul = el('ul', 'timbro-lune');
+            p.lune.forEach(function (l) {
+                var x = el('li'); x.appendChild(el('strong', null, l.nome)); x.appendChild(el('span', null, ' · ' + l.motivo));
+                ul.appendChild(x);
+            });
+            li.appendChild(ul);
+            pvList.appendChild(li);
+        });
+        var pronto = !!s.nome && tot > 0;
+        btn.disabled = !pronto;
+        hint.textContent = pronto
+            ? 'Pronto: il PDF si crea sul tuo dispositivo, senza salvare niente.'
+            : (!s.nome && !tot ? 'Inserisci il nome e scegli almeno una luna per abilitare il download.'
+                : (!s.nome ? 'Inserisci il tuo nome per abilitare il download.' : 'Scegli almeno una luna per abilitare il download.'));
+    }
+
+    /* ---- generazione del PDF ---- */
+    var avv = $('avanzamento'), fill = $('avanzamento-fill'), testoAv = $('avanzamento-testo');
+    function progresso(p, msg) {
+        if (fill) fill.style.width = Math.round(p * 100) + '%';
+        if (testoAv) testoAv.textContent = msg;
+    }
+    btn.addEventListener('click', function () {
+        var s = stato();
+        if (!s.nome || !s.pianeti.length) return;
+        if (!window.timbriPdf || !window.jspdf) {
+            avv.hidden = false;
+            progresso(0, 'Non riesco a creare il PDF: la libreria non si è caricata. Controlla la connessione e riprova.');
+            return;
+        }
+        btn.disabled = true; avv.hidden = false; progresso(0.02, 'Preparo il passaporto…');
+        window.timbriPdf.genera(s, progresso).then(function () {
+            progresso(1, 'Fatto: il passaporto è stato scaricato.');
+            var inv = $('newsletter-invito'); if (inv) inv.hidden = false;
+        }).catch(function () {
+            progresso(0, 'Qualcosa è andato storto nella creazione del PDF. Riprova.');
+        }).then(function () { aggiorna(); });
+    });
+
+    [campoNome, campoSopr].forEach(function (c) { c.addEventListener('input', aggiorna); });
+    costruisciPicker();
+    aggiorna();
+})();

@@ -27,6 +27,16 @@
         "Il circolo": "Circolo"
     };
 
+    // Chiave stabile di ogni linguetta, usata dai link: ?tab=chiave#id-della-luna
+    var CHIAVI = {
+        "Cos'è": "cose",
+        "La luna racconta": "racconto",
+        "Prima di darti questa etichetta": "etichetta",
+        "Se pensi a qualcuno che conosci": "chi-conosci",
+        "Se assisti a una crisi": "crisi"
+    };
+    function chiave(testo) { return CHIAVI[testo] || 'grafico'; }
+
     function attiva(linguette, pannelli, indice, spostaFocus) {
         linguette.forEach(function (tab, i) {
             var scelto = i === indice;
@@ -73,6 +83,7 @@
             tab.className = 'schedario-linguetta';
             tab.id = idTab;
             tab.setAttribute('aria-label', testo);
+            tab.setAttribute('data-chiave', chiave(testo));
             var lungo = document.createElement('span');
             lungo.className = 'lungo';
             lungo.textContent = testo;
@@ -115,8 +126,27 @@
         attiva(linguette, voci, 0, false);
     }
 
+    // Un link come ../jupiter/?tab=grafico#adhd apre la scheda e la linguetta giusta.
+    // Senza ?tab, o senza JavaScript, il link porta comunque alla scheda.
+    function apriDaUrl() {
+        var id = decodeURIComponent((location.hash || '').slice(1));
+        if (!id) return;
+        var scheda = document.getElementById(id);
+        if (!scheda) return;
+        var richiesta = new URLSearchParams(location.search).get('tab');
+        if (richiesta) {
+            var tab = scheda.querySelector('.schedario-linguetta[data-chiave="' + richiesta + '"]');
+            if (tab) tab.click();
+        }
+        setTimeout(function () {
+            scheda.scrollIntoView({ block: 'start' });
+        }, 0);
+    }
+
     function avvia() {
         document.querySelectorAll('.book-card .book-info').forEach(creaSchedario);
+        apriDaUrl();
+        window.addEventListener('hashchange', apriDaUrl);
     }
 
     if (document.readyState === 'loading') {
