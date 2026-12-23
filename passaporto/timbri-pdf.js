@@ -19,7 +19,7 @@
         doc.setLineWidth(1.2); doc.rect(8, 8, W - 16, H - 16);
         doc.setLineWidth(0.4); doc.rect(11, 11, W - 22, H - 22);
     }
-    function timbro(doc, x, y, r, rgb, nome, riga2) {
+    function timbro(doc, x, y, r, rgb, nome, riga2, idPianeta) {
         doc.setDrawColor(rgb[0], rgb[1], rgb[2]);
         doc.setLineWidth(1.1); doc.circle(x, y, r, 'S');
         doc.setLineWidth(0.35); doc.circle(x, y, r - 2.6, 'S');
@@ -28,10 +28,55 @@
         if (doc.setLineDashPattern) { doc.setLineDashPattern([], 0); }
         doc.setTextColor(rgb[0], rgb[1], rgb[2]);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(5.5); doc.text('VISITATO', x, y - r * 0.38, { align: 'center' });
-        doc.setFontSize(nome.length > 7 ? 9 : 11); doc.text(nome.toUpperCase(), x, y + 1.6, { align: 'center' });
+        if (idPianeta) glifoPianeta(doc, idPianeta, x, y - r * 0.4, r * 0.2, rgb);
+        doc.setFontSize(nome.length > 7 ? 9 : 11); doc.text(nome.toUpperCase(), x, y + r * 0.2, { align: 'center' });
         doc.setFont('helvetica', 'normal'); doc.setFontSize(5.5);
-        doc.text(riga2, x, y + r * 0.42, { align: 'center' });
+        doc.text(riga2, x, y + r * 0.52, { align: 'center' });
+    }
+    // Disegna le forme dei simboli (vedi timbri-glifi.js) con le primitive del PDF
+    function disegna(doc, forme, cx, cy, k, rgb, spessore) {
+        doc.setDrawColor(rgb[0], rgb[1], rgb[2]); doc.setFillColor(rgb[0], rgb[1], rgb[2]);
+        doc.setLineWidth(spessore);
+        (forme || []).forEach(function (f) {
+            if (f[0] === 'c') doc.circle(cx + f[1] * k, cy + f[2] * k, f[3] * k, 'S');
+            else if (f[0] === 'l') doc.line(cx + f[1] * k, cy + f[2] * k, cx + f[3] * k, cy + f[4] * k);
+            else if (f[0] === 'p') {
+                for (var i = 0; i < f[1].length - 1; i++)
+                    doc.line(cx + f[1][i][0] * k, cy + f[1][i][1] * k, cx + f[1][i + 1][0] * k, cy + f[1][i + 1][1] * k);
+            } else {
+                var pts = f[1], rel = [];
+                for (var j = 1; j < pts.length; j++) rel.push([(pts[j][0] - pts[j - 1][0]) * k, (pts[j][1] - pts[j - 1][1]) * k]);
+                doc.lines(rel, cx + pts[0][0] * k, cy + pts[0][1] * k, [1, 1], 'F', true);
+            }
+        });
+    }
+    function glifoPianeta(doc, id, cx, cy, k, rgb) {
+        var G = window.TIMBRI_GLIFI; if (G && G.pianeti[id]) disegna(doc, G.pianeti[id], cx, cy, k, rgb, 0.55);
+    }
+    function simboloMotivo(doc, id, cx, cy, k, rgb) {
+        var G = window.TIMBRI_GLIFI; if (G && G.motivi[id]) disegna(doc, G.motivi[id], cx, cy, k, rgb, 0.4);
+    }
+    // Carica l'illustrazione di una luna come piccola immagine; se non riesce, null
+    function immagineLuna(id) {
+        return new Promise(function (resolve) {
+            var fine = false;
+            function esci(v) { if (!fine) { fine = true; resolve(v); } }
+            setTimeout(function () { esci(null); }, 5000);
+            try {
+                var img = new Image();
+                img.onload = function () {
+                    try {
+                        var cv = document.createElement('canvas'); cv.width = 120; cv.height = 120;
+                        var cx = cv.getContext('2d');
+                        cx.fillStyle = 'rgb(' + CREMA.join(',') + ')'; cx.fillRect(0, 0, 120, 120);
+                        cx.drawImage(img, 0, 0, 120, 120);
+                        esci(cv.toDataURL('image/jpeg', 0.85));
+                    } catch (e) { esci(null); }
+                };
+                img.onerror = function () { esci(null); };
+                img.src = '../Asset/thumb512/' + id + '.png';
+            } catch (e) { esci(null); }
+        });
     }
     function qr(doc, url, x, y, size) {
         if (typeof window.qrcode !== 'function') return false;
@@ -59,23 +104,30 @@
         if (s.soprannome) testoCentrato(doc, 'detto "' + doc.splitTextToSize(s.soprannome, W - 50)[0] + '"', 175, 10, 'italic', VIOLA);
         testoCentrato(doc, dataOggi(), 190, 8, 'normal', INK);
     }
-    function paginaPianeta(doc, p, n, tot) {
+    function paginaPianeta(doc, p, n, tot, immagini) {
         sfondo(doc); cornice(doc);
         var rgb = p.rgb;
         doc.setFont('helvetica', 'bold'); doc.setFontSize(24); doc.setTextColor(rgb[0], rgb[1], rgb[2]);
         doc.text(p.nome.toUpperCase(), 20, 34);
         doc.setFont('helvetica', 'italic'); doc.setFontSize(10); colore(doc, INK);
         doc.text(p.tema, 20, 42);
-        timbro(doc, 112, 38, 17, rgb, p.nome, dataOggi());
+        timbro(doc, 112, 38, 17, rgb, p.nome, dataOggi(), p.id);
         doc.setDrawColor(rgb[0], rgb[1], rgb[2]); doc.setLineWidth(0.6); doc.line(20, 58, W - 20, 58);
-        var y = 72;
+        var y = 66;
         p.lune.forEach(function (l) {
-            doc.setFillColor(rgb[0], rgb[1], rgb[2]); doc.circle(24, y - 1.2, 1.4, 'F');
+            var img = immagini[l.id];
+            if (img) {
+                doc.addImage(img, 'JPEG', 20, y - 4.5, 13, 13);
+                doc.setDrawColor(rgb[0], rgb[1], rgb[2]); doc.setLineWidth(0.4); doc.rect(20, y - 4.5, 13, 13);
+            } else {
+                doc.setFillColor(rgb[0], rgb[1], rgb[2]); doc.circle(26.5, y + 2, 4.5, 'F');
+            }
             doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); colore(doc, INK);
-            doc.text(doc.splitTextToSize(l.nome, W - 56)[0], 30, y);
+            doc.text(doc.splitTextToSize(l.nome, W - 62)[0], 38, y + 1);
+            simboloMotivo(doc, l.motivoId, 40, y + 5.6, 1.9, VIOLA);
             doc.setFont('helvetica', 'normal'); doc.setFontSize(9); colore(doc, VIOLA);
-            doc.text(l.motivo, 30, y + 5.5);
-            y += 17;
+            doc.text(l.motivo, 45, y + 6.6);
+            y += 19;
         });
         doc.setFont('helvetica', 'normal'); doc.setFontSize(7); colore(doc, INK);
         doc.text('Divulgazione: non è una diagnosi.', 20, H - 17);
@@ -122,14 +174,19 @@
             var doc = new JsPDF({ unit: 'mm', format: 'a5', orientation: 'portrait' });
             var tot = s.pianeti.length + 2, fatto = 0;
             function passo(msg) { fatto++; onProgress(fatto / tot, msg); return pausa(); }
-            return Promise.resolve().then(function () {
+            var immagini = {};
+            var ids = [];
+            s.pianeti.forEach(function (pi) { pi.lune.forEach(function (l) { ids.push(l.id); }); });
+            return Promise.all(ids.map(function (id) {
+                return immagineLuna(id).then(function (d) { immagini[id] = d; });
+            })).then(function () {
                 copertina(doc, s); return passo('Copertina fatta.');
             }).then(function () {
                 var p = Promise.resolve();
                 s.pianeti.forEach(function (pi, i) {
                     p = p.then(function () {
                         doc.addPage('a5', 'portrait');
-                        paginaPianeta(doc, pi, i + 1, s.pianeti.length);
+                        paginaPianeta(doc, pi, i + 1, s.pianeti.length, immagini);
                         return passo('Timbro di ' + pi.nome + '.');
                     });
                 });

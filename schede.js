@@ -8,7 +8,7 @@
 (function () {
     'use strict';
 
-    var SELETTORE_VOCI = ':scope > .cos-e, :scope > .luna-racconto, :scope > .prima-del-nome, :scope > .tratti-luna, :scope > .grafico-luna';
+    var SELETTORE_VOCI = ':scope > .cos-e, :scope > .luna-racconto, :scope > .aiuto-luna, :scope > .prima-del-nome, :scope > .tratti-luna, :scope > .grafico-luna';
     var contatore = 0;
 
     // Versione corta del nome della linguetta, per telefono o per le schede
@@ -17,6 +17,7 @@
         "La luna racconta": "Racconto",
         "Prima di darti questa etichetta": "Etichetta",
         "Se pensi a qualcuno che conosci": "Chi conosci",
+        "Come posso aiutare": "Aiutare",
         "Se assisti a una crisi": "Crisi",
         "I tratti": "Tratti",
         "Il viaggio": "Viaggio",
@@ -33,6 +34,7 @@
         "La luna racconta": "racconto",
         "Prima di darti questa etichetta": "etichetta",
         "Se pensi a qualcuno che conosci": "chi-conosci",
+        "Come posso aiutare": "aiuto",
         "Se assisti a una crisi": "crisi"
     };
     function chiave(testo) { return CHIAVI[testo] || 'grafico'; }
@@ -134,6 +136,7 @@
         var scheda = document.getElementById(id);
         if (!scheda) return;
         var richiesta = new URLSearchParams(location.search).get('tab');
+        if (richiesta === 'crisi') richiesta = 'aiuto'; // vecchi link dell'epilessia
         if (richiesta) {
             var tab = scheda.querySelector('.schedario-linguetta[data-chiave="' + richiesta + '"]');
             if (tab) tab.click();

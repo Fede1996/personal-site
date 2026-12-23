@@ -22,6 +22,37 @@
         return e;
     }
 
+    /* ---- forme dei simboli in SVG ---- */
+    var NS = 'http://www.w3.org/2000/svg';
+    function disegna(svg, forme, cx, cy, k, spessore) {
+        function pt(p) { return (cx + p[0] * k).toFixed(2) + ',' + (cy + p[1] * k).toFixed(2); }
+        (forme || []).forEach(function (f) {
+            var e;
+            if (f[0] === 'c') {
+                e = document.createElementNS(NS, 'circle');
+                e.setAttribute('cx', cx + f[1] * k); e.setAttribute('cy', cy + f[2] * k); e.setAttribute('r', f[3] * k);
+                e.setAttribute('fill', 'none');
+            } else if (f[0] === 'l') {
+                e = document.createElementNS(NS, 'line');
+                e.setAttribute('x1', cx + f[1] * k); e.setAttribute('y1', cy + f[2] * k);
+                e.setAttribute('x2', cx + f[3] * k); e.setAttribute('y2', cy + f[4] * k);
+            } else {
+                e = document.createElementNS(NS, 'polyline');
+                e.setAttribute('points', f[1].map(pt).join(' '));
+                e.setAttribute('fill', f[0] === 'f' ? 'currentColor' : 'none');
+            }
+            e.setAttribute('stroke', 'currentColor'); e.setAttribute('stroke-width', spessore);
+            e.setAttribute('stroke-linecap', 'round'); e.setAttribute('stroke-linejoin', 'round');
+            svg.appendChild(e);
+        });
+    }
+    function simboloMotivo(id) {
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'timbro-simbolo'); svg.setAttribute('aria-hidden', 'true');
+        disegna(svg, window.TIMBRI_GLIFI && window.TIMBRI_GLIFI.motivi[id], 12, 12, 9, 1.8);
+        return svg;
+    }
+
     /* ---- timbro in SVG (anteprima) ---- */
     function timbroSvg(p, n) {
         var ns = 'http://www.w3.org/2000/svg';
@@ -47,7 +78,7 @@
             e.textContent = s; svg.appendChild(e);
         }
         c(56, 4); c(48, 1.5); c(41, 1, '3 3');
-        t(40, 'VISITATO', 8, 700);
+        disegna(svg, window.TIMBRI_GLIFI && window.TIMBRI_GLIFI.pianeti[p.id], 60, 36, 11, 3);
         t(66, p.nome.toUpperCase(), p.nome.length >= 8 ? 11 : (p.nome.length === 7 ? 12.5 : 18), 800);
         t(84, n + (n === 1 ? ' luna' : ' lune'), 9, 600);
         return svg;
@@ -106,7 +137,7 @@
         var out = [];
         D.pianeti.forEach(function (p) {
             var ls = p.lune.filter(function (l) { return scelte[l.id]; })
-                .map(function (l) { return { id: l.id, nome: l.nome, motivo: nomiMotivo(scelte[l.id]) }; });
+                .map(function (l) { return { id: l.id, nome: l.nome, motivoId: scelte[l.id], motivo: nomiMotivo(scelte[l.id]) }; });
             if (ls.length) out.push({ id: p.id, nome: p.nome, tema: p.tema, rgb: p.rgb, hex: p.hex, lune: ls });
         });
         return { nome: campoNome.value.trim(), soprannome: campoSopr.value.trim(), pianeti: out };
@@ -132,7 +163,7 @@
             li.appendChild(timbroSvg(p, p.lune.length));
             var ul = el('ul', 'timbro-lune');
             p.lune.forEach(function (l) {
-                var x = el('li'); x.appendChild(el('strong', null, l.nome)); x.appendChild(el('span', null, ' · ' + l.motivo));
+                var x = el('li'); x.appendChild(simboloMotivo(l.motivoId)); x.appendChild(el('strong', null, l.nome)); x.appendChild(el('span', null, ' · ' + l.motivo));
                 ul.appendChild(x);
             });
             li.appendChild(ul);

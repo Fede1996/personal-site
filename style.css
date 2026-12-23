@@ -2515,3 +2515,8 @@ a:hover > .g-chip, a:focus-visible > .g-chip { fill: rgba(96, 43, 160, 0.18); }
 .timbro-lune { list-style: none; padding: 0; margin: 0; flex: 1 1 220px; font-family: var(--sans); font-size: 0.92rem; line-height: 1.5; }
 .timbro-lune li + li { margin-top: 3px; }
 .timbro-lune span { color: var(--viola); }
+
+/* Linguetta "Come posso aiutare": elenco a passi con icone, come il primo soccorso */
+.aiuto-luna { text-align: left; }
+
+.timbro-simbolo { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; color: var(--viola); fill: none; }
