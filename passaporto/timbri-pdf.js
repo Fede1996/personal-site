@@ -119,7 +119,6 @@
             var img = immagini[l.id];
             if (img) {
                 doc.addImage(img, 'JPEG', 20, y - 4.5, 13, 13);
-                doc.setDrawColor(rgb[0], rgb[1], rgb[2]); doc.setLineWidth(0.4); doc.rect(20, y - 4.5, 13, 13);
             } else {
                 doc.setFillColor(rgb[0], rgb[1], rgb[2]); doc.circle(26.5, y + 2, 4.5, 'F');
             }
