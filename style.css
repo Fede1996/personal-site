@@ -2605,3 +2605,19 @@ a:hover > .g-chip, a:focus-visible > .g-chip { fill: rgba(96, 43, 160, 0.18); }
 .legali-elenco { margin: 0 0 10px; padding-left: 1.2em; font-family: var(--sans); font-size: 0.95rem; line-height: 1.6; color: var(--inchiostro); }
 .legali-elenco li { margin: 2px 0; }
 .privacy-blocco .avviso-box { margin: 14px 0; }
+
+/* Nota sotto le recensioni (home): stessa scheda crema delle recensioni, testo in serif */
+.avviso-recensioni {
+    max-width: 950px;
+    margin: 24px auto 40px;
+    padding: 20px 28px;
+    background: var(--crema);
+    box-shadow: var(--ombra);
+    border: 0;
+    border-radius: 15px;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    text-align: center;
+    color: #4a4054;
+}
