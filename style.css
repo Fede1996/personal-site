@@ -1695,6 +1695,17 @@ body::before { opacity: 0.55; }
 }
 .autore-card .autore-bio { font-size: 1.1rem; line-height: 1.65; margin-bottom: 14px; }
 .autore-card .autore-bio:last-child { margin-bottom: 0; }
+.autore-card .autore-mensa {
+    position: absolute; top: 16px; left: 16px; z-index: 1;
+    margin: 0; padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1.5px solid rgba(96, 43, 160, 0.28);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(96, 43, 160, 0.12);
+    line-height: 0;
+}
+.autore-card .autore-mensa img { height: 72px; width: auto; }
+@media (max-width: 850px) { .autore-card .autore-mensa { top: 10px; left: 10px; padding: 6px 8px; } .autore-card .autore-mensa img { height: 54px; } }
 @media (max-width: 850px) {
     .autore-card { text-align: center; }
     .autore-card .autore-img { max-width: min(230px, 62vw); }
