@@ -4,7 +4,7 @@ window.TIMBRI_DATI = {
   {
    "id": "earth",
    "nome": "Terra",
-   "tema": "cervello e percezione",
+   "tema": "Cervello e Percezione",
    "rgb": [
     58,
     130,
@@ -41,7 +41,7 @@ window.TIMBRI_DATI = {
   {
    "id": "mercury",
    "nome": "Mercurio",
-   "tema": "apprendimento",
+   "tema": "Differenze nell'Apprendimento",
    "rgb": [
     160,
     115,
@@ -78,7 +78,7 @@ window.TIMBRI_DATI = {
   {
    "id": "venus",
    "nome": "Venere",
-   "tema": "personalità",
+   "tema": "Disturbi di Personalità",
    "rgb": [
     205,
     135,
@@ -115,7 +115,7 @@ window.TIMBRI_DATI = {
   {
    "id": "mars",
    "nome": "Marte",
-   "tema": "umore e stress",
+   "tema": "Umore e Stress",
    "rgb": [
     179,
     52,
@@ -152,7 +152,7 @@ window.TIMBRI_DATI = {
   {
    "id": "jupiter",
    "nome": "Giove",
-   "tema": "neurodivergenza",
+   "tema": "Neurodivergenza",
    "rgb": [
     210,
     100,
@@ -189,7 +189,7 @@ window.TIMBRI_DATI = {
   {
    "id": "saturn",
    "nome": "Saturno",
-   "tema": "neurosviluppo",
+   "tema": "Neurosviluppo",
    "rgb": [
     140,
     110,
@@ -226,7 +226,7 @@ window.TIMBRI_DATI = {
   {
    "id": "uranus",
    "nome": "Urano",
-   "tema": "neurologia",
+   "tema": "Disturbi Neurologici",
    "rgb": [
     40,
     150,
@@ -263,7 +263,7 @@ window.TIMBRI_DATI = {
   {
    "id": "neptune",
    "nome": "Nettuno",
-   "tema": "ansia",
+   "tema": "Disturbi d'Ansia",
    "rgb": [
     110,
     80,

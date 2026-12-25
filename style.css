@@ -270,6 +270,19 @@ nav a:hover { opacity: 0.6; }
     font-size: clamp(1.2rem, 4vw, 2.2rem);
     margin-bottom: 30px;
 }
+.hero-pianeta {
+    font-family: var(--serif);
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+.hero-tema h1 {
+    font-size: clamp(2rem, 6.5vw, 3.6rem);
+    text-transform: none;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
 .hero p.intro {
     width: 100%;
     max-width: min(600px, 100%);
@@ -489,8 +502,9 @@ footer {
 }
 .card-title-serif {
     font-family: var(--sans);
-    font-size: clamp(2.2rem, 6vw, 4.5rem);
-    line-height: 1.05;
+    font-size: clamp(1.7rem, 4.2vw, 3rem);
+    line-height: 1.1;
+    text-wrap: balance;
     /* Ritmo verticale uniforme: 14px fra ogni riga del fronte
        (prima 12 / 28 / 14, con il ✦ troppo distante dal sottotitolo) */
     margin-bottom: 14px;
@@ -502,8 +516,8 @@ footer {
     font-size: 0.92rem;
     text-transform: uppercase;
     letter-spacing: 2.5px;
-    /* il margine resta tutto del divider: 0 qui, 14px sopra e sotto là */
-    margin-bottom: 0;
+    /* etichetta del pianeta sopra il tema */
+    margin-bottom: 8px;
 }
 .card-divider {
     font-family: var(--serif);
@@ -2519,8 +2533,8 @@ a:hover > .g-chip, a:focus-visible > .g-chip { fill: rgba(96, 43, 160, 0.18); }
 .timbri-pianeta > summary::before { content: "\25B8"; color: var(--ink-p); transition: transform 0.2s; }
 .timbri-pianeta[open] > summary::before { transform: rotate(90deg); }
 .timbri-pianeta > summary:focus-visible { outline: 3px solid var(--ink-p); outline-offset: 2px; border-radius: 12px; }
-.timbri-nome { font-family: var(--sans); font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-p); }
-.timbri-tema { font-family: var(--serif); font-style: italic; }
+.timbri-tema { font-family: var(--sans); font-weight: 800; }
+.timbri-nome { font-family: var(--serif); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-p); }
 .timbri-conta { margin-left: auto; font-family: var(--sans); font-size: 0.8rem; font-weight: 700; color: var(--viola); }
 .timbri-lune { list-style: none; margin: 0; padding: 0 18px 12px; }
 .timbri-luna {

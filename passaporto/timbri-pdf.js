@@ -107,10 +107,11 @@
     function paginaPianeta(doc, p, n, tot, immagini) {
         sfondo(doc); cornice(doc);
         var rgb = p.rgb;
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(24); doc.setTextColor(rgb[0], rgb[1], rgb[2]);
-        doc.text(p.nome.toUpperCase(), 20, 34);
-        doc.setFont('helvetica', 'italic'); doc.setFontSize(10); colore(doc, INK);
-        doc.text(p.tema, 20, 42);
+        // Tema come titolo, pianeta come etichetta (come sul sito)
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(rgb[0], rgb[1], rgb[2]);
+        doc.text(p.nome.toUpperCase(), 20, 26);
+        doc.setFontSize(17);
+        doc.text(doc.splitTextToSize(p.tema, 70), 20, 36);
         timbro(doc, 112, 38, 17, rgb, p.nome, dataOggi(), p.id);
         doc.setDrawColor(rgb[0], rgb[1], rgb[2]); doc.setLineWidth(0.6); doc.line(20, 58, W - 20, 58);
         var y = 66;

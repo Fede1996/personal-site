@@ -91,8 +91,8 @@
             var det = el('details', 'timbri-pianeta');
             det.style.setProperty('--ink-p', p.hex);
             var sum = el('summary');
-            sum.appendChild(el('span', 'timbri-nome', p.nome));
             sum.appendChild(el('span', 'timbri-tema', p.tema));
+            sum.appendChild(el('span', 'timbri-nome', p.nome));
             var conta = el('span', 'timbri-conta', '0 lune');
             conta.setAttribute('data-conta', p.id);
             sum.appendChild(conta);
