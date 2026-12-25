@@ -97,7 +97,7 @@
         testoCentrato(doc, 'UNA VOCE DAL PROFONDO', 30, 9, 'bold', VIOLA);
         testoCentrato(doc, 'PASSAPORTO', 66, 30, 'bold', INK);
         testoCentrato(doc, "dell'esploratore", 78, 15, 'italic', VIOLA);
-        timbro(doc, W / 2, 114, 22, VIOLA, 'UVDP', 'esploratore');
+        timbro(doc, W / 2, 114, 22, VIOLA, 'UVDP', 'esploratore', 'uvdp');
         testoCentrato(doc, 'Appartiene a', 156, 8, 'normal', VIOLA);
         var nome = doc.splitTextToSize(s.nome, W - 40)[0];
         testoCentrato(doc, nome, 166, 18, 'bold', INK);

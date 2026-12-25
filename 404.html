@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina non trovata - Una Voce Dal Profondo</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="/Asset/icon.png">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+    <div class="aurora-bg"></div>
+
+    <header>
+        <div>
+            <img src="/Asset/firme.png" class="logo" alt="Federico Gorrino" width="2397" height="339">
+            <img src="/Asset/firme-mobile.png" class="logo logo-mobile" alt="Federico Gorrino" width="460" height="200">
+        </div>
+        <nav class="desktop-nav" aria-label="Navigazione principale">
+            <a href="/#collezioni">Collezioni</a>
+            <a href="/#libri">Libri</a>
+            <a href="/indice/">Indice A–Z</a>
+            <a href="/aiuto/">Aiuto</a>
+        </nav>
+        <div><a href="/" class="amazon-btn home-btn">HOME</a></div>
+        <button class="hamburger" onclick="toggleMenu()" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <nav class="mobile-menu" id="menu-mobile" aria-label="Menu">
+        <button class="close-btn" onclick="toggleMenu()" aria-label="Chiudi il menu"><span aria-hidden="true">×</span></button>
+        <a href="/#collezioni">Collezioni</a>
+        <a href="/#libri">Libri</a>
+        <a href="/indice/">Indice A–Z</a>
+        <a href="/aiuto/">Aiuto</a>
+        <a href="/" class="amazon-btn mobile-home">HOME</a>
+    </nav>
+
+    <main id="contenuto">
+    <section class="hero" id="hero">
+        <div class="vertical-line"></div>
+        <p class="hero-pianeta">Errore 404</p>
+        <h1 style="text-transform: none; letter-spacing: 1px;">Qui non c'è nessun pianeta</h1>
+        <p class="subtitle">Questa pagina non è sulla mappa.</p>
+        <div class="vertical-line"></div>
+        <div class="vignetta">
+            <span class="volto" aria-hidden="true"><img src="/Asset/thumb512/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+            <div class="balloon">
+                <p class="intro">Il link potrebbe essere sbagliato o la pagina spostata. Da qui puoi ripartire.</p>
+            </div>
+        </div>
+        <div class="btn-group">
+            <a href="/" class="amazon-btn">Torna alla home</a>
+            <a href="/indice/" class="amazon-btn">Cerca una luna</a>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <p class="footer-firma"><span>UNA VOCE DAL PROFONDO</span><span>Federico Gorrino &copy; 2024</span></p>
+        <div class="footer-links">
+            <a href="/aiuto/">Aiuto</a>
+            <a href="/indice/">Indice A–Z</a>
+            <a href="/insegnanti/">Insegnanti</a>
+            <a href="/privacy/">Privacy e cookie</a>
+            <a href="/note-legali/">Note legali</a>
+        </div>
+        <p class="footer-pec">PEC: <a href="mailto:federico.gorrino@pec.cloud">federico.gorrino@pec.cloud</a></p>
+    </footer>
+
+    <script src="/site.js" defer></script>
+</body>
+</html>
