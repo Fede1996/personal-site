@@ -2621,3 +2621,5 @@ a:hover > .g-chip, a:focus-visible > .g-chip { fill: rgba(96, 43, 160, 0.18); }
     text-align: center;
     color: #4a4054;
 }
+
+.autore-card .autore-nota { font-size: 0.98rem; opacity: 0.8; }
