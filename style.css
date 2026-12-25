@@ -1738,11 +1738,13 @@ body::before { opacity: 0.55; }
 /* Rifiuta e Accetta hanno lo stesso aspetto: rifiutare è facile quanto accettare. */
 .cookie-banner {
     position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 32px);
+    text-align: center;
     z-index: 9500;
-    max-width: 620px;
+    max-width: 560px;
     padding: 20px 22px;
     background: var(--crema);
     border: 2px solid var(--viola);
@@ -1764,7 +1766,7 @@ body::before { opacity: 0.55; }
     text-decoration: underline;
     text-underline-offset: 3px;
 }
-.cookie-azioni { display: flex; flex-wrap: wrap; gap: 12px; }
+.cookie-azioni { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .cookie-btn {
     flex: 1 1 140px;
     padding: 12px 20px;
@@ -2274,13 +2276,19 @@ footer p { margin: 0; }
 }
 
 /* Elementi dei nuovi schemi: caselle evidenziate, gradini, code delle curve */
-.g-hl { fill: rgba(96, 43, 160, 0.22); stroke-width: 3; }
+/* Evidenziato = BIANCO pieno con bordo spesso e ombra; il resto resta in tinta viola */
+.g-hl { fill: #fff; stroke-width: 3.5; filter: drop-shadow(0 2px 4px rgba(96, 43, 160, 0.35)); }
+.grafico:has(.g-hl) .g-nodo:not(.g-hl) { fill: rgba(96, 43, 160, 0.13); stroke-opacity: 0.6; stroke-width: 1.8; }
 .g-gradino { fill: rgba(96, 43, 160, 0.08); }
-.g-gradino.g-hl { fill: rgba(96, 43, 160, 0.24); }
+.g-gradino.g-hl { fill: #fff; }
 .g-ombra { fill: rgba(96, 43, 160, 0.35); stroke: none; }
 .g-tratteggio { stroke-dasharray: 5 4; }
 .g-nofill { fill: none; }
-.grafico-secondo { margin-top: 14px; max-width: 340px; margin-left: auto; margin-right: auto; }
+/* Secondo grafico della luna: scheda a parte, con titolo e didascalia */
+.grafico-secondo { margin: 18px auto 4px; max-width: 360px; padding: 12px 14px 10px; background: rgba(255, 255, 255, 0.35); border: 1.5px solid rgba(96, 43, 160, 0.25); border-radius: 16px; text-align: center; }
+.grafico-secondo-titolo { margin: 0 0 8px; font-family: var(--sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--viola); }
+.grafico-secondo .grafico { max-width: 340px; margin: 0 auto; }
+.grafico-secondo-dida { margin: 8px 0 0; font-family: var(--sans); font-size: 0.88rem; line-height: 1.5; color: var(--inchiostro); text-align: left; }
 
 /* Mappa delle sei lune (nomi cliccabili) e ponti fra i pianeti */
 .g-chip { fill: rgba(255, 255, 255, 0.6); stroke: var(--viola); stroke-width: 1.5; cursor: pointer; transition: fill 0.2s; }
@@ -2557,3 +2565,17 @@ a:hover > .g-chip, a:focus-visible > .g-chip { fill: rgba(96, 43, 160, 0.18); }
     .aiuto-emergenza { flex-direction: column; text-align: center; padding: 24px 20px; }
     .aiuto-coppia { grid-template-columns: 1fr; }
 }
+
+/* Icone: piccoli SVG interni al sito, al posto di Font Awesome da cdnjs (nessuna richiesta a terzi) */
+.fa-solid { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; background-color: currentColor; -webkit-mask: var(--fa-i) center / contain no-repeat; mask: var(--fa-i) center / contain no-repeat; }
+.fa-tag { --fa-i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 3h8l10 10-8 8L3 11z%27/%3E%3Ccircle cx=%277.5%27 cy=%277.5%27 r=%271.5%27/%3E%3C/svg%3E"); }
+.fa-clock { --fa-i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Cpath d=%27M12 7v5l3 2%27/%3E%3C/svg%3E"); }
+.fa-book-open { --fa-i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 6c-2-2-5-2.5-9-2v14c4-.5 7 0 9 2 2-2 5-2.5 9-2V4c-4-.5-7 0-9 2zM12 6v14%27/%3E%3C/svg%3E"); }
+.fa-calendar { --fa-i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%273%27 y=%275%27 width=%2718%27 height=%2716%27 rx=%272%27/%3E%3Cpath d=%27M3 10h18M8 3v4M16 3v4%27/%3E%3C/svg%3E"); }
+.fa-circle-info { --fa-i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Cpath d=%27M12 11v6M12 7.5v.01%27/%3E%3C/svg%3E"); }
+.fa-users { --fa-i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%279%27 cy=%278%27 r=%273.5%27/%3E%3Cpath d=%27M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6%27/%3E%3Ccircle cx=%2717.5%27 cy=%279%27 r=%272.5%27/%3E%3Cpath d=%27M17 14c3 0 4.5 2 4.5 4.5%27/%3E%3C/svg%3E"); }
+.avviso-breve { margin: 10px 0 14px; padding: 8px 12px; border-left: 3px solid var(--viola); background: rgba(96, 43, 160, 0.06); border-radius: 0 8px 8px 0; font-family: var(--sans); font-size: 0.82rem; line-height: 1.45; color: var(--inchiostro); }
+.avviso-breve a { color: var(--viola); font-weight: 700; text-underline-offset: 3px; }
+.legali-elenco { margin: 0 0 10px; padding-left: 1.2em; font-family: var(--sans); font-size: 0.95rem; line-height: 1.6; color: var(--inchiostro); }
+.legali-elenco li { margin: 2px 0; }
+.privacy-blocco .avviso-box { margin: 14px 0; }

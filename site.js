@@ -164,34 +164,11 @@
     // è HTML in pagina e viene inviato in AJAX allo stesso endpoint che usava
     // lo script di Brevo — POST a /serve/…?isAjax=1, risposta JSON.
     //
-    // L'endpoint di Brevo accetta anche una mail già in lista (upsert) e
-    // risponde comunque con success: non dice "utente già iscritto". Qui
-    // teniamo quindi traccia delle iscrizioni riuscite da questo browser e,
-    // se la mail è già presente, evitiamo il POST e lo diciamo all'utente.
-    // Resta fuori dalle iscrizioni fatte da altri dispositivi, che per noi
-    // sono indistinguibili dai nuovi arrivi.
-    const ISCRITTI_KEY = 'uvdp-breve-iscritti';
-
-    function emailIscritte() {
-        try {
-            const raw = localStorage.getItem(ISCRITTI_KEY);
-            const elenco = raw ? JSON.parse(raw) : [];
-            return Array.isArray(elenco) ? elenco : [];
-        } catch (e) {
-            return [];
-        }
-    }
-
-    function segnaIscritta(email) {
-        if (!email) return;
-        try {
-            const elenco = emailIscritte();
-            if (!elenco.includes(email)) {
-                elenco.push(email);
-                localStorage.setItem(ISCRITTI_KEY, JSON.stringify(elenco));
-            }
-        } catch (e) { /* localStorage non disponibile */ }
-    }
+    // L'endpoint di Brevo accetta anche una mail già in lista (upsert).
+    // Non salviamo nulla sul dispositivo: in passato qui c'era un elenco delle
+    // e-mail iscritte nel localStorage, rimosso per privacy. La riga sotto
+    // cancella l'eventuale residuo rimasto nei browser dei visitatori.
+    try { localStorage.removeItem('uvdp-breve-iscritti'); } catch (e) { /* localStorage non disponibile */ }
 
     function normalizzaEmail(valore) {
         return (valore || '').trim().toLowerCase();
@@ -246,20 +223,20 @@
                 }
             }
 
-            // Mail già iscritta da questo browser: non reinviare, avvisa e basta.
-            if (email && emailIscritte().includes(email)) {
-                const testo = 'Utente già iscritto: la tua email era già in lista, non è stato necessario aggiungerla di nuovo.';
-                mostra('ok', testo);
-                notifica('gia-iscritto', testo);
-                return;
-            }
-
             // Nuova iscrizione: serve l'opt-in. È validato qui e non con
             // required sul checkbox, così chi è già iscritto non deve
             // spuntarlo di nuovo.
+            const eta = form.querySelector('input.brevo-eta');
+            if (eta && !eta.checked) {
+                const testo = 'Conferma di avere almeno 14 anni, o che un genitore è d\'accordo.';
+                mostra('errore', testo);
+                notifica('errore', testo);
+                if (eta.focus) eta.focus();
+                return;
+            }
             const optIn = form.querySelector('input[name="OPT_IN"]');
             if (optIn && !optIn.checked) {
-                const testo = 'Serve il tuo consenso: spunta la casella dell\'informativa per iscriverti.';
+                const testo = 'Per iscriverti spunta la casella del consenso e conferma la tua età.';
                 mostra('errore', testo);
                 notifica('errore', testo);
                 if (optIn.focus) optIn.focus();
@@ -279,7 +256,6 @@
                 }
                 if (data.success) {
                     const testo = 'La tua iscrizione è andata a buon fine.';
-                    segnaIscritta(email);
                     mostra('ok', testo);
                     notifica('ok', testo);
                     form.reset();
@@ -290,8 +266,7 @@
                     // lo trattiamo come "utente già iscritto" e non come errore.
                     if (/already|exist|duplicate/i.test(testo)) {
                         const avviso = 'Utente già iscritto: la tua email era già in lista, non è stato necessario aggiungerla di nuovo.';
-                        segnaIscritta(email);
-                        mostra('ok', avviso);
+                            mostra('ok', avviso);
                         notifica('gia-iscritto', avviso);
                     } else {
                         mostra('errore', testo);

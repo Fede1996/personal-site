@@ -6,7 +6,6 @@
     <title>Per gli insegnanti - Una Voce Dal Profondo</title>
     <meta name="description" content="Come usare le schede in classe e cosa chiedere alla scuola per i DSA e gli altri bisogni educativi speciali.">
     <link rel="icon" type="image/png" href="../Asset/icon.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <link rel="stylesheet" href="../style.css">
 
@@ -51,7 +50,7 @@
     <section class="pagina-servizio" id="insegnanti">
         <h1 class="section-title">PER GLI <span class="title-white">INSEGNANTI</span></h1>
         <div class="vignetta">
-            <span class="volto" aria-hidden="true"><img src="../Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+            <span class="volto" aria-hidden="true"><img src="../Asset/thumb512/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
             <div class="balloon">
                 <p class="license-text lead">Le schede servono a capire e a parlare di differenze senza etichettare. Non servono a fare diagnosi: quelle spettano ai professionisti.</p>
             </div>
@@ -96,9 +95,9 @@
         <div class="support-box">
             <h2 class="section-title">INFORMAZIONI E LICENZE</h2>
             <div class="vignetta">
-                <span class="volto" aria-hidden="true"><img src="../Asset/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
+                <span class="volto" aria-hidden="true"><img src="../Asset/thumb512/autore.png" alt="" width="415" height="1000" loading="lazy"></span>
                 <div class="balloon">
-                    <p class="license-text">Una Voce Dal Profondo è un progetto di divulgazione psicologica e narrazione. Le opere sono tutelate da diritto d'autore: i libri escono su Amazon e le illustrazioni sono riprodotte su oggetti da Redbubble — entrambe le piattaforme gestiscono la vendita e mi corrispondono le royalties. Per collaborazioni, richieste professionali o licenze:</p>
+                    <p class="license-text">Una Voce Dal Profondo è un progetto di narrativa e divulgazione sui temi della salute mentale, scritto da un autore (non da uno psicologo). Le opere sono tutelate da diritto d'autore: i libri escono su Amazon e le illustrazioni sono riprodotte su oggetti da Redbubble — entrambe le piattaforme gestiscono la vendita e mi corrispondono le royalties. Per collaborazioni, richieste professionali o licenze:</p>
                 </div>
             </div>
 
@@ -121,10 +120,14 @@
                         <input class="brevo-input" type="email" name="EMAIL" autocomplete="email" placeholder="La tua email" required>
                     </label>
                     <label class="brevo-optin">
-                        <input type="checkbox" name="OPT_IN" value="1">
-                        <span>Acconsento a ricevere le newsletter e accetto l'informativa sulla privacy.</span>
+                        <input type="checkbox" class="brevo-eta">
+                        <span>Ho almeno 14 anni, oppure un genitore sa che mi iscrivo e acconsente.</span>
                     </label>
-                    <p class="brevo-decl">Utilizziamo Brevo come piattaforma di marketing. Inviando questo modulo accetti che i dati personali forniti vengano trasferiti a Brevo per l'elaborazione in conformità con <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">l'informativa sulla privacy di Brevo</a>.</p>
+                    <label class="brevo-optin">
+                        <input type="checkbox" name="OPT_IN" value="1">
+                        <span>Voglio ricevere le email di Una Voce Dal Profondo (novità su libri e nuove lune). Il consenso è facoltativo e posso ritirarlo quando voglio.</span>
+                    </label>
+                    <p class="brevo-decl">Ho letto l'<a href="../privacy/#newsletter">informativa privacy</a>. Le email partono tramite Brevo, che le gestisce per mio conto.</p>
                     <button type="submit" class="amazon-btn brevo-submit">Iscriviti</button>
                     <input type="text" name="email_address_check" value="" class="brevo-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <input type="hidden" name="locale" value="it">
@@ -140,12 +143,13 @@
     </main>
 
     <footer>
-        <p class="footer-firma"><span>UNA VOCE DAL PROFONDO</span><span>Federico Gorrino &copy; 2026</span></p>
+        <p class="footer-firma"><span>UNA VOCE DAL PROFONDO</span><span>Federico Gorrino &copy; 2026 · <a href="mailto:fs.gorrino.pub@gmail.com">fs.gorrino.pub@gmail.com</a></span></p>
         <div class="footer-links">
             <a href="../aiuto/">Aiuto</a>
             <a href="../indice/">Indice A–Z</a>
             <a href="../insegnanti/">Insegnanti</a>
             <a href="../privacy/">Privacy e cookie</a>
+            <a href="../note-legali/">Note legali</a>
             <button type="button" class="footer-link" data-gestisci-cookie>Gestisci cookie</button>
         </div>
     </footer>
