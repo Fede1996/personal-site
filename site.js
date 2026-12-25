@@ -440,7 +440,7 @@
 
         const azioni = document.createElement('div');
         azioni.className = 'cookie-azioni';
-        [['no', 'Rifiuta'], ['si', 'Accetta']].forEach(([scelta, etichetta]) => {
+        [['si', 'Accetta'], ['no', 'Rifiuta']].forEach(([scelta, etichetta]) => {
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'cookie-btn';
