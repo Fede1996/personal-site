@@ -381,7 +381,7 @@ h2.section-title {
 }
 .license-text.lead { font-size: 1.22rem; }
 footer {
-    padding: 50px;
+    padding: 44px 24px 54px;
     text-align: center;
     font-size: 0.95rem;
     color: #5a4778;
@@ -1508,6 +1508,16 @@ footer {
 @media (max-width: 850px) {
     .cosa-trovi-grid.cosa-trovi-due { grid-template-columns: 1fr; }
 }
+/* Quattro card: una griglia 2x2, mai 3 + 1 */
+.cosa-trovi-grid.cosa-trovi-quattro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (max-width: 600px) {
+    .cosa-trovi-grid.cosa-trovi-quattro { grid-template-columns: 1fr; }
+}
 .avviso-box {
     max-width: 720px;
     margin: 40px auto 0;
@@ -1801,20 +1811,34 @@ footer .footer-link {
 footer a:focus-visible,
 footer .footer-link:focus-visible { outline: 2px solid var(--viola); outline-offset: 3px; }
 
-/* Piè di pagina su due righe: la firma e, sotto, i link. Ogni riga si centra
-   da sola; su telefono la firma va a capo senza lasciare il puntino appeso. */
+/* Piè di pagina uguale in ogni pagina: la firma, i link e, in fondo, la PEC.
+   Una linea sottile lo separa dal contenuto; su telefono la firma va a capo
+   senza lasciare il puntino appeso. */
+footer {
+    max-width: 960px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(96, 43, 160, 0.22);
+}
 footer p { margin: 0; }
+.footer-firma { font-weight: 700; color: var(--inchiostro); }
 .footer-firma span + span::before { content: "\00a0\2022\00a0"; }
 .footer-links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px 26px;
-    margin-top: 14px;
+    gap: 10px 28px;
+    margin-top: 18px;
+}
+.footer-pec {
+    margin-top: 18px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    text-transform: none;
 }
 @media (max-width: 600px) {
     .footer-firma span { display: block; }
     .footer-firma span + span::before { content: none; }
+    .footer-links { gap: 10px 20px; }
 }
 .footer-links a,
 .footer-links .footer-link {
@@ -1822,6 +1846,8 @@ footer p { margin: 0; }
     letter-spacing: inherit;
     text-transform: inherit;
 }
+footer a:hover,
+footer .footer-link:hover { color: var(--viola); }
 
 /* ============ VIGNETTE ============ */
 /* I testi liberi della home sono detti dal cartografo: un balloon color
