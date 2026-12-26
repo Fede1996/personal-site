@@ -172,7 +172,7 @@
         var pronto = !!s.nome && tot > 0;
         btn.disabled = !pronto;
         hint.textContent = pronto
-            ? 'Pronto: il PDF si crea sul tuo dispositivo, senza salvare niente.'
+            ? 'Pronto: ' + (formato() === 'storie' ? 'le storie si creano' : 'il PDF si crea') + ' sul tuo dispositivo, senza salvare niente.'
             : (!s.nome && !tot ? 'Inserisci il nome e scegli almeno una luna per abilitare il download.'
                 : (!s.nome ? 'Inserisci il tuo nome per abilitare il download.' : 'Scegli almeno una luna per abilitare il download.'));
     }
@@ -183,9 +183,63 @@
         if (fill) fill.style.width = Math.round(p * 100) + '%';
         if (testoAv) testoAv.textContent = msg;
     }
+    var formati = document.querySelectorAll('input[name="formato"]');
+    function formato() { var r = document.querySelector('input[name="formato"]:checked'); return r ? r.value : 'pdf'; }
+    function etichettaBottone() { btn.textContent = formato() === 'storie' ? 'Crea le storie' : 'Genera il PDF'; }
+    Array.prototype.forEach.call(formati, function (r) { r.addEventListener('change', etichettaBottone); });
+
+    /* ---- storie Instagram ---- */
+    var risStorie = $('storie-risultato'), grigliaStorie = $('storie-griglia');
+    var btnZip = $('storie-zip'), btnCondividi = $('storie-condividi');
+    var storieCorrenti = [], nomeZip = 'storie-passaporto';
+    function liberaStorie() {
+        Array.prototype.forEach.call(grigliaStorie.querySelectorAll('img'), function (i) { URL.revokeObjectURL(i.src); });
+        grigliaStorie.textContent = ''; storieCorrenti = []; risStorie.hidden = true;
+    }
+    function scarica(blob, nome) {
+        var url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }
+    function mostraStorie(storie) {
+        liberaStorie(); storieCorrenti = storie;
+        storie.forEach(function (st, i) {
+            var li = el('li', 'storia-item');
+            var img = document.createElement('img');
+            img.src = URL.createObjectURL(st.blob); img.alt = 'Storia ' + (i + 1) + ' di ' + storie.length;
+            img.width = 270; img.height = 480; img.loading = 'lazy';
+            var b = el('button', 'storia-scarica', 'Scarica'); b.type = 'button';
+            b.addEventListener('click', function () { scarica(st.blob, st.nome); });
+            li.appendChild(img); li.appendChild(b); grigliaStorie.appendChild(li);
+        });
+        var files = storie.map(function (st) { return new File([st.blob], st.nome, { type: 'image/png' }); });
+        btnCondividi.hidden = !(navigator.canShare && navigator.canShare({ files: files }));
+        btnCondividi.onclick = function () { navigator.share({ files: files }).catch(function () {}); };
+        risStorie.hidden = false;
+        risStorie.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    btnZip.addEventListener('click', function () {
+        btnZip.disabled = true;
+        window.timbriStorie.zip(storieCorrenti).then(function (z) { scarica(z, nomeZip + '.zip'); })
+            .catch(function () {}).then(function () { btnZip.disabled = false; });
+    });
+    function generaStorie(s) {
+        if (!window.timbriStorie) { avv.hidden = false; progresso(0, 'Non riesco a creare le storie: riprova tra un attimo.'); return; }
+        btn.disabled = true; avv.hidden = false; liberaStorie(); progresso(0.02, 'Preparo le storie…');
+        nomeZip = 'storie-passaporto-' + (s.nome || 'esploratore').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        window.timbriStorie.genera(s, progresso).then(function (storie) {
+            progresso(1, 'Fatto: le storie sono pronte qui sotto.');
+            mostraStorie(storie);
+            var inv = $('newsletter-invito'); if (inv) inv.hidden = false;
+        }).catch(function () {
+            progresso(0, 'Qualcosa è andato storto nella creazione delle storie. Riprova.');
+        }).then(function () { aggiorna(); });
+    }
+
     btn.addEventListener('click', function () {
         var s = stato();
         if (!s.nome || !s.pianeti.length) return;
+        if (formato() === 'storie') { generaStorie(s); return; }
         if (!window.timbriPdf || !window.jspdf) {
             avv.hidden = false;
             progresso(0, 'Non riesco a creare il PDF: la libreria non si è caricata. Controlla la connessione e riprova.');
@@ -200,6 +254,7 @@
         }).then(function () { aggiorna(); });
     });
 
+    etichettaBottone();
     [campoNome, campoSopr].forEach(function (c) { c.addEventListener('input', aggiorna); });
     costruisciPicker();
     aggiorna();

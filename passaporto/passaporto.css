@@ -413,3 +413,71 @@
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+/* ============ SCELTA DEL FORMATO + STORIE INSTAGRAM ============ */
+.formato-scelta {
+    border: 0;
+    padding: 0;
+    margin: 0 auto 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+.formato-scelta legend {
+    width: 100%;
+    text-align: center;
+    font-family: var(--sans);
+    font-weight: 700;
+    color: var(--viola);
+    margin-bottom: 10px;
+}
+.formato-opzione {
+    flex: 1 1 220px;
+    max-width: 280px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    padding: 12px 16px;
+    border: 2px solid #c2be95;
+    border-radius: 14px;
+    background: #e8e4cd;
+    color: #161616;
+    font-family: var(--sans);
+    cursor: pointer;
+}
+.formato-opzione:has(input:checked) { border-color: var(--viola); box-shadow: 0 0 0 2px var(--viola); }
+.formato-opzione:has(input:focus-visible) { outline: 3px solid var(--viola); outline-offset: 2px; }
+.formato-opzione input { margin-top: 4px; accent-color: var(--viola); }
+.formato-opzione strong { display: block; }
+.formato-opzione small { display: block; font-size: 0.85rem; opacity: 0.8; }
+
+.storie-risultato { text-align: center; margin: 30px auto; max-width: 940px; }
+.storie-risultato p { max-width: 600px; margin-left: auto; margin-right: auto; }
+.storie-azioni { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 16px 0; }
+.storie-griglia {
+    list-style: none;
+    padding: 0;
+    margin: 24px auto 0;
+    max-width: 680px; /* tre per riga: sei storie fanno 3 + 3, sempre centrate */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 20px;
+}
+.storia-item { flex: 0 0 200px; display: flex; flex-direction: column; align-items: center; }
+.storia-item img { width: 200px; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; border: 2px solid #c2be95; background: #e8e4cd; display: block; }
+.storia-scarica {
+    margin-top: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--viola);
+    background: transparent;
+    color: var(--viola);
+    font-family: var(--sans);
+    font-weight: 700;
+    cursor: pointer;
+}
+.storia-scarica:hover { background: var(--viola); color: #e8e4cd; }

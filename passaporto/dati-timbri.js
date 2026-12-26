@@ -312,5 +312,5 @@ window.TIMBRI_DATI = {
    "testo": "Penso a una persona che conosco"
   }
  ],
- "sito": "https://www.gorrinoofficial.it/"
+ "sito": "https://www.gorrinoofficial.it"
 };

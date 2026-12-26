@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Il tuo Passaporto Neurodivergente - Una Voce Dal Profondo</title>
-    <meta name="description" content="Crea il tuo passaporto neurodivergente: scegli le lune che vuoi esplorare fra tutti gli otto pianeti, dagli un nome da esploratore e scarica il PDF.">
+    <meta name="description" content="Crea il tuo passaporto neurodivergente: scegli le lune che vuoi esplorare fra tutti gli otto pianeti, dagli un nome da esploratore e scarica il PDF o le storie Instagram.">
     <link rel="icon" type="image/png" href="../Asset/icon.png">
 
     <!-- Collegamento ai file CSS -->
@@ -79,8 +79,8 @@
                 <p>Apri i pianeti, scegli le lune e, per ognuna, dì perché: ti ci ritrovi un po', vuoi capirla meglio o pensi a qualcuno che conosci. Nessun obbligo, nessuna gerarchia: il passaporto è tuo.</p>
             </div>
             <div class="info-card">
-                <h3>3. Scarica il PDF</h3>
-                <p>Un timbro e una pagina per ogni pianeta che visiti, con le lune che hai scelto e il perché. In fondo trovi le domande da portare a un adulto di cui ti fidi e il QR del sito: è un buon modo per iniziare a parlarne.</p>
+                <h3>3. Scarica il PDF o le storie</h3>
+                <p>Scegli il formato. Il PDF ha un timbro e una pagina per ogni pianeta che visiti, con le lune che hai scelto e il perché, le domande da portare a un adulto di cui ti fidi e il QR del sito. Le storie Instagram sono immagini verticali, pronte da pubblicare, con lo stesso timbro e il link del sito.</p>
             </div>
         </div>
         <div class="avviso-box" role="note">
@@ -101,7 +101,7 @@
 
         <div class="avviso-box" role="note">
             <h3>I tuoi dati restano tuoi</h3>
-            <p>Nome, nome da esploratore e lune che scegli non vengono salvati né inviati a nessuno: il passaporto si crea direttamente sul tuo dispositivo e si scarica come PDF, senza registrazione e senza lasciare l'email. Il sito non conserva nulla di ciò che inserisci qui.</p>
+            <p>Nome, nome da esploratore e lune che scegli non vengono salvati né inviati a nessuno: il passaporto si crea direttamente sul tuo dispositivo e si scarica come PDF o come storie Instagram, senza registrazione e senza lasciare l'email. Il sito non conserva nulla di ciò che inserisci qui.</p>
         </div>
 
         <form class="passport-form" id="passport-form" novalidate>
@@ -134,6 +134,11 @@
         </aside>
 
         <div class="generate-row">
+            <fieldset class="formato-scelta">
+                <legend>Come lo vuoi?</legend>
+                <label class="formato-opzione"><input type="radio" name="formato" value="pdf" checked><span><strong>PDF</strong><small>Il passaporto da tenere o stampare</small></span></label>
+                <label class="formato-opzione"><input type="radio" name="formato" value="storie"><span><strong>Storie Instagram</strong><small>Immagini 1080×1920 da pubblicare</small></span></label>
+            </fieldset>
             <button type="button" class="amazon-btn generate-btn" id="genera-pdf" disabled>Genera il PDF</button>
             <p class="generate-hint" id="generate-hint">Inserisci il nome e scegli almeno una luna per abilitare il download.</p>
 
@@ -145,6 +150,17 @@
                 <p class="avanzamento-testo" id="avanzamento-testo" aria-live="polite"></p>
             </div>
         </div>
+
+        <!-- Storie Instagram pronte: anteprima, download singolo o tutte insieme -->
+        <section class="storie-risultato" id="storie-risultato" hidden aria-live="polite">
+            <h3>Le tue storie sono pronte</h3>
+            <p>Salvale e pubblicale in ordine. Sul telefono, tieni premuta un'immagine per salvarla, oppure usa «Condividi».</p>
+            <div class="storie-azioni">
+                <button type="button" class="amazon-btn" id="storie-zip">Scarica tutte (ZIP)</button>
+                <button type="button" class="amazon-btn" id="storie-condividi" hidden>Condividi</button>
+            </div>
+            <ol class="storie-griglia" id="storie-griglia"></ol>
+        </section>
 
         <!-- Invito alla newsletter: compare DOPO il download e solo se il PDF è
              stato generato. È facoltativo: il passaporto non dipende da questo
@@ -258,6 +274,7 @@
     <script src="dati-timbri.js" defer></script>
     <script src="timbri-glifi.js" defer></script>
     <script src="timbri-pdf.js" defer></script>
+    <script src="timbri-storie.js" defer></script>
     <script src="timbri.js" defer></script>
 </body>
 </html>
