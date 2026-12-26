@@ -2648,3 +2648,16 @@ a:hover > .g-chip, a:focus-visible > .g-chip { fill: rgba(96, 43, 160, 0.18); }
 }
 
 .autore-card .autore-nota { font-size: 0.98rem; opacity: 0.8; }
+/* Link nel testo (La Pupa e il Secchione): stessa resa dei link del sito,
+   in linea con il testo invece del blu predefinito del browser. */
+.autore-card .autore-bio a {
+    color: var(--viola);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--viola);
+    padding-bottom: 1px;
+    transition: opacity 0.3s;
+}
+.autore-card .autore-bio a:hover { opacity: 0.6; }
+.autore-card .autore-bio a:focus-visible { outline: 2px solid var(--viola); outline-offset: 3px; border-radius: 2px; }
+.autore-card .autore-bio a em { font-family: var(--serif-it); font-style: normal; }
