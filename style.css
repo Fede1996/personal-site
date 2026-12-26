@@ -2494,7 +2494,7 @@ a:hover > .g-chip, a:focus-visible > .g-chip { fill: rgba(96, 43, 160, 0.18); }
     html, body { background: #fff !important; color: #000 !important; }
     .aurora-bg, header, .mobile-menu, .skip-link, .back-to-top, .hamburger,
     .footer-links, .btn-group, .amazon-btn, .brevo-form, .mailing-block,
-    .schedario-linguette, .indice-lettere, .indice-cerca, form, #newsletter-invito,
+    .schedario-linguette, .indice-lettere, .indice-cerca, form,
     .section-support, .passport-form, .generate-row { display: none !important; }
     .schedario-pannello[hidden] { display: block !important; }
     .schedario .schedario-pannello .voce-label {

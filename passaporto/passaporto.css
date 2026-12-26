@@ -10,8 +10,7 @@
 /* Titoli centrati come nel resto del sito (questa sezione non ereditava
    text-align dalle altre, e i titoli restavano a sinistra) */
 .section-passaporto-builder > .section-title,
-.section-passaporto-builder .preview-title,
-.section-passaporto-builder .gate-title {
+.section-passaporto-builder .preview-title {
     text-align: center;
 }
 .section-passaporto-builder .license-text.lead {
@@ -404,25 +403,6 @@
     font-weight: 700;
 }
 
-.newsletter-gate {
-    background: rgba(247, 231, 212, 0.92);
-    border-radius: 20px;
-    box-shadow: var(--ombra);
-    padding: clamp(26px, 5vw, 44px);
-    margin: 40px auto 0;
-    max-width: 720px;
-    text-align: center;
-}
-.gate-title {
-    font-family: var(--sans);
-    font-size: 1.35rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 16px;
-}
-.gate-frame-wrap { margin: 26px 0; }
-.gate-frame-wrap .brevo-form { text-align: left; }
-.gate-fallback { margin-top: 12px; font-family: var(--sans); font-size: 0.95rem; }
 .privacy-note {
     font-family: var(--sans);
     font-size: 0.85rem;

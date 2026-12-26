@@ -17,7 +17,6 @@
     const avanzamento = document.getElementById('avanzamento');
     const avanzFill = document.getElementById('avanzamento-fill');
     const avanzTesto = document.getElementById('avanzamento-testo');
-    const invito = document.getElementById('newsletter-invito');
 
     if (!picker || typeof PIANETI === 'undefined') return;
 
@@ -180,8 +179,7 @@
     update();
 
     // ---------- Generazione del PDF ----------
-    // Nessun passaggio obbligato: nome e almeno una luna bastano. La
-    // newsletter è un invito facoltativo che compare dopo il download.
+    // Nessun passaggio obbligato: nome e almeno una luna bastano.
 
     // Messaggio accanto al pulsante di generazione: è l'unico posto dove
     // l'utente guarda quando non succede nulla.
@@ -243,7 +241,6 @@
             );
             aggiornaAvanzamento('Fatto!', 1, 1);
             messaggio('Fatto! Il passaporto è stato scaricato: controlla la cartella dei download.', 'info');
-            if (invito) invito.hidden = false;
             return true;
         } catch (e) {
             messaggio('Non sono riuscito a generare il PDF' + (e && e.message ? ': ' + e.message : '') + '. Riprova, o ricarica la pagina.', 'errore');

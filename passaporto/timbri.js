@@ -230,7 +230,6 @@
         window.timbriStorie.genera(s, progresso).then(function (storie) {
             progresso(1, 'Fatto: le storie sono pronte qui sotto.');
             mostraStorie(storie);
-            var inv = $('newsletter-invito'); if (inv) inv.hidden = false;
         }).catch(function () {
             progresso(0, 'Qualcosa è andato storto nella creazione delle storie. Riprova.');
         }).then(function () { aggiorna(); });
@@ -248,7 +247,6 @@
         btn.disabled = true; avv.hidden = false; progresso(0.02, 'Preparo il passaporto…');
         window.timbriPdf.genera(s, progresso).then(function () {
             progresso(1, 'Fatto: il passaporto è stato scaricato.');
-            var inv = $('newsletter-invito'); if (inv) inv.hidden = false;
         }).catch(function () {
             progresso(0, 'Qualcosa è andato storto nella creazione del PDF. Riprova.');
         }).then(function () { aggiorna(); });
