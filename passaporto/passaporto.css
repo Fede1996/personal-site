@@ -87,9 +87,16 @@
 }
 .planet-panel {
     background: rgba(247, 231, 212, 0.92);
+    border: 1px solid rgba(96, 43, 160, 0.22);
     border-radius: 20px;
     box-shadow: var(--ombra);
     overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.planet-panel:hover { border-color: rgba(96, 43, 160, 0.5); }
+.planet-panel[open] {
+    border-color: var(--viola);
+    box-shadow: 0 6px 22px rgba(96, 43, 160, 0.18);
 }
 .planet-panel summary {
     list-style: none;
@@ -97,13 +104,38 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 18px;
-    padding: 22px clamp(18px, 4vw, 30px);
+    gap: 10px 16px;
+    padding: 20px clamp(18px, 4vw, 30px);
     font-family: var(--sans);
+    transition: background 0.25s ease;
 }
 .planet-panel summary::-webkit-details-marker { display: none; }
+.planet-panel summary:hover { background: rgba(96, 43, 160, 0.07); }
+/* Aperto: la testata prende il viola del sito, testo crema */
+.planet-panel[open] > summary { background: var(--viola); }
+.planet-panel[open] > summary .planet-name { color: var(--crema); }
+.planet-panel[open] > summary .planet-theme { color: #f9cd72; }
+.planet-panel[open] > summary .planet-dot {
+    box-shadow: 0 0 0 3px rgba(247, 231, 212, 0.55);
+}
+/* Freccia: ruota quando il pannello si apre */
+.planet-panel summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    margin-left: 4px;
+    border-right: 2.5px solid var(--viola);
+    border-bottom: 2.5px solid var(--viola);
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.3s ease, border-color 0.25s ease;
+}
+.planet-panel[open] > summary::after {
+    transform: rotate(-135deg) translateY(-2px);
+    border-color: var(--crema);
+}
 .planet-panel summary:focus-visible {
-    outline: 2px solid var(--viola);
+    outline: 2px solid var(--inchiostro);
     outline-offset: -4px;
     border-radius: 20px;
 }
@@ -113,6 +145,7 @@
     border-radius: 50%;
     flex-shrink: 0;
     box-shadow: 0 2px 6px rgba(33, 21, 51, 0.25);
+    transition: box-shadow 0.25s ease;
 }
 .planet-name {
     font-size: 1.25rem;
@@ -128,11 +161,29 @@
 }
 .planet-count {
     margin-left: auto;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--viola);
+    padding: 4px 12px;
+    border: 1px solid rgba(96, 43, 160, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
+/* Almeno una luna scelta: pillola viola piena */
+.planet-panel.ha-scelte .planet-count {
+    background: var(--viola);
+    border-color: var(--viola);
+    color: var(--crema);
+}
+.planet-panel[open].ha-scelte .planet-count {
+    background: var(--crema);
+    border-color: var(--crema);
+    color: var(--viola);
+}
+.planet-panel[open] > summary .planet-count:not(:empty) { border-color: rgba(247, 231, 212, 0.6); }
 .planet-panel-body {
     padding: 0 clamp(18px, 4vw, 30px) 26px;
     border-top: 1px solid rgba(96, 43, 160, 0.12);
@@ -432,27 +483,43 @@
     color: var(--viola);
     margin-bottom: 10px;
 }
+.formato-scelta legend {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+}
 .formato-opzione {
+    position: relative;
     flex: 1 1 220px;
     max-width: 280px;
     display: flex;
-    gap: 10px;
+    gap: 12px;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     text-align: left;
-    padding: 12px 16px;
-    border: 2px solid #c2be95;
+    padding: 14px 18px;
+    border: 2px solid rgba(96, 43, 160, 0.3);
     border-radius: 14px;
-    background: #e8e4cd;
-    color: #161616;
+    background: rgba(247, 231, 212, 0.92);
+    color: var(--inchiostro);
     font-family: var(--sans);
     cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.08s ease;
 }
-.formato-opzione:has(input:checked) { border-color: var(--viola); box-shadow: 0 0 0 2px var(--viola); }
-.formato-opzione:has(input:focus-visible) { outline: 3px solid var(--viola); outline-offset: 2px; }
-.formato-opzione input { margin-top: 4px; accent-color: var(--viola); }
-.formato-opzione strong { display: block; }
-.formato-opzione small { display: block; font-size: 0.85rem; opacity: 0.8; }
+.formato-opzione:hover { border-color: var(--viola); background: rgba(96, 43, 160, 0.1); }
+.formato-opzione:active { transform: scale(0.98); }
+/* Opzione scelta: viola pieno, testo crema, come i pulsanti del sito */
+.formato-opzione:has(input:checked) {
+    border-color: var(--viola);
+    background: var(--viola);
+    color: var(--crema);
+    box-shadow: var(--ombra);
+}
+.formato-opzione:has(input:focus-visible) { outline: 3px solid var(--inchiostro); outline-offset: 3px; }
+.formato-opzione input { margin: 0; accent-color: var(--viola); width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+.formato-opzione:has(input:checked) input { accent-color: #f9cd72; }
+.formato-opzione strong { display: block; text-transform: uppercase; letter-spacing: 1px; font-size: 0.95rem; }
+.formato-opzione small { display: block; font-size: 0.82rem; opacity: 0.85; margin-top: 2px; }
 
 .storie-risultato { text-align: center; margin: 30px auto; max-width: 940px; }
 .storie-risultato p { max-width: 600px; margin-left: auto; margin-right: auto; }
@@ -468,7 +535,7 @@
     gap: 24px 20px;
 }
 .storia-item { flex: 0 0 200px; display: flex; flex-direction: column; align-items: center; }
-.storia-item img { width: 200px; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; border: 2px solid #c2be95; background: #e8e4cd; display: block; }
+.storia-item img { width: 200px; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; border: 2px solid rgba(96, 43, 160, 0.35); background: var(--crema); display: block; }
 .storia-scarica {
     margin-top: 8px;
     padding: 8px 16px;
@@ -480,4 +547,4 @@
     font-weight: 700;
     cursor: pointer;
 }
-.storia-scarica:hover { background: var(--viola); color: #e8e4cd; }
+.storia-scarica:hover { background: var(--viola); color: var(--crema); }

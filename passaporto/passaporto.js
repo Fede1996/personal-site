@@ -121,6 +121,7 @@
             const n = panel.querySelectorAll('.moon-check:checked').length;
             panel.querySelector('.planet-count').textContent =
                 n === 1 ? '1 luna selezionata' : n + ' lune selezionate';
+            panel.classList.toggle('ha-scelte', n > 0);
         });
 
         // Anteprima identità
