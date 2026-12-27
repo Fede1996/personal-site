@@ -135,11 +135,7 @@
         var cx = W / 2;
         testoCentrato(doc, 'U N A   V O C E   D A L   P R O F O N D O', 32, 8, 'bold', VIOLA);
         // Disco con la mascotte e il timbro UVDP che lo sigilla
-        var cy = 78, R = 31, t = miscela(VIOLA, 0.12);
-        doc.setFillColor(t[0], t[1], t[2]); doc.setDrawColor(VIOLA[0], VIOLA[1], VIOLA[2]); doc.setLineWidth(0.8);
-        doc.circle(cx, cy, R, 'FD');
-        doc.setLineWidth(0.3); if (doc.setLineDashPattern) doc.setLineDashPattern([0.6, 1.6], 0);
-        doc.circle(cx, cy, R + 3.2, 'S'); if (doc.setLineDashPattern) doc.setLineDashPattern([], 0);
+        var cy = 78;
         mascotte(doc, mascotte0, cx - 21, cy - 21, 42);
         timbro(doc, cx + 25, cy + 23, 15, VIOLA, 'UVDP', 'esploratore', 'uvdp');
         testoCentrato(doc, 'PASSAPORTO', 133, 29, 'bold', INK);
@@ -157,10 +153,7 @@
         // Tutto sull'asse centrale: etichetta, disco con la mascotte, titolo, regola, schede delle lune
         doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(rgb[0], rgb[1], rgb[2]);
         doc.text(p.nome.toUpperCase().split('').join(' '), cx, 23, { align: 'center' });
-        var cy = 44, R = 19;
-        doc.setFillColor(Math.round(CREMA[0] + (rgb[0] - CREMA[0]) * 0.14), Math.round(CREMA[1] + (rgb[1] - CREMA[1]) * 0.14), Math.round(CREMA[2] + (rgb[2] - CREMA[2]) * 0.14));
-        doc.setDrawColor(rgb[0], rgb[1], rgb[2]); doc.setLineWidth(0.5);
-        doc.circle(cx, cy, R, 'FD');
+        var cy = 44;
         mascotte(doc, mascottaPianeta, cx - 14, cy - 14, 28);
         timbro(doc, cx + 22, cy + 15, 14, rgb, p.nome, p.lune.length + (p.lune.length === 1 ? ' luna' : ' lune'), p.id);
         doc.setFont('helvetica', 'bold'); doc.setTextColor(rgb[0], rgb[1], rgb[2]);

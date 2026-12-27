@@ -167,15 +167,12 @@
         return { righe: righe, d: d };
     }
     function disegnaLuna(ctx, img, x, y, r, col) {
-        cerchio(ctx, x, y, r, KAKI);
         if (img) {
             ctx.save();
-            ctx.beginPath(); ctx.arc(x, y, r - 3, 0, Math.PI * 2); ctx.clip();
             var l = Math.max(img.naturalWidth, img.naturalHeight) || 1, sc = (r * 2 - 6) / l * 1.05;
             ctx.drawImage(img, x - img.naturalWidth * sc / 2, y - img.naturalHeight * sc / 2, img.naturalWidth * sc, img.naturalHeight * sc);
             ctx.restore();
         }
-        cerchio(ctx, x, y, r, null, col, 4);
     }
 
     /* ---------- le storie ---------- */
@@ -228,8 +225,6 @@
         testo(ctx, p.nome.toUpperCase() + (parti > 1 ? '  ·  ' + parte + '/' + parti : ''), cx, 200, 'bold 40px ' + SANS, p.hex, 'center', 10);
         // Disco con la mascotte del pianeta
         var cy = 470, R = 205;
-        cerchio(ctx, cx, cy, R, rgba(p.hex, 0.13), p.hex, 6);
-        ctx.save(); ctx.setLineDash([2, 16]); ctx.lineCap = 'round'; cerchio(ctx, cx, cy, R + 26, null, p.hex, 5); ctx.restore();
         mascotte(ctx, immagini[p.id], cx - 4, cy + 4, 360);
         timbro(ctx, cx + 178, cy + 168, 112, p.hex, p.nome, lune.length + (lune.length === 1 ? ' luna' : ' lune'), p.id, -10);
         // Titolo
