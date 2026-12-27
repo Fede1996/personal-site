@@ -69,7 +69,7 @@
                     try {
                         var cv = document.createElement('canvas'); cv.width = 120; cv.height = 120;
                         var cx = cv.getContext('2d');
-                        cx.fillStyle = 'rgb(' + CREMA.join(',') + ')'; cx.fillRect(0, 0, 120, 120);
+                        cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, 120, 120);
                         cx.drawImage(img, 0, 0, 120, 120);
                         esci(cv.toDataURL('image/jpeg', 0.85));
                     } catch (e) { esci(null); }

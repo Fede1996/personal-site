@@ -167,8 +167,10 @@
         return { righe: righe, d: d };
     }
     function disegnaLuna(ctx, img, x, y, r, col) {
+        cerchio(ctx, x, y, r, '#ffffff');
         if (img) {
             ctx.save();
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
             var l = Math.max(img.naturalWidth, img.naturalHeight) || 1, sc = (r * 2 - 6) / l * 1.05;
             ctx.drawImage(img, x - img.naturalWidth * sc / 2, y - img.naturalHeight * sc / 2, img.naturalWidth * sc, img.naturalHeight * sc);
             ctx.restore();
