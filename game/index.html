@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>The Last Scribble — Demo</title>
+<meta name="claude:search" content="Demo giocabile di The Last Scribble, un gioco di carte roguelite di horror cosmico in stile dark ink. Scegli tre Rune di dèi lovecraftiani, gioca carte con Mana, Riserva, sacrifici e Follia che trasforma le carte, e affronta un nemico controllato dall'IA. Estetica nera e inchiostro, simile a Inscryption.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ===== Palette (da personal-site-new) ===== */
+:root{
+  --crema:#f7e7d4; --viola:#602ba0; --ink:#211533;
+  --viola-l:#9a63e6; --viola-m:#583d8c; --viola-d:#3a1a66; --ink-d:#130b20; --grigio:#4a4054;
+  --paper:var(--crema); --muted:#b3a3c4; --line:#583d8c; --accent:var(--viola-l);
+  --fol:#9a63e6; --hp:#d4483d; --aza:#3fb0b0; --mana:#8bb6ff; --res:#f2c15b;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Arimo',system-ui,sans-serif;
+  --bg:radial-gradient(ellipse at 50% 0%,#3a1f63 0%,#211533 55%,#130b20 100%);
+  /* Scala di adattamento: fit() (JS) calcola --z dalla finestra e le dimensioni "virtuali" --W/--H.
+     Tutta l'interfaccia vive in #app con transform:scale(var(--z)), così a qualsiasi finestra si vede tutto senza scorrere. */
+  --z:1; --W:100vw; --H:100vh;
+}
+body[data-portal="abisso"]{--accent:#e0523f;--bg:radial-gradient(ellipse at 50% 0%,#5a1a2a 0%,#211533 55%,#130b20 100%)}
+body[data-portal="biblioteca"]{--accent:#6aa5ff;--bg:radial-gradient(ellipse at 50% 0%,#1d3a7a 0%,#211533 55%,#130b20 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg) fixed,var(--ink-d);color:var(--crema);font-family:var(--sans);transition:background .8s;overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2{font-family:var(--serif);font-weight:normal;margin:0;letter-spacing:.02em}
+#app{transform:scale(var(--z));transform-origin:0 0;width:var(--W);height:var(--H);overflow:hidden}
+.screen{display:none;height:100%;padding:18px;overflow:hidden}
+#app[data-screen="pick"] #pick,#app[data-screen="build"] #build,#app[data-screen="game"] #game,#app[data-screen="map"] #map{display:flex}
+
+/* ===== Bottoni ===== */
+.btn{background:linear-gradient(#7a3fc4,#602ba0 60%,#4a1f80);border:2px solid var(--crema);border-radius:999px;color:var(--crema);
+  padding:9px 22px;font-weight:700;letter-spacing:.06em;font-size:13px;text-shadow:0 1px 1px #0008;
+  box-shadow:0 3px 0 #2a1250,0 6px 14px #0008,inset 0 1px 0 #fff4;transition:.12s}
+.btn:hover:not(:disabled){filter:brightness(1.2);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #2a1250}
+.btn:disabled{filter:grayscale(.9) brightness(.55);cursor:not-allowed}
+.btn.end{font-size:15px;padding:12px 10px;width:100%}
+.btn.end.go{animation:glow 1.4s infinite alternate}
+@keyframes glow{to{box-shadow:0 3px 0 #2a1250,0 0 22px 2px var(--viola-l),inset 0 1px 0 #fff4}}
+
+/* ===== Gemme (costo / attacco / vita) ===== */
+.gem{position:absolute;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;font-size:16px;
+  border:2px solid var(--crema);box-shadow:0 2px 5px #000a,inset 0 2px 3px #fff5;text-shadow:0 1px 2px #000b;z-index:2}
+.gem.cost{left:-9px;top:-9px;width:34px;height:34px;font-size:19px;background:radial-gradient(circle at 35% 30%,#a9c9ff,#3b6fd0 60%,#1d3a7a)}
+.gem.atk{left:-8px;bottom:-8px;background:radial-gradient(circle at 35% 30%,#fff2c7,#e0b040 60%,#8a6410);color:#fff}
+.gem.hp{right:-8px;bottom:-8px;background:radial-gradient(circle at 35% 30%,#ff9a8e,#d4483d 60%,#7a1a14);color:#fff}
+.gem.hp.hurt{color:#ffd0c8;animation:hurt 1s infinite alternate}
+@keyframes hurt{to{filter:brightness(1.4)}}
+
+/* ===== Schermata Rune ===== */
+#pick{flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#pick h1{font-size:44px;margin-top:0;text-shadow:0 0 30px var(--viola)}
+#pick p{color:var(--muted);margin:0;max-width:820px;text-align:center;line-height:1.5}
+.gods{display:flex;flex-wrap:wrap;gap:34px 12px;justify-content:center;width:min(1500px,100%);margin:20px auto 0}
+.god{position:relative;flex:1 1 150px;max-width:196px;min-height:176px;display:flex;flex-direction:column;align-items:center;border:2px solid var(--viola-m);border-radius:14px;background:linear-gradient(#2e1d4a,#1a102c);padding:48px 10px 12px;text-align:center;cursor:pointer;transition:.15s}
+.god .ic{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:34px;
+  border:3px solid var(--crema);background:radial-gradient(circle at 40% 30%,var(--rc),#000 130%);box-shadow:0 4px 10px #000a}
+.god b{display:block;font-family:var(--serif);font-weight:normal;font-size:23px}
+.god small{display:block;color:var(--muted);margin-top:4px;font-size:11.5px}
+.god:hover{transform:translateY(-4px)}
+.god.on{border-color:var(--crema);box-shadow:0 0 0 2px var(--rc),0 0 28px -2px var(--rc)}
+
+/* ===== Layout partita ===== */
+#game{gap:10px;padding:10px;overflow:hidden}
+#side{width:236px;flex:none;display:flex;flex-direction:column;gap:9px;border:3px solid var(--viola-m);border-radius:14px;
+  background:linear-gradient(#2a1a45,#190f2c);padding:12px;overflow:auto;box-shadow:inset 0 0 20px #0008}
+#arena{flex:1;display:flex;flex-direction:column;min-width:0;gap:0;position:relative;border:6px solid var(--viola-m);border-radius:18px;
+  background:radial-gradient(ellipse at 50% 50%,#4a2c7a 0%,#2e1b4d 55%,#1c1030 100%);box-shadow:inset 0 0 60px #000c,0 0 0 2px var(--ink-d),0 8px 30px #000a;overflow:hidden}
+#arena::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 6px);mix-blend-mode:overlay}
+#logbox{width:210px;flex:none;border:3px solid var(--viola-m);border-radius:14px;background:#150c24;padding:8px 10px;font-size:11.5px;line-height:1.35;overflow:auto;box-shadow:inset 0 0 14px #000a}
+#logbox div{padding:3px 0;border-bottom:1px dotted #3a2a58;color:#c9bad9}
+#logbox .p{color:var(--crema)}#logbox .e{color:#ff9f93}#logbox .m{color:#c9a2ff}#logbox .x{color:var(--mana)}
+.bar{height:13px;background:#12091f;border:2px solid var(--viola-m);border-radius:8px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 60%,#000));transition:width .35s}
+.bar u{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#0006 calc(10% - 1px) 10%)}
+.lbl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.lbl span:first-child{font-family:var(--serif);font-size:15px;color:var(--muted)}
+.runes{display:flex;gap:6px;padding-top:4px}
+.rune{flex:1;text-align:center;border:2px solid var(--crema);border-radius:10px;background:radial-gradient(circle at 50% 20%,var(--rc),#1a102c 120%);padding:3px 0;font-size:10.5px;box-shadow:0 2px 6px #000a}
+.rune b{display:block;font-size:19px;font-weight:normal}
+.pips{display:flex;gap:3px;flex-wrap:wrap}
+.pip{width:15px;height:19px;clip-path:polygon(50% 0,100% 30%,100% 70%,50% 100%,0 70%,0 30%);background:color-mix(in srgb,var(--c) 22%,#1a102c)}
+.pip.f{background:radial-gradient(circle at 35% 30%,#fff,var(--c) 55%,#000 140%);filter:drop-shadow(0 0 4px var(--c))}
+.pip.d{opacity:.2}
+.portalbar{font-family:var(--serif);font-size:17px;text-align:center;color:var(--crema);border:2px solid var(--accent);border-radius:999px;padding:3px;background:#12091f;box-shadow:0 0 12px -2px var(--accent)}
+.hint{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:9;background:var(--ink-d);border:2px solid var(--crema);border-radius:999px;padding:7px 8px 7px 18px;font-size:13px;display:flex;gap:12px;align-items:center;box-shadow:0 0 24px var(--viola-l)}
+.hint .btn{padding:4px 14px}
+
+/* ===== Potere dell'Eroe (medaglione a termometro) ===== */
+.hpw{display:flex;gap:10px;align-items:center;border:2px solid var(--viola-m);border-radius:12px;background:#12091f;padding:8px}
+.medal{flex:none;width:76px;height:76px;border-radius:50%;border:3px solid var(--crema);position:relative;display:grid;place-items:center;
+  background:conic-gradient(var(--viola-l) calc(var(--t)*1%),#2a1a45 0);box-shadow:0 3px 8px #000a;transition:.2s}
+.medal::before{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#4a2c7a,#1a102c);border:2px solid var(--viola-m)}
+.medal span{position:relative;font-size:26px;line-height:1}
+.medal small{position:absolute;bottom:-9px;background:var(--ink-d);border:1px solid var(--crema);border-radius:9px;padding:0 6px;font-size:10px}
+.medal:not(:disabled):hover{transform:scale(1.07) rotate(-4deg);box-shadow:0 0 18px var(--viola-l)}
+.medal:disabled{filter:grayscale(.7) brightness(.7);cursor:default}
+.hpw p{margin:0;font-size:10.5px;color:var(--muted);line-height:1.3}
+
+/* ===== Eroe nemico ===== */
+.ehead{display:flex;align-items:center;justify-content:center;gap:34px;padding:8px 10px 0;position:relative;z-index:1}
+.backs{display:flex;min-width:120px;justify-content:flex-end}
+.backs i{width:26px;height:38px;margin-left:-14px;border-radius:4px;border:1.5px solid var(--crema);background:linear-gradient(135deg,var(--viola),var(--ink));box-shadow:0 2px 4px #000a}
+.hero{position:relative;width:104px;text-align:center;cursor:default;transition:.2s}
+.hero .face{width:92px;height:92px;margin:0 auto;border-radius:50%;border:4px solid var(--crema);display:grid;place-items:center;font-size:46px;
+  background:radial-gradient(circle at 40% 30%,#6a3fb0,#1c1030);box-shadow:0 0 0 3px var(--viola-m),0 6px 14px #000a}
+.hero .gem{right:0;bottom:12px;width:36px;height:36px;font-size:18px}
+.hero .ribbon{margin-top:4px}
+.hero.ok .face{box-shadow:0 0 0 3px #7be07b,0 0 22px #7be07b;cursor:pointer;animation:pul .9s infinite alternate}
+.hero.dim{opacity:.6}
+.emana{min-width:120px;font-size:12px;color:var(--muted)}
+.ribbon{display:inline-block;max-width:100%;background:linear-gradient(#3a1a66,#2a1250);border:1.5px solid var(--crema);border-radius:4px;padding:1px 10px;
+  font-family:var(--serif);font-size:15px;line-height:1.25;box-shadow:0 2px 4px #000a}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;min-height:140px;flex:1;position:relative;z-index:1;padding:6px 12px 22px}
+.row.enemy{border-bottom:2px solid #ffffff18}
+.row.mine{border-top:2px solid #ffffff18}
+.row .empty{color:#ffffff22;font-family:var(--serif);font-size:22px;letter-spacing:.1em}
+.pstrip{display:flex;justify-content:center;padding:2px;font-size:11.5px;color:var(--muted);z-index:1;position:relative}
+.hand{display:flex;justify-content:center;align-items:flex-end;min-height:232px;padding:0 0 36px;margin-top:-4px;position:relative;z-index:3}
+/* le carte in mano si sovrappongono quanto serve per stare sempre nell'arena (--ml la calcola fit/renderArena) */
+.hand .card{margin:0 0 0 var(--ml,-18px)}
+.hand .card:first-child{margin-left:0}
+
+/* ===== Servitori sul campo ===== */
+.mn{width:98px;height:126px;position:relative;cursor:pointer;transition:transform .15s,filter .2s;flex:none}
+.mn .win,.card .win{width:100%;display:grid;place-items:center;overflow:hidden}
+.mn .win{height:98px;border-radius:50% / 46%;border:4px solid var(--rc);background:radial-gradient(circle at 50% 35%,#6a3fb0,#1c1030);
+  box-shadow:0 0 0 2px var(--crema),0 6px 12px #000b;font-size:44px}
+.mn .mname{position:absolute;left:-4px;right:-4px;bottom:10px;text-align:center;font-family:var(--serif);font-size:13px;line-height:1.1;
+  background:linear-gradient(#3a1a66cc,#1c1030f0);border-top:1px solid var(--crema);border-bottom:1px solid var(--crema);padding:1px 14px;z-index:1}
+.mn .badge{position:absolute;top:-8px;left:0;right:0;text-align:center;font-size:10px;z-index:3;text-shadow:0 1px 2px #000}
+.mn.def .win{border-radius:14px;border:5px solid #8e8a99;background:radial-gradient(circle at 50% 35%,#5a5568,#221b30);box-shadow:0 0 0 3px #3b3646,0 6px 12px #000b}
+.mn.atk .win{border-color:var(--viola-l);box-shadow:0 0 0 2px var(--crema),0 0 20px var(--viola-l)}
+.mn.rest{filter:saturate(.5) brightness(.8)}
+.mn.ready{animation:ready 1s infinite alternate}
+@keyframes ready{to{filter:drop-shadow(0 0 12px #7be07b)}}
+.mn .pbtn{position:absolute;bottom:-26px;left:0;right:0;z-index:4}
+.mn:hover{transform:translateY(-4px)}
+.pbtn{display:flex;gap:4px;justify-content:center}
+.pbtn button{background:var(--ink-d);border:1.5px solid var(--viola-m);border-radius:8px;padding:0 7px;font-size:13px;line-height:20px}
+.pbtn button.on{border-color:var(--crema);background:var(--viola)}
+.pbtn button:disabled{opacity:.3;cursor:not-allowed}
+.stat-zz{color:#aebcff}
+
+/* ===== Carte in mano ===== */
+.card{width:134px;height:188px;position:relative;border-radius:12px;border:3px solid var(--crema);flex:none;cursor:pointer;
+  background:linear-gradient(#4a2c7a,#2a1850);padding:8px 8px 6px;display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 0 0 2px var(--ink-d),0 6px 14px #000c;transition:transform .18s,box-shadow .2s,filter .2s;
+  transform:translateY(var(--y,0)) rotate(var(--r,0));transform-origin:50% 130%;margin:0 -9px}
+.card .win{height:76px;border-radius:50% / 44%;border:3px solid transparent;background:radial-gradient(circle at 50% 35%,var(--rc),#1c1030 120%) padding-box,linear-gradient(135deg,var(--rc),var(--rc2,var(--rc))) border-box;font-size:40px}
+.card .ribbon{margin-top:-6px;position:relative;z-index:1;font-size:14px;text-align:center}
+.card .ty{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.card .box{flex:1;width:100%;margin-top:3px;background:var(--crema);color:var(--ink);border-radius:6px;padding:4px 5px;text-align:center;
+  font-size:10.5px;line-height:1.2;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:inset 0 0 8px #602ba033}
+.card .box p{margin:0}.card .box em{font-style:normal;font-size:9px;font-weight:700;color:var(--viola)}
+.rgems{position:absolute;right:-9px;top:-9px;display:flex;flex-direction:column;gap:2px;z-index:2}.rgem{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:2px solid var(--crema);box-shadow:0 2px 4px #000a}
+.card.hc:hover{transform:translateY(-62px) rotate(0) scale(1.4);z-index:20;box-shadow:0 0 0 2px var(--ink-d),0 0 26px var(--viola-l)}
+.card.no{filter:grayscale(.75) brightness(.65)}
+.card.mad{box-shadow:0 0 0 2px #c9a2ff,0 0 20px #c9a2ff;animation:mad 1.6s infinite alternate}
+@keyframes mad{to{box-shadow:0 0 0 2px #fff,0 0 30px #d8b8ff}}
+.card:not(.no):not(.mad){box-shadow:0 0 0 2px var(--ink-d),0 0 14px -2px #7be07b66,0 6px 14px #000c}
+.card.ok,.mn.ok .win{outline:3px dashed #7be07b;outline-offset:3px}
+.mn.ok .win{outline-offset:2px}
+.card.pick,.mn.pick .win{outline:4px solid #ffe27a;outline-offset:3px}
+@keyframes pul{to{filter:brightness(1.35)}}
+.card.dim,.mn.dim{opacity:.5}
+.hit{animation:hit .4s}
+@keyframes hit{25%{transform:translateX(-6px);filter:brightness(2.2) sepia(1) hue-rotate(-30deg)}60%{transform:translateX(6px)}}
+
+/* ===== Overlay / toast ===== */
+#overlay{position:fixed;inset:0;background:#0009;backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:50;text-align:center}
+#overlay.on{display:flex}
+.modal{border:4px solid var(--viola-m);outline:2px solid var(--ink-d);border-radius:18px;background:linear-gradient(var(--crema),#e8d2b8);color:var(--ink);
+  padding:28px 38px;max-width:min(600px,calc(var(--W)*.94));max-height:calc(var(--H)*.94);overflow:auto;transform:scale(var(--z));flex:none;display:flex;flex-direction:column;gap:14px;align-items:center;box-shadow:0 20px 60px #000}
+.modal h2{font-size:42px;color:var(--viola)}
+.modal p{margin:0;color:var(--grigio);line-height:1.45}
+.opts{display:flex;gap:12px}
+.opt{border:3px solid var(--viola-m);border-radius:12px;background:#fff8;padding:14px 10px;width:170px;cursor:pointer;transition:.15s}
+.opt:hover{transform:translateY(-4px);background:#fff;border-color:var(--viola)}
+.opt b{display:block;margin-bottom:4px;font-family:var(--serif);font-weight:normal;font-size:21px;color:var(--viola)}
+.opt small{color:var(--grigio)}
+#toast{position:fixed;bottom:calc(240px*var(--z));left:50%;transform:translateX(-50%) scale(var(--z));transform-origin:50% 100%;background:var(--ink-d);color:var(--crema);border:2px solid var(--hp);border-radius:999px;padding:7px 18px;font-size:13px;display:none;z-index:60;box-shadow:0 0 20px #000}
+
+/* ===== Mappa ===== */
+#map{flex-direction:column;align-items:center;justify-content:center;gap:28px}
+#map h1{font-size:50px}
+.path{display:flex;align-items:center}
+.node{width:160px;border:3px solid var(--viola-m);border-radius:14px;padding:16px 10px;text-align:center;background:linear-gradient(#2e1d4a,#1a102c)}
+.node.cur{border-color:var(--crema);box-shadow:0 0 26px var(--viola-l);cursor:pointer;animation:pul 1s infinite alternate}
+.node.lock{opacity:.45}.node .ic{font-size:34px}.node b{font-family:var(--serif);font-weight:normal;font-size:22px}
+.link{width:60px;height:4px;background:repeating-linear-gradient(90deg,var(--viola-m) 0 8px,transparent 8px 14px)}
+
+
+/* ===== v2: deck building, mappa, medaglioni per Runa ===== */
+.brow{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+#build{flex-direction:column;align-items:center;gap:12px}
+#build h1{font-size:44px}#build>p{margin:0;color:var(--muted)}
+.bgrid,.deckgrid{display:flex;flex-wrap:wrap;gap:22px 18px;justify-content:center;padding:14px 10px}
+.bgrid{flex:1;overflow:auto;width:100%;align-content:flex-start}
+.tile{position:relative;text-align:center;cursor:pointer}
+.tile.sel .card{box-shadow:0 0 0 3px var(--viola-l),0 0 22px var(--viola-l)}
+.card.fc{transform:none;margin:0;transform-origin:center}
+.card.fc:hover{transform:scale(1.08);z-index:5}
+.cnt{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px}
+.cnt button{width:28px;height:28px;border-radius:50%;border:2px solid var(--crema);background:var(--viola);font-size:16px;line-height:1}
+.cnt b{min-width:18px;font-size:16px}
+.modal.wide{max-width:min(1100px,calc(var(--W)*.94));padding:20px 30px;gap:10px}
+.modal.wide .deckgrid{gap:22px 16px}
+.deckgrid.dense{gap:14px 12px;padding:8px}.deckgrid.dense .tile{width:108px;height:152px}.deckgrid.dense .card{transform:scale(.8);transform-origin:0 0}.deckgrid.dense .card.fc:hover{transform:scale(.88)}
+.opt.off{opacity:.4;cursor:not-allowed}
+.opts{flex-wrap:wrap;justify-content:center}
+.hpw{flex-direction:column;align-items:stretch;gap:6px}
+.meds{display:flex;justify-content:space-around}
+.hm{text-align:center}
+.hm .medal{width:62px;height:62px;background:conic-gradient(var(--rc) calc(var(--t)*1%),#2a1a45 0)}
+.hm .medal::before{inset:6px}
+.hm .medal span{font-size:22px}
+.hm .medal small{font-size:8.5px;white-space:nowrap;bottom:-10px}
+.hpw p{min-height:62px;margin-top:6px;font-size:10.5px}
+.hpw p b{color:var(--crema)}
+.edict{font-size:11.5px;color:var(--crema);border:1px dashed var(--viola-l);border-radius:8px;padding:4px 8px;text-align:center}
+.gem.atk.buffed{background:radial-gradient(circle at 35% 30%,#d6ffd0,#4fc04f 60%,#1d6a1d)}
+.stat-vu{color:#ffb26b}
+#map{flex-direction:column;align-items:center;gap:26px;justify-content:center}
+.mtop{display:flex;gap:30px;align-items:center;justify-content:center;width:100%;flex-wrap:wrap}
+.mstats{color:var(--muted);text-align:center;line-height:1.5}
+.levels{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.level{display:flex;flex-direction:column;gap:10px;align-items:center}
+.level>small{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:10px}
+.arrow{font-size:26px;color:var(--viola-m)}
+.node{width:168px;min-height:122px;border:3px solid var(--viola-m);border-radius:14px;padding:10px 8px;text-align:center;background:linear-gradient(#2e1d4a,#1a102c);transition:.15s}
+.node small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.node b{font-size:19px}
+.level.lock .node{opacity:.35}.level.done .node{opacity:.35}.level.done .node.chosen{opacity:1;border-color:var(--crema)}
+.node.go{border-color:var(--crema);cursor:pointer;box-shadow:0 0 18px -4px var(--viola-l)}
+.node.go:hover{transform:translateY(-5px);box-shadow:0 0 26px var(--viola-l)}
+
+
+/* ===== v2.1: pacchetti ===== */
+.bgrid.packs{display:flex;gap:20px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.pcol{width:290px}
+.pcol h3{font-family:var(--serif);font-weight:normal;font-size:24px;margin:0 0 8px;text-align:center;border-bottom:3px solid var(--rc);padding-bottom:4px}
+.pcol h3 small{font-family:var(--sans);font-size:11px;color:var(--muted)}
+.pack{border:3px solid var(--viola-m);border-radius:12px;background:linear-gradient(#2e1d4a,#1a102c);padding:10px 12px;margin-bottom:10px;cursor:pointer;transition:.15s}
+.pack:hover{transform:translateY(-3px)}
+.pack.sel{border-color:var(--crema);box-shadow:0 0 0 2px var(--rc),0 0 22px var(--viola-l)}
+.pack b{font-family:var(--serif);font-weight:normal;font-size:20px}
+.pack ul{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px}
+.pack li{display:flex;gap:8px;align-items:center;padding:1px 0}
+.pack li .c{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d3a7a;border:1.5px solid var(--crema);font-size:11px;font-weight:700}
+.pack li small{color:var(--muted);margin-left:auto}
+
+
+/* ===== v2.2: deck building a passi + anteprime ===== */
+.bwrap{display:flex;gap:22px;width:100%;flex:1;min-height:0;justify-content:center;align-items:stretch}
+.bwrap .bgrid{flex:0 1 420px;display:block;overflow:auto;padding:4px}
+#bprev{flex:0 1 640px;border:3px solid var(--viola-m);border-radius:14px;background:linear-gradient(#2a1a45,#190f2c);padding:14px;overflow:auto;box-shadow:inset 0 0 20px #0008}
+#bprev h3{font-family:var(--serif);font-weight:normal;font-size:30px;margin:0 0 4px}
+.strat{margin:0 0 14px;color:var(--crema);line-height:1.5;font-size:14px}
+.pcards{display:flex;flex-wrap:wrap;gap:20px 16px;justify-content:center;padding-top:6px}
+.rtabs{display:flex;gap:8px;margin-bottom:12px}
+.rtab{flex:1;border:3px solid var(--viola-m);border-radius:12px;background:#1a102c;padding:8px 4px;font-family:var(--serif);font-size:19px}
+.rtab small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted)}
+.rtab.on{border-color:var(--crema);background:radial-gradient(circle at 50% 0,var(--rc),#1a102c 130%);box-shadow:0 0 16px var(--rc)}
+.pack.taken{opacity:.45;cursor:not-allowed}
+.summary{display:flex;flex-direction:column;gap:10px}
+.summary .pack small{color:var(--muted)}
+/* curva di mana (deck building) */
+.curve{margin-top:14px;border-top:2px solid var(--viola-m);padding-top:10px}
+.curve h4{font-family:var(--serif);font-weight:normal;font-size:20px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline}
+.curve h4 small{font-family:var(--sans);font-size:11px;color:var(--muted)}
+.cbars{display:flex;gap:8px;align-items:flex-end;height:96px}
+.cbar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px;font-size:11px;color:var(--muted)}
+.cbar .st{width:100%;display:flex;flex-direction:column-reverse;border-radius:5px 5px 0 0;overflow:hidden;border:1px solid var(--viola-m);border-bottom:0}
+.cbar .st i{display:block;width:100%}
+.curve .k-c{--k:var(--viola-l)}.curve .k-s{--k:var(--mana)}.curve .k-p{--k:var(--res)}
+.curve .sg{background:var(--k)}.curve .sg.g{background:repeating-linear-gradient(45deg,var(--k) 0 4px,color-mix(in srgb,var(--k) 30%,#1a102c) 4px 8px)}
+.cx{display:flex;gap:8px;margin-top:3px}.cx span{flex:1;text-align:center;font-weight:700;font-size:12px}
+.cbase{margin:8px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted)}.cbase b{color:var(--crema)}
+.cleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--muted);margin-top:6px}.cleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#cardpv{transform:scale(var(--z));transform-origin:0 0;position:fixed;z-index:45;pointer-events:none;display:none;width:160px}
+#cardpv .card.fc{transform:scale(1.15);transform-origin:top left;margin:0}
+#cardpv .pvst{margin-top:32px;font-size:11px;text-align:center;color:var(--crema);background:#000b;border-radius:8px;padding:3px 6px}
+
+
+/* ===== v2.3: schermata Rune simmetrica, slot, scelta per slot ===== */
+.god .gn{font-size:13px}
+.god small{flex:1}
+.god i{display:block;font-family:var(--serif);font-size:15px;color:var(--viola-l);margin-top:6px}
+.gcount{position:absolute;top:8px;left:10px;font-weight:700;font-size:15px;color:var(--crema)}
+.gminus{position:absolute;top:6px;right:8px;width:24px;height:24px;border-radius:50%;border:2px solid var(--crema);background:var(--ink-d);line-height:1;font-size:15px}
+.gminus:hover{background:var(--viola)}
+.slots{display:flex;gap:14px;justify-content:center}
+.slot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;border:3px dashed var(--viola-m);color:var(--muted)}
+.slot.f{border:3px solid var(--crema);background:radial-gradient(circle at 40% 30%,var(--rc),#1a102c 130%);box-shadow:0 0 14px var(--rc)}
+.slotrow{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+.slotchip{flex:1;border:3px solid var(--viola-m);border-radius:12px;padding:6px 4px;text-align:center;opacity:.55;background:#1a102c}
+.slotchip span{font-size:22px}.slotchip small{display:block;font-size:11px;color:var(--muted)}
+.slotchip.cur{opacity:1;border-color:var(--crema);background:radial-gradient(circle at 50% 0,var(--rc),#1a102c 130%);box-shadow:0 0 14px var(--rc)}
+.slotchip.done{opacity:1;border-color:var(--rc)}
+.rh{font-size:30px;text-align:center;margin:0 0 10px}.rh small{font-family:var(--sans);font-size:12px;color:var(--muted)}
+
+
+/* ===== v2.4: regolamento ===== */
+.rules{text-align:left;font-size:13.5px;line-height:1.5;color:var(--ink);max-height:calc(var(--H)*.7);overflow:auto;padding-right:8px;columns:2 420px;column-gap:32px}
+.rules h3{break-after:avoid}.rules h3:first-child{margin-top:0}
+.rules h3{font-family:var(--serif);font-weight:normal;font-size:21px;color:var(--viola);margin:10px 0 2px}
+.rules p{margin:0;color:var(--ink)}
+.btn.sm{padding:5px 14px;font-size:12px}
+.btnrow{display:flex;gap:6px}.btnrow .btn{flex:1;padding:5px 4px;white-space:nowrap}
+.btn.quit{background:linear-gradient(#a8443a,#7a1a14 60%,#5a120d);box-shadow:0 3px 0 #3a0b08,0 6px 14px #0008,inset 0 1px 0 #fff4}
+
+/* Nessun media query: la scala --z (vedi :root e fit()) adatta tutto a qualsiasi finestra. */
+</style>
+</head>
+<body data-portal="none">
+<div id="app" data-screen="pick">
+
+  <section id="pick" class="screen">
+    <h1>The Last Scribble</h1>
+    <p>Scegli <b>3 Rune</b> (puoi ripetere la stessa Runa: 3/0/0, 2/1/0 o 1/1/1). Poi sceglierai un pacchetto di carte per ognuna. Ogni Runa ha un potere a tre livelli. La Follia consuma i PV massimi; l'Aza ti divora da dentro.</p>
+    <div class="gods" id="gods"></div>
+    <div class="slots" id="slots"></div>
+    <div class="brow"><button class="btn" id="startBtn" disabled>Scegli i pacchetti</button></div>
+    <div class="brow"><button class="btn" id="contBtn" style="display:none"></button><button class="btn" data-act="rules">Regolamento</button></div>
+  </section>
+
+  <section id="build" class="screen">
+    <h1>Il Tuo Mazzo</h1>
+    <p id="bhint"></p>
+    <div class="bwrap"><div class="bgrid" id="bgrid"></div><aside id="bprev"></aside></div>
+    <div class="brow"><button class="btn" id="bBack">Indietro</button><span id="bcount"></span><button class="btn" id="bAuto">Casuale</button><button class="btn" id="bNext" disabled>Scegli pacchetto</button></div>
+  </section>
+
+  <section id="game" class="screen">
+    <aside id="side"></aside>
+    <main id="arena"></main>
+    <aside id="logbox"></aside>
+  </section>
+
+  <section id="map" class="screen"></section>
+</div>
+<div id="overlay"></div>
+<div id="toast"></div>
+<div id="cardpv"></div>
+
+<script>
+'use strict';
+/* ==========================================================================
+   COSTANTI
+   ========================================================================== */
+const MAX_BOARD = 5, MAX_HAND = 8, MAX_RES = 5, MAX_MANA = 10;
+const THERM_MAX = 4, THERM_LV = [0, 1, 2, 4];            // soglie per livello 1..3 (per ogni Runa)
+const START = { fol: 40, aza: 10, hand: 4, deck: 12, copies: 2, minDeck: 8 };
+const SAVE_KEY = 'tls_run_v2';
+
+/* ==========================================================================
+   DATI: Dei, carte, nemici, editti, eventi
+   ========================================================================== */
+const GODS = [
+  { id: 'ira',      sin: 'Ira',      god: 'Cthulhu',        col: 'Rosso',     color: '#c0392b', icon: '🐙', pw: 'Furia Abissale',   blurb: 'Distruzione di massa.' },
+  { id: 'superbia', sin: 'Superbia', god: 'Hastur',         col: 'Giallo',    color: '#d9a521', icon: '👑', pw: 'Corona Gialla',    blurb: 'Potere al prezzo della Follia.' },
+  { id: 'avarizia', sin: 'Avarizia', god: 'Yog-Sothoth',    col: 'Blu',       color: '#2f6fd6', icon: '👁️', pw: 'Occhio Totale',    blurb: 'Sapere proibito, carte.' },
+  { id: 'invidia',  sin: 'Invidia',  god: 'Nyarlathotep',   col: 'Verde',     color: '#2f9e5b', icon: '🎭', pw: "Furto d'Identità", blurb: 'Spezza il più forte.' },
+  { id: 'lussuria', sin: 'Lussuria', god: 'Shub-Niggurath', col: 'Viola',     color: '#9b4bc4', icon: '🌿', pw: 'Fecondità',        blurb: 'Prole e cura.' },
+  { id: 'gola',     sin: 'Gola',     god: 'Tsathoggua',     col: 'Arancione', color: '#e67e22', icon: '🐸', pw: 'Banchetto',        blurb: 'Sacrificio e banchetto.' },
+  { id: 'accidia',  sin: 'Accidia',  god: 'Hypnos',         col: 'Nero',      color: '#6a6a80', icon: '💤', pw: 'Torpore',          blurb: 'Sonno e paralisi.' },
+];
+const GOD = Object.fromEntries(GODS.map(g => [g.id, g]));
+
+/* t: c=creatura, s=incantesimo, p=portale. runes: 1-3 Rune richieste (tutte). tg: any | enemyCreature | ownCreature.
+   fx(side, target) incantesimi · on(side) all'evocazione · fol/aza: costo applicato alla giocata · mad: soglia di Follia. */
+const CARDS = {
+  /* --- Neutre --- */
+  scriba:   { n: 'Scriba Novizio', t: 'c', cost: 1, atk: 1, hp: 2, art: '✒️', txt: 'Troppo inchiostro lo cambia.', mad: { at: 50, into: 'scribaX' } },
+  goccia:   { n: "Goccia d'Inchiostro", t: 's', cost: 1, art: '💧', tg: 'any', txt: '2 danni a un bersaglio nemico.', fx: (s, t) => hit(t, 2, "Goccia d'Inchiostro") },
+  golem:    { n: 'Golem di Pergamena', t: 'c', cost: 4, res: 2, atk: 4, hp: 5, art: '📜', txt: 'Fatto di pagine.' },
+  pagina:   { n: 'Pagina Strappata', t: 's', cost: 0, disc: 1, art: '📄', txt: 'Pesca 2 carte.', fx: () => draw('p', 2) },
+  divora:   { n: "Divoratore dell'Indice", t: 'c', cost: 1, blood: 1, atk: 5, hp: 3, art: '🪱', txt: 'Fame di pagine.' },
+  cane:     { n: 'Cane del Calamaio', t: 'c', cost: 2, res: 1, atk: 2, hp: 2, art: '🐕', txt: 'Fedele, anche al buio.' },
+  biblio:   { n: 'Bibliotecario Cieco', t: 'c', cost: 3, atk: 2, hp: 5, art: '🧓', txt: 'Non vede, ricorda.' },
+  lama:     { n: 'Lama di Carta', t: 's', cost: 2, tg: 'enemyCreature', art: '🗡️', txt: '4 danni a una creatura nemica.', fx: (s, t) => hit(t, 4, 'Lama di Carta') },
+  sguardo:  { n: 'Sguardo Obliquo', t: 's', cost: 1, tg: 'enemyCreature', art: '🎯', txt: 'Una creatura nemica diventa Vulnerabile (2 turni).', fx: (s, t) => setVuln(t.uid, 2) },
+  /* --- Ira --- */
+  marea:    { n: 'Rossa Marea', runes: ['ira'], t: 's', cost: 3, fol: 3, art: '🌊', txt: '3 danni a tutte le creature nemiche.',
+              fx: s => [...S(foe(s)).board].forEach(c => hit({ k: 'c', uid: c.uid }, 3, 'Rossa Marea')) },
+  abisso:   { n: 'Abisso Cremisi', runes: ['ira'], t: 'p', cost: 3, aza: 5, art: '🩸', portal: 'abisso', txt: 'Portale: le tue creature hanno +1 ATK.' },
+  cultista: { n: 'Cultista Furente', runes: ['ira'], t: 'c', cost: 2, atk: 3, hp: 1, art: '🔪', txt: 'Vetro e rabbia.' },
+  /* --- Superbia --- */
+  re:       { n: 'Re in Giallo', runes: ['superbia'], t: 'c', cost: 3, fol: 5, atk: 3, hp: 3, art: '👑', txt: 'Follia 45+: si svela.', mad: { at: 45, into: 'reX' } },
+  corona:   { n: 'Corona di Spine', runes: ['superbia'], t: 's', cost: 2, fol: 3, tg: 'ownCreature', art: '🔱', txt: '+2 ATK permanente a una tua creatura.',
+              fx: (s, t) => { const f = findC(t.uid); if (f) { f.inst.buff = (f.inst.buff || 0) + 2; log(`${name(f.inst, f.side)} +2 ATK.`, 'p'); } } },
+  /* --- Avarizia --- */
+  sapere:   { n: 'Sapere Proibito', runes: ['avarizia'], t: 's', cost: 2, res: 1, aza: 8, art: '📖', txt: 'Pesca 2 carte.', fx: () => draw('p', 2) },
+  biblioteca:{ n: 'Biblioteca Sommersa', runes: ['avarizia'], t: 'p', cost: 3, aza: 5, art: '🌌', portal: 'biblioteca', txt: 'Portale: a inizio turno, se hai 3 carte o meno in mano, peschi 1 carta extra.' },
+  /* --- Invidia --- */
+  volto:    { n: 'Volto Rubato', runes: ['invidia'], t: 's', cost: 2, fol: 4, art: '🎭', txt: 'Distruggi la creatura nemica con più ATK.', fx: s => destroyStrongest(s) },
+  marchio:  { n: "Marchio dell'Invidia", runes: ['invidia'], t: 's', cost: 1, aza: 3, art: '☠️', txt: 'Tutte le creature nemiche diventano Vulnerabili (2 turni).',
+              fx: s => S(foe(s)).board.forEach(c => setVuln(c.uid, 2)) },
+  /* --- Lussuria --- */
+  prole:    { n: 'Prole di Shub-Niggurath', runes: ['lussuria'], t: 'c', cost: 2, atk: 2, hp: 4, art: '🌿', txt: 'Evocazione: curi 4 PV.', on: () => heal(4, 'Prole') },
+  abbraccio:{ n: 'Abbraccio Fecondo', runes: ['lussuria'], t: 's', cost: 2, art: '🌸', txt: 'Curi 6 PV ed evochi un Cucciolo Nero 1/1.', fx: () => { heal(6, 'Abbraccio'); summon('p', 'cucciolo'); } },
+  /* --- Gola --- */
+  banchetto:{ n: 'Banchetto di Tsathoggua', runes: ['gola'], t: 's', cost: 1, blood: 1, art: '🍖', txt: 'Curi 8 PV. +2 Riserva.',
+              fx: () => { heal(8, 'Banchetto'); G.p.reserve = Math.min(MAX_RES, G.p.reserve + 2); } },
+  fauci:    { n: 'Fauci di Tsathoggua', runes: ['gola'], t: 'c', cost: 2, blood: 1, atk: 5, hp: 5, art: '👹', txt: 'Mangia ciò che sacrifichi.' },
+  /* --- Accidia --- */
+  sonno:    { n: 'Sonno di Hypnos', runes: ['accidia'], t: 's', cost: 2, aza: 3, tg: 'enemyCreature', art: '💤', txt: 'Paralizza una creatura nemica per 2 turni.', fx: (s, t) => setPar(t.uid, 2) },
+  torpore:  { n: 'Torpore Collettivo', runes: ['accidia'], t: 's', cost: 3, aza: 4, art: '🌙', txt: 'Paralizza tutte le creature nemiche per 1 turno.', fx: s => S(foe(s)).board.forEach(c => setPar(c.uid, 1)) },
+  /* --- Multi-runa --- */
+  trono:    { n: 'Trono di Fiamme', runes: ['ira', 'superbia'], t: 'c', cost: 4, fol: 4, atk: 5, hp: 5, art: '🔥', txt: 'Regna sulle ceneri.' },
+  insang:   { n: 'Biblioteca Insanguinata', runes: ['avarizia', 'invidia'], t: 's', cost: 3, aza: 6, art: '📕', txt: 'Pesca 2 carte e distruggi la creatura nemica più forte.', fx: s => { draw('p', 2); destroyStrongest(s); } },
+  festa:    { n: 'Festa del Mostro', runes: ['gola', 'lussuria'], t: 'c', cost: 3, atk: 3, hp: 6, art: '🥂', txt: 'Evocazione: curi 5 PV.', on: () => heal(5, 'Festa') },
+  veglia:   { n: 'Veglia Torpida', runes: ['accidia', 'superbia'], t: 'c', cost: 3, atk: 2, hp: 6, art: '🕯️', txt: 'Evocazione: paralizza una creatura nemica a caso (1 turno).',
+              on: () => { const b = G.e.board; if (b.length) setPar(b[Math.random() * b.length | 0].uid, 1); } },
+  converg:  { n: 'Convergenza', runes: ['ira', 'avarizia', 'invidia'], t: 's', cost: 5, fol: 6, aza: 8, art: '🌀', txt: 'Pesca 2 carte. 4 danni all\'eroe e a tutte le creature nemiche.',
+              fx: s => { draw('p', 2); hit({ k: 'h', side: 'e' }, 4, 'Convergenza'); [...G.e.board].forEach(c => hit({ k: 'c', uid: c.uid }, 4, 'Convergenza')); } },
+  /* --- Forme (Follia) e gettoni --- */
+  scribaX:  { n: 'Scriba Posseduto', t: 'c', cost: 1, atk: 3, hp: 2, art: '👤', txt: 'Ha letto la pagina.', hidden: true },
+  reX:      { n: 'Re Senza Volto', runes: ['superbia'], t: 'c', cost: 3, atk: 5, hp: 4, art: '🎭', txt: 'Il Segno Giallo è completo.', hidden: true },
+  cucciolo: { n: 'Cucciolo Nero', t: 'c', cost: 1, atk: 1, hp: 1, art: '🐾', txt: '', hidden: true },
+  prolenera:{ n: 'Prole Nera', t: 'c', cost: 2, atk: 2, hp: 2, art: '🐾', txt: '', hidden: true },
+  /* --- Nemiche --- */
+  larva:    { n: "Larva d'Inchiostro", t: 'c', cost: 1, atk: 1, hp: 1, art: '🐛', txt: '', foe: true },
+  ragno:    { n: 'Ragno Rilegatore', t: 'c', cost: 2, atk: 2, hp: 2, art: '🕷️', kwPar: true, txt: 'Paralizza chi colpisce.', foe: true },
+  rilegatura:{ n: 'Rilegatura Vivente', t: 'c', cost: 3, atk: 3, hp: 4, art: '📚', txt: '', foe: true },
+  tomo:     { n: 'Tomo Divorante', t: 'c', cost: 4, atk: 4, hp: 5, art: '📕', txt: '', foe: true },
+  macchia:  { n: 'Macchia Strisciante', t: 's', cost: 2, art: '🌑', txt: '3 danni a te, Follia +4.', foe: true, fx: () => { hit({ k: 'h', side: 'p' }, 3, 'Macchia Strisciante'); addFol(4, 'Macchia'); taint(); } },
+  sussurro: { n: 'Sussurro Senza Fonte', t: 's', cost: 1, art: '👂', txt: 'Aza +6.', foe: true, fx: () => addAza(6, 'Sussurro') },
+};
+const PLAYER_POOL = Object.keys(CARDS).filter(id => !CARDS[id].hidden && !CARDS[id].foe);   // 29 carte
+const poolFor = runes => PLAYER_POOL.filter(id => (CARDS[id].runes || []).every(r => runes.includes(r)));
+const PORTALS = { abisso: 'Abisso Cremisi', biblioteca: 'Biblioteca Sommersa' };
+const rep = (id, n) => Array(n).fill(id);
+const ENEMIES = [
+  { name: 'Il Copista Cieco', icon: '🖋️', hp: 30, hand: 3, deck: [...rep('larva', 3), ...rep('ragno', 3), ...rep('rilegatura', 2), ...rep('tomo', 2), ...rep('macchia', 2), ...rep('sussurro', 2)] },
+  { name: 'Il Rilegatore Muto', icon: '📚', hp: 38, hand: 3, deck: [...rep('larva', 2), ...rep('ragno', 4), ...rep('rilegatura', 3), ...rep('tomo', 2), ...rep('macchia', 2), 'sussurro'] },
+  { name: 'La Pagina Bianca', icon: '📜', hp: 56, hand: 5, deck: [...rep('ragno', 3), ...rep('rilegatura', 3), ...rep('tomo', 4), ...rep('macchia', 3), ...rep('sussurro', 2)] },
+];
+const EDICTS = {
+  vuoto:     { n: 'Editto del Vuoto', txt: 'Inizi ogni scontro con 2 Riserva.' },
+  cicatrice: { n: 'Editto della Cicatrice', txt: 'Le tue creature hanno +1 ATK. Subito: Follia +8.', on: () => runFol(8) },
+  cranio:    { n: 'Editto del Cranio', txt: 'Peschi 2 carte extra a inizio scontro. Subito: Aza +5.', on: () => runAza(5) },
+  cristallo: { n: 'Editto di Cristallo', txt: 'I termometri dei poteri partono dal livello 1.' },
+  silenzio:  { n: 'Editto del Silenzio', txt: "A inizio turno l'Aza scende di 2." },
+};
+const GLYPHS = {
+  impeto:  { n: 'Impeto', c: true, txt: 'Nessun turno di pausa.' },
+  egida:   { n: 'Egida', c: true, txt: 'Ignora il primo danno subito.' },
+  paralisi:{ n: 'Paralisi', c: true, txt: 'Paralizza chi colpisce.' },
+  ultimo:  { n: 'Ultimo Respiro', c: true, txt: "Alla morte: 2 danni all'eroe nemico." },
+  eco:     { n: 'Eco', c: false, txt: 'Alla giocata: pesca 1 carta.' },
+};
+const INF = { blood: 'Sangue', disc: 'Scarto', res: 'Residuale' };
+const NODES = {
+  combat:    { n: 'Combattimento', ic: '⚔️', d: 'Un nemico. Alla vittoria: draft 1 su 3.' },
+  script:    { n: 'Scriptorium', ic: '🕯️', d: 'Potenzia o copia una carta.' },
+  fossa:     { n: 'Fossa dei Sacrifici', ic: '🕳️', d: 'Rimuovi una carta dal mazzo.' },
+  tavola:    { n: 'Tavola delle Incisioni', ic: '⚒️', d: 'Infondi Sangue, Scarto o Residuale.' },
+  santuario: { n: 'Santuario Teschi di Cristallo', ic: '💎', d: 'Un Editto attivo alla volta.' },
+  bivio:     { n: 'Bivio del Cultista', ic: '🎭', d: 'Due offerte: rischio o ricompensa.' },
+  fucina:    { n: 'Fucina dei Glifi', ic: '🪬', d: 'Incidi una parola-chiave su una carta.' },
+  sorgente:  { n: 'Sorgente della Purificazione', ic: '⛲', d: 'Rimuovi gli stati dalle carte.' },
+  boss:      { n: 'La Pagina Bianca', ic: '💀', d: 'Lo scontro finale.' },
+};
+
+/* ==========================================================================
+   STATO
+   ========================================================================== */
+let G = null;                 // combattimento in corso (null fuori dallo scontro)
+let RUN = null;               // run: mazzo, mappa, statistiche persistenti
+let uidSeq = 0;
+const UI = { picked: [], sel: null, flash: new Set(), build: null };
+const VIEW = { z: 1, w: 1280, h: 800 };                  // scala e dimensioni "virtuali" (px CSS prima della scala), aggiornate da fit()
+const $ = s => document.querySelector(s);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const wait = ms => UI.fast ? Promise.resolve() : new Promise(r => setTimeout(r, ms));
+const pickN = (a, n) => shuffle([...a]).slice(0, n);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mk = rec => ({ uid: ++uidSeq, id: rec.id, k: rec.k, tier: rec.tier || 0, inf: rec.inf || null, glyph: rec.glyph || null, st: rec.st || null, shield: false, dmg: 0, posture: 'rest', par: 0, vuln: 0, buff: 0, stunned: false, acted: false });
+
+/* ---- Salvataggio ---- */
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(RUN)); } catch (e) { /* storage non disponibile */ } }
+function loadSave() { try { const r = JSON.parse(localStorage.getItem(SAVE_KEY)); return r && r.v === 2 ? r : null; } catch (e) { return null; } }
+function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignora */ } }
+
+/* ==========================================================================
+   REGOLE DI BASE
+   ========================================================================== */
+const S = side => side === 'p' ? G.p : G.e;
+const foe = side => side === 'p' ? 'e' : 'p';
+const maxHp = () => 100 - G.p.fol;
+const curFol = () => G ? G.p.fol : (RUN ? RUN.fol : START.fol);
+const maxTier = d => 1 + (d.runes || []).length;       // limite potenziamenti: 1 + Rune richieste
+const isMad = c => { const d = CARDS[c.id]; return !!(d.mad && curFol() >= d.mad.at); };
+
+/** Applica potenziamenti (tier) e incisioni della run. */
+function modded(d, c) {
+  const m = { ...d }, t = c.tier || 0;
+  if (t) { if (d.t === 'c') { m.atk += Math.ceil(t / 2); m.hp += Math.floor(t / 2); } else m.cost = Math.max(0, m.cost - t); }
+  if (c.inf === 'res') m.res = (m.res || 0) + 1;
+  if (c.inf === 'blood') { m.blood = (m.blood || 0) + 1; m.cost = Math.max(0, m.cost - 2); }
+  if (c.inf === 'disc') { m.disc = (m.disc || 0) + 1; m.cost = Math.max(0, m.cost - 1); }
+  if (c.glyph) { m.glyph = c.glyph; if (c.glyph === 'paralisi') m.kwPar = true; }
+  if (c.st) { m.cost += 1; m.st = c.st; }          // Macchiata: +1 Mana
+  return m;
+}
+/** Definizione effettiva: Follia (solo giocatore) poi potenziamenti/incisioni. */
+function eff(c, side = 'p') {
+  let d = CARDS[c.id];
+  if (side === 'p' && d.mad && curFol() >= d.mad.at) d = CARDS[d.mad.into];
+  return (c.tier || c.inf || c.glyph || c.st) ? modded(d, c) : d;
+}
+const name = (c, side) => eff(c, side).n;
+const portalAtk = side => (G.portal && G.portal.id === 'abisso' && G.portal.owner === side) ? 1 : 0;
+const edictAtk = side => (side === 'p' && RUN && RUN.edict === 'cicatrice') ? 1 : 0;
+const rageAtk = side => (side === 'e' && G && G.e.raged) ? 1 : 0;
+const atk = (c, side) => eff(c, side).atk + portalAtk(side) + edictAtk(side) + rageAtk(side) + (c.buff || 0);
+const hpNow = (c, side) => eff(c, side).hp - c.dmg;
+
+function findC(uid) {
+  for (const side of ['p', 'e']) { const inst = S(side).board.find(c => c.uid === uid); if (inst) return { side, inst }; }
+  return null;
+}
+const parseRef = s => { const [k, v] = s.split(':'); return k === 'h' ? { k: 'h', side: v } : { k: 'c', uid: +v }; };
+function log(msg, cls = '') { G.log.push({ msg, cls }); if (G.log.length > 80) G.log.shift(); }
+
+/* ---- Stati alterati ---- */
+/** Macchiata: una carta a caso in mano/mazzo costa +1 Mana, anche nelle prossime partite, finché non viene purificata. */
+function taint() {
+  const pool = [...G.p.hand, ...G.p.deck].filter(c => !c.st); if (!pool.length) return;
+  const c = pool[Math.random() * pool.length | 0]; c.st = 'macchiata';
+  const r = RUN.deck.find(x => x.k === c.k); if (r) r.st = 'macchiata';
+  log(`${name(c)} è Macchiata (+1 Mana).`, 'm');
+}
+function setPar(uid, n) { const f = findC(uid); if (f) { f.inst.par = Math.max(f.inst.par, n); log(`${name(f.inst, f.side)} è Paralizzato.`, f.side === 'p' ? 'e' : 'p'); } }
+function setVuln(uid, n) { const f = findC(uid); if (f) { f.inst.vuln = Math.max(f.inst.vuln, n); if (f.inst.posture === 'def') f.inst.posture = 'atk'; log(`${name(f.inst, f.side)} è Vulnerabile.`, f.side === 'p' ? 'e' : 'p'); } }
+const provokes = c => c.posture === 'def' && !(c.vuln > 0);        // Vulnerabile: niente Difesa, niente Provocazione
+function strongest(side, n = 1) { return [...S(side).board].sort((a, b) => atk(b, side) - atk(a, side)).slice(0, n); }
+function destroyStrongest(s, n = 1) {
+  const o = foe(s), list = strongest(o, n);
+  if (!list.length) return log('Nessun bersaglio.', 'x');
+  list.forEach(c => kill(findC(c.uid), 'distrutta'));
+}
+function summon(side, id) {
+  const s = S(side); if (s.board.length >= MAX_BOARD) return log('Campo pieno: evocazione fallita.', 'x');
+  const c = mk({ id }); s.board.push(c); log(`Evocato: ${CARDS[id].n}.`, side);
+}
+
+/* ---- Mazzo ---- */
+function draw(side, n) {
+  const s = S(side);
+  for (let i = 0; i < n && !G.over; i++) {
+    if (!s.deck.length) {                                   // Fatica: danno crescente a ogni pescata mancata
+      s.fat++; log(`Fatica! ${side === 'p' ? 'Il tuo mazzo è vuoto' : `Il mazzo di ${s.name} è vuoto`}.`, 'm');
+      hit({ k: 'h', side }, s.fat, 'Fatica'); continue;
+    }
+    const c = s.deck.pop();
+    if (s.hand.length >= MAX_HAND) { s.discard.push(c); if (side === 'p') log(`Mano piena: ${name(c)} bruciata.`, 'x'); }
+    else s.hand.push(c);
+  }
+}
+
+/* ---- Danni, cure, Follia/Aza ---- */
+function hit(ref, n, src) {
+  if (G.over) return;
+  if (ref.k === 'h') {
+    const s = S(ref.side);
+    s.hp = Math.max(0, s.hp - n); UI.flash.add('h:' + ref.side);
+    log(`${src}: ${n} danni a ${ref.side === 'p' ? 'te' : s.name}.`, ref.side === 'p' ? 'e' : 'p');
+  } else {
+    const f = findC(ref.uid); if (!f) return;
+    if (f.inst.shield && n > 0) { f.inst.shield = false; log(`${name(f.inst, f.side)}: l'Egida assorbe il colpo.`, 'x'); UI.flash.add('c:' + ref.uid); return; }
+    f.inst.dmg += n; UI.flash.add('c:' + ref.uid);
+    log(`${src}: ${n} danni a ${name(f.inst, f.side)}.`, f.side === 'p' ? 'e' : 'p');
+    if (hpNow(f.inst, f.side) <= 0) kill(f, 'cade');
+  }
+  checkEnd();
+}
+function kill(f, how) {
+  if (!f) return;
+  const s = S(f.side);
+  s.board = s.board.filter(c => c !== f.inst);
+  if (!CARDS[f.inst.id].hidden || f.side === 'e') { Object.assign(f.inst, { dmg: 0, posture: 'rest', par: 0, vuln: 0, buff: 0 }); s.discard.push(f.inst); }
+  log(`${name(f.inst, f.side)} ${how}.`, f.side === 'p' ? 'e' : 'p');
+  if (eff(f.inst, f.side).glyph === 'ultimo' && !G.over) hit({ k: 'h', side: foe(f.side) }, 2, 'Ultimo Respiro');
+}
+function heal(n, src) { const b = G.p.hp; G.p.hp = Math.min(maxHp(), G.p.hp + n); log(`${src}: +${G.p.hp - b} PV.`, 'p'); }
+function addFol(n, src) {
+  const prev = G.p.fol;
+  G.p.fol = clamp(prev + n, 0, 100); G.p.hp = Math.min(G.p.hp, maxHp());
+  log(`${src}: Follia ${n >= 0 ? '+' : ''}${n} (PV max ${maxHp()}).`, 'm');
+  foldCheck(prev); checkEnd();
+}
+function addAza(n, src) { G.p.aza = clamp(G.p.aza + n, 0, 100); log(`${src}: Aza ${n >= 0 ? '+' : ''}${n}.`, 'm'); checkEnd(); }
+/** Segnala le trasformazioni da Follia e rimuove le creature che il cambio di forma lascia a 0 PV. */
+function foldCheck(prev) {
+  let deckChanged = false;
+  for (const [z, list] of Object.entries({ hand: G.p.hand, board: G.p.board, deck: G.p.deck })) for (const c of list) {
+    const d = CARDS[c.id]; if (!d.mad) continue;
+    const was = prev >= d.mad.at, now = G.p.fol >= d.mad.at;
+    if (was === now) continue;
+    if (z === 'deck') deckChanged = true;
+    else log(`✦ ${d.n} ${now ? '→ ' + CARDS[d.mad.into].n : 'torna normale'} (${z === 'hand' ? 'mano' : 'campo'}).`, 'm');
+  }
+  if (deckChanged) log('✦ Qualcosa nel mazzo è mutato.', 'm');
+  G.p.board.filter(c => hpNow(c, 'p') <= 0).forEach(c => kill(findC(c.uid), 'si disfa'));
+}
+function checkEnd() {
+  if (G.over) return;
+  if (G.e.hp <= 0) return finish(true);
+  if (G.p.hp <= 0) return finish(false, 'I tuoi PV sono esauriti.');
+  if (G.p.aza >= 100) return finish(false, "L'Aza ti ha divorato.");
+}
+
+/* ==========================================================================
+   POTERI RUNICI (3 livelli per ognuno dei 7 Dei) — un termometro per Runa
+   ========================================================================== */
+const EH = { k: 'h', side: 'e' }, crf = c => ({ k: 'c', uid: c.uid });
+const foes = () => [...G.e.board], mine = () => [...G.p.board];
+const randFoe = () => { const b = G.e.board; return b.length ? b[Math.random() * b.length | 0] : null; };
+const addRes = n => { G.p.reserve = Math.min(MAX_RES, G.p.reserve + n); };
+const HEROFX = {
+  ira: [null,
+    { txt: "2 danni all'eroe nemico.", run: () => hit(EH, 2, 'Furia Abissale') },
+    { txt: '3 danni a tutte le creature nemiche.', run: () => foes().forEach(c => hit(crf(c), 3, 'Furia Abissale')) },
+    { txt: "6 danni all'eroe e 3 a tutte le creature nemiche. Follia +3.", run: () => { hit(EH, 6, 'Furia Abissale'); foes().forEach(c => hit(crf(c), 3, 'Furia Abissale')); addFol(3, 'Furia Abissale'); } }],
+  superbia: [null,
+    { txt: '+1 ATK permanente a tutte le tue creature.', run: () => mine().forEach(c => { c.buff += 1; }) },
+    { txt: '+2 ATK permanente a tutte le tue creature. Follia +2.', run: () => { mine().forEach(c => { c.buff += 2; }); addFol(2, 'Corona Gialla'); } },
+    { txt: '+3 ATK permanente alle tue creature, cura 5 PV. Follia +4.', run: () => { mine().forEach(c => { c.buff += 3; }); heal(5, 'Corona Gialla'); addFol(4, 'Corona Gialla'); } }],
+  avarizia: [null,
+    { txt: 'Pesca 1 carta.', run: () => draw('p', 1) },
+    { txt: 'Pesca 2 carte. +1 Riserva.', run: () => { draw('p', 2); addRes(1); } },
+    { txt: 'Pesca 2 carte. +2 Mana subito. Aza +6.', run: () => { draw('p', 2); G.p.mana += 2; addAza(6, 'Occhio Totale'); } }],
+  invidia: [null,
+    { txt: 'La creatura nemica più forte diventa Vulnerabile (2 turni).', run: () => { const c = strongest('e')[0]; if (c) setVuln(c.uid, 2); } },
+    { txt: 'Distruggi la creatura nemica più forte.', run: () => destroyStrongest('p') },
+    { txt: 'Distruggi le 2 creature nemiche più forti. Follia +3.', run: () => { destroyStrongest('p', 2); addFol(3, "Furto d'Identità"); } }],
+  lussuria: [null,
+    { txt: 'Cura 4 PV.', run: () => heal(4, 'Fecondità') },
+    { txt: 'Cura 7 PV ed evoca un Cucciolo Nero 1/1.', run: () => { heal(7, 'Fecondità'); summon('p', 'cucciolo'); } },
+    { txt: 'Cura 10 PV ed evoca 2 Prole Nera 2/2.', run: () => { heal(10, 'Fecondità'); summon('p', 'prolenera'); summon('p', 'prolenera'); } }],
+  gola: [null,
+    { txt: '+2 Riserva.', run: () => addRes(2) },
+    { txt: '+4 Riserva e cura 3 PV.', run: () => { addRes(4); heal(3, 'Banchetto'); } },
+    { txt: 'Riserva al massimo, +3 Mana subito, cura 5 PV. Aza +4.', run: () => { addRes(MAX_RES); G.p.mana += 3; heal(5, 'Banchetto'); addAza(4, 'Banchetto'); } }],
+  accidia: [null,
+    { txt: 'Paralizza una creatura nemica a caso (1 turno).', run: () => { const c = randFoe(); if (c) setPar(c.uid, 1); } },
+    { txt: 'Paralizza tutte le creature nemiche (1 turno).', run: () => foes().forEach(c => setPar(c.uid, 1)) },
+    { txt: 'Paralizza tutte le creature nemiche (2 turni). Aza −5.', run: () => { foes().forEach(c => setPar(c.uid, 2)); addAza(-5, 'Torpore'); } }],
+};
+/** Soglie del termometro: una Runa scelta 2+ volte sale più in fretta (1·2·3 invece di 1·2·4). */
+const rcount = r => (RUN && RUN.rcount && RUN.rcount[r]) || 1;
+const thr = r => rcount(r) >= 2 ? [0, 1, 2, 3] : THERM_LV;
+const lvOf = r => { const t = G.p.therm[r], L = thr(r); return t >= L[3] ? 3 : t >= L[2] ? 2 : t >= L[1] ? 1 : 0; };
+function useHero(r) {
+  if (G.phase !== 'player' || UI.sel || G.over || !G.p.runes.includes(r)) return;
+  const lv = lvOf(r); if (!lv) return toast('Termometro vuoto: gioca carte con questa Runa.');
+  log(`${GOD[r].pw} (liv. ${lv}).`, 'p');
+  G.p.therm[r] = 0; HEROFX[r][lv].run(); render();
+}
+
+/* ==========================================================================
+   COMBATTIMENTO: setup e turni
+   ========================================================================== */
+function startCombat(type) {
+  uidSeq = 0;
+  const en = ENEMIES[type === 'boss' ? 2 : (RUN.combats === 0 ? 0 : 1)];
+  const deck = shuffle(RUN.deck.map(mk));
+  const cheap = deck.filter(c => { const d = eff(c); return d.cost <= 2 && !d.blood && !d.disc && !d.tg && d.t !== 'p'; }).slice(0, 2);
+  cheap.forEach(c => deck.push(deck.splice(deck.indexOf(c), 1)[0]));          // mano iniziale giocabile
+  G = {
+    run: Math.random(), phase: 'player', over: false, portal: null, log: [], type,
+    p: { fol: RUN.fol, hp: Math.min(RUN.hp, 100 - RUN.fol), aza: RUN.aza, runes: RUN.runes, mana: 0, cap: 0, reserve: 0, turns: 0, fat: 0,
+         therm: Object.fromEntries(RUN.runes.map(r => [r, (RUN.edict === 'cristallo' || rcount(r) >= 3) ? 1 : 0])), deck, hand: [], discard: [], board: [] },
+    e: { name: en.name, icon: en.icon, hp: en.hp, maxHp: en.hp, mana: 0, cap: 0, turns: 0, fat: 0, deck: shuffle(en.deck.map(id => mk({ id }))), hand: [], discard: [], board: [] },
+  };
+  draw('p', START.hand + (RUN.edict === 'cranio' ? 2 : 0)); draw('e', en.hand);
+  if (RUN.edict === 'vuoto') G.p.reserve = 2;
+  log(`Scontro: ${en.name}.`, 'x');
+  UI.sel = null; $('#overlay').classList.remove('on');
+  startTurn('p'); setScreen('game'); render();
+}
+function startTurn(side) {
+  const s = S(side);
+  s.turns++; s.cap = Math.min(MAX_MANA, s.turns); s.mana = s.cap;
+  s.board.forEach(c => {
+    c.acted = false; c.stunned = c.par > 0; if (c.par > 0) c.par--;
+    if (c.posture === 'rest' || c.stunned) c.posture = 'def';          // fine pausa / paralisi: niente Attacco
+    if (c.vuln > 0 && c.posture === 'def' && !c.stunned) c.posture = 'atk';
+  });
+  draw(side, 1);
+  if (G.portal && G.portal.id === 'biblioteca' && G.portal.owner === side && s.hand.length <= 3) { draw(side, 1); log('Biblioteca Sommersa: pesca extra.', 'x'); }
+  if (side === 'p') {
+    if (RUN.edict === 'silenzio') G.p.aza = Math.max(0, G.p.aza - 2);
+    log(`— Tuo turno ${s.turns} (Mana ${s.cap}) —`, 'x');
+  }
+}
+const tickVuln = side => S(side).board.forEach(c => { if (c.vuln > 0) c.vuln--; });
+function endTurn() {
+  if (G.phase !== 'player' || UI.sel || G.over) return;
+  const left = G.p.mana;
+  if (left > 0) { const add = Math.min(left, MAX_RES - G.p.reserve); G.p.reserve += add; if (add) log(`Mana non speso → Riserva +${add}.`, 'x'); }
+  G.p.mana = 0; tickVuln('p'); G.phase = 'enemy'; render();
+  enemyTurn();
+}
+
+/* ==========================================================================
+   GIOCARE UNA CARTA
+   ========================================================================== */
+const payPlan = d => { const r = Math.min(G.p.reserve, d.res || 0, d.cost); return { r, m: d.cost - r }; };
+const missingRunes = d => (d.runes || []).filter(r => !G.p.runes.includes(r));
+
+function whyNot(c) {
+  const d = eff(c, 'p'), miss = missingRunes(d);
+  if (G.phase !== 'player') return 'Non è il tuo turno.';
+  if (miss.length) return `Manca la Runa ${miss.map(r => GOD[r].sin).join(' + ')}.`;
+  if (payPlan(d).m > G.p.mana) return 'Mana insufficiente.';
+  if (d.blood && G.p.board.length < d.blood) return `Servono ${d.blood} creature da sacrificare.`;
+  if (d.disc && G.p.hand.length - 1 < d.disc) return `Servono ${d.disc} carte da scartare.`;
+  if (d.t === 'c' && G.p.board.length - (d.blood || 0) >= MAX_BOARD) return 'Campo pieno.';
+  if (d.tg === 'enemyCreature' && !G.e.board.length) return 'Nessun bersaglio.';
+  if (d.tg === 'ownCreature' && !G.p.board.length) return 'Nessuna tua creatura.';
+  return '';
+}
+function tryPlay(c) {
+  if (UI.sel || G.over) return;
+  const why = whyNot(c); if (why) return toast(why);
+  const d = eff(c, 'p'), ctx = { blood: [], disc: [], tgt: null }, steps = [];
+  if (d.blood) steps.push(next => UI.select(`Sacrifica ${d.blood} tua/e creatura/e`, G.p.board.map(x => 'c:' + x.uid), d.blood, p => { ctx.blood = p; next(); }));
+  if (d.disc) steps.push(next => UI.select(`Scarta ${d.disc} carta/e dalla mano`, G.p.hand.filter(x => x !== c).map(x => 'k:' + x.uid), d.disc, p => { ctx.disc = p; next(); }));
+  if (d.tg) steps.push(next => UI.select('Scegli il bersaglio', targetRefs(d.tg), 1, p => { ctx.tgt = parseRef(p[0]); next(); }));
+  const run = i => i < steps.length ? steps[i](() => run(i + 1)) : commitPlay(c, d, ctx);
+  run(0);
+}
+const targetRefs = tg => tg === 'ownCreature' ? G.p.board.map(x => 'c:' + x.uid) : [...(tg === 'any' ? ['h:e'] : []), ...G.e.board.map(x => 'c:' + x.uid)];
+
+function commitPlay(c, d, ctx) {
+  const s = G.p, plan = payPlan(d), runes = CARDS[c.id].runes || [];
+  s.hand = s.hand.filter(x => x !== c);
+  s.reserve -= plan.r; s.mana -= plan.m;
+  log(`Giochi ${d.n}${plan.r ? ` (Riserva −${plan.r})` : ''}.`, 'p');
+  ctx.blood.forEach(r => kill(findC(+r.slice(2)), 'viene sacrificata'));
+  ctx.disc.forEach(r => { const x = s.hand.find(h => h.uid === +r.slice(2)); s.hand = s.hand.filter(h => h !== x); s.discard.push(x); log(`Scarti ${name(x)}.`, 'p'); });
+  if (d.t === 'c') { c.posture = d.glyph === 'impeto' ? 'def' : 'rest'; c.dmg = 0; c.shield = d.glyph === 'egida'; s.board.push(c); if (d.on) d.on('p'); }
+  else if (d.t === 'p') { G.portal = { id: d.portal, owner: 'p' }; log(`Portale: ${PORTALS[d.portal]}.`, 'x'); s.discard.push(c); }
+  else { d.fx('p', ctx.tgt); s.discard.push(c); }
+  if (d.fol) addFol(d.fol, d.n);
+  if (d.aza) addAza(d.aza, d.n);
+  if (d.glyph === 'eco') draw('p', 1);
+  runes.forEach(r => { s.therm[r] = Math.min(THERM_MAX, s.therm[r] + 1); });       // +1 al termometro di ogni Runa della carta
+  checkEnd(); render();
+}
+
+/* ==========================================================================
+   ATTACCO
+   ========================================================================== */
+/** Provocazione: finché esistono creature in Difesa (non Vulnerabili), solo quelle sono bersagli validi. */
+function attackRefs(side) {
+  const o = S(foe(side)), defs = o.board.filter(provokes);
+  return defs.length ? defs.map(c => 'c:' + c.uid) : ['h:' + foe(side), ...o.board.map(c => 'c:' + c.uid)];
+}
+const canAttack = c => c.posture === 'atk' && !c.acted && !c.stunned;
+function resolveAttack(side, inst, ref) {
+  inst.acted = true;
+  const a = atk(inst, side), d = eff(inst, side);
+  if (ref.k === 'h') { log(`${d.n} attacca ${ref.side === 'p' ? 'te' : S('e').name}.`, side); hit(ref, a, d.n); return; }
+  const f = findC(ref.uid); if (!f) return;
+  const back = atk(f.inst, f.side), tn = name(f.inst, f.side);
+  log(`${d.n} attacca ${tn}.`, side);
+  hit(ref, a, d.n);
+  if (d.kwPar && findC(f.inst.uid)) setPar(f.inst.uid, 1);
+  if (findC(inst.uid)) hit({ k: 'c', uid: inst.uid }, back, tn);
+}
+
+/* ==========================================================================
+   IA NEMICA
+   ========================================================================== */
+async function enemyTurn() {
+  const run = G.run, e = G.e, alive = () => G.run === run && !G.over;
+  startTurn('e'); log(`— Turno di ${e.name} —`, 'x');
+  if (G.type === 'boss' && !e.raged && e.hp <= e.maxHp / 2) { e.raged = true; log('La Pagina Bianca si macchia di rosso: le sue creature hanno +1 ATK.', 'm'); }
+  render(); await wait(700);
+  for (let guard = 0; guard < 8 && alive(); guard++) {
+    const opts = e.hand.filter(c => CARDS[c.id].cost <= e.mana && (CARDS[c.id].t !== 'c' || e.board.length < MAX_BOARD))
+                       .sort((a, b) => CARDS[b.id].cost - CARDS[a.id].cost);
+    if (!opts.length) break;
+    const c = opts[0], d = CARDS[c.id];
+    e.hand = e.hand.filter(x => x !== c); e.mana -= d.cost;
+    log(`${e.name} gioca ${d.n}.`, 'e');
+    if (d.t === 'c') { c.posture = 'rest'; e.board.push(c); } else { d.fx('e'); e.discard.push(c); }
+    render(); await wait(850);
+  }
+  if (!alive()) return;
+  const awake = e.board.filter(c => c.posture !== 'rest' && !c.stunned);
+  const threat = G.p.board.filter(c => c.posture !== 'rest' && !c.stunned).reduce((t, c) => t + atk(c, 'p'), 0);
+  const nDef = e.hp <= threat + 2 ? 2 : (e.hp <= e.maxHp * .55 && threat > 0 ? 1 : 0);        // si difende se è in pericolo
+  let defs = 0;
+  [...awake].sort((a, b) => hpNow(b, 'e') - hpNow(a, 'e')).forEach(c => { if (defs < nDef && !(c.vuln > 0)) { c.posture = 'def'; defs++; } else c.posture = 'atk'; });
+  render(); await wait(500);
+  for (const c of awake.filter(canAttack)) {
+    if (!alive() || !findC(c.uid)) continue;
+    const a = atk(c, 'e');
+    let best = null, bs = -Infinity;
+    for (const r of attackRefs('e').map(parseRef)) {                                           // sceglie lo scambio migliore
+      let sc;
+      if (r.k === 'h') sc = a >= G.p.hp ? 1000 : a * 1.2 + 1;
+      else { const t = findC(r.uid).inst, kills = a >= hpNow(t, 'p'), dies = atk(t, 'p') >= hpNow(c, 'e');
+             sc = (kills ? 3 + eff(t, 'p').cost : a * .3) - (dies ? 3 + eff(c, 'e').cost : atk(t, 'p') * .3); }
+      if (sc > bs) { bs = sc; best = r; }
+    }
+    if (best && bs > -2) { resolveAttack('e', c, best); render(); await wait(900); }          // scambi troppo sfavorevoli: salta
+  }
+  if (!alive()) return;
+  tickVuln('e'); G.phase = 'player'; startTurn('p'); render();
+}
+
+/* ==========================================================================
+   FINE SCONTRO
+   ========================================================================== */
+function finish(win, reason) {
+  G.over = true; G.phase = 'over'; UI.sel = null;
+  log(win ? `${G.e.name} si dissolve in inchiostro.` : reason, 'x');
+  render();
+  if (!win) clearSave();
+  modal(win
+    ? `<h2>Vittoria</h2><p>L'inchiostro nero si ritira.</p><button class="btn" id="toMap">Prosegui</button>`
+    : `<h2>La pagina è bianca</h2><p>${reason}</p><button class="btn" id="again">Nuova Run</button>`);
+}
+function winCombat() {
+  const boss = G.type === 'boss';
+  RUN.hp = G.p.hp; RUN.fol = G.p.fol; RUN.aza = G.p.aza; RUN.combats++;
+  G = null;
+  if (boss) return runOver(true);
+  draft(nodeDone);
+}
+function runOver(win, msg) {
+  clearSave();
+  modal(win
+    ? `<h2>Run completata</h2><p>La Pagina Bianca è stata scritta.<br>Mazzo: ${RUN.deck.length} carte · PV ${RUN.hp}/${100 - RUN.fol} · Follia ${RUN.fol} · Aza ${RUN.aza}</p><button class="btn" id="again">Nuova Run</button>`
+    : `<h2>La pagina è bianca</h2><p>${msg}</p><button class="btn" id="again">Nuova Run</button>`);
+}
+
+/* ==========================================================================
+   MAPPA E NODI
+   ========================================================================== */
+function genMap() {
+  const others = ['script', 'fossa', 'tavola', 'santuario', 'bivio', 'fucina', 'sorgente'], levels = [];
+  for (let i = 0; i < 3; i++) {
+    const n = 2 + (Math.random() < .5 ? 1 : 0);
+    const types = i === 0 ? ['combat', ...pickN(others, n - 1)] : pickN(['combat', ...others], n);
+    levels.push(shuffle(types).map(type => ({ type })));
+  }
+  levels.push([{ type: 'boss' }]);
+  return levels;
+}
+const runFol = n => { RUN.fol = clamp(RUN.fol + n, 0, 100); RUN.hp = Math.min(RUN.hp, 100 - RUN.fol); };
+const runAza = n => { RUN.aza = clamp(RUN.aza + n, 0, 100); };
+
+function showMap() { closeModal(); G = null; renderMap(); setScreen('map'); }
+function renderMap() {
+  const R = RUN, ed = R.edict ? EDICTS[R.edict].n : 'nessuno';
+  $('#map').innerHTML = `
+    <div class="mtop"><h1>La Mappa</h1>
+      <div class="mstats">PV ${R.hp}/${100 - R.fol} · Follia ${R.fol} · Aza ${R.aza}<br>Editto: ${ed}</div>
+      <button class="btn" data-act="deck">Mazzo (${R.deck.length})</button><button class="btn" data-act="rules">Regolamento</button><button class="btn quit" data-act="quit">Concludi run</button></div>
+    <div class="levels">${R.levels.map((lv, i) => `
+      <div class="level ${i < R.stage ? 'done' : i === R.stage ? 'cur' : 'lock'}"><small>Tappa ${i + 1}</small>
+        ${lv.map((n, j) => `<div class="node${i === R.stage ? ' go' : ''}${i < R.stage && R.picks[i] === j ? ' chosen' : ''}" ${i === R.stage ? `data-node="${j}"` : ''}>
+          <div class="ic">${NODES[n.type].ic}</div><b>${NODES[n.type].n}</b><small>${NODES[n.type].d}</small></div>`).join('')}
+      </div>${i < R.levels.length - 1 ? '<div class="arrow">➜</div>' : ''}`).join('')}</div>`;
+}
+function enterNode(j) {
+  const n = RUN.levels[RUN.stage][j]; RUN.picks[RUN.stage] = j;
+  ({ combat: () => startCombat('combat'), boss: () => startCombat('boss'), script: nodeScript, fossa: nodeFossa,
+     tavola: nodeTavola, santuario: nodeSantuario, bivio: nodeBivio, fucina: nodeFucina, sorgente: nodeSorgente })[n.type]();
+}
+function nodeDone() {
+  closeModal();
+  RUN.stage++;
+  if (RUN.fol >= 100 || RUN.aza >= 100) return runOver(false, RUN.aza >= 100 ? "L'Aza ti ha divorato." : 'La Follia ha preso tutto.');
+  save(); showMap();
+}
+
+/* ---- Modali generici ---- */
+function modal(html, wide) { const o = $('#overlay'); o.innerHTML = `<div class="modal${wide ? ' wide' : ''}">${html}</div>`; o.classList.add('on'); return o; }
+function closeModal() { $('#overlay').classList.remove('on'); }
+function options(title, text, opts) {
+  const o = modal(`<h2>${title}</h2><p>${text}</p><div class="opts">${opts.map((x, i) => `<div class="opt${x.dis ? ' off' : ''}" data-i="${i}"><b>${x.t}</b><small>${x.d}</small></div>`).join('')}</div>`);
+  o.querySelectorAll('[data-i]').forEach(el => el.onclick = () => { const x = opts[+el.dataset.i]; if (!x.dis) x.fn(); });
+}
+function pickCard(title, recs, fn, back) {
+  const o = modal(`<h2>${title}</h2><div class="deckgrid dense">${recs.map(r => `<div class="tile" data-k="${r.k}">${recFace(r)}</div>`).join('') || '<p>Nessuna carta valida.</p>'}</div>
+    ${back ? '<button class="btn" id="mback">Indietro</button>' : ''}`, true);
+  o.querySelectorAll('[data-k]').forEach(el => el.onclick = () => fn(RUN.deck.find(r => r.k === +el.dataset.k)));
+  if (back) $('#mback').onclick = back;
+}
+function draft(done) {
+  const ids = pickN(poolFor(RUN.runes), 3);
+  const o = modal(`<h2>Draft</h2><p>Aggiungi una carta al mazzo.</p><div class="deckgrid">${ids.map(id => `<div class="tile" data-id="${id}">${face(eff({ id }), { cls: 'fc' })}</div>`).join('')}</div>
+    <button class="btn" id="skip">Salta</button>`, true);
+  o.querySelectorAll('[data-id]').forEach(el => el.onclick = () => { RUN.deck.push({ id: el.dataset.id, tier: 0, inf: null, k: RUN.k++ }); done(); });
+  $('#skip').onclick = done;
+}
+function showDeck() {
+  const recs = [...RUN.deck].sort((a, b) => CARDS[a.id].cost - CARDS[b.id].cost);
+  const ed = RUN.edict ? `${EDICTS[RUN.edict].n}: ${EDICTS[RUN.edict].txt}` : 'Nessun Editto attivo.';
+  const o = modal(`<h2>Il Mazzo (${recs.length})</h2><p>${ed}</p><div class="deckgrid dense">${recs.map(r => `<div class="tile">${recFace(r)}</div>`).join('')}</div>
+    <button class="btn" id="mclose">Chiudi</button>`, true);
+  $('#mclose').onclick = () => { if (G && G.over) return; closeModal(); };
+}
+
+/* ---- Concludi run ---- */
+function resetToPick() { if (G) G.run = 0; G = null; RUN = null; closeModal(); UI.picked = []; UI.sel = null; renderPick(); setScreen('pick'); }
+function askQuit() {
+  modal(`<h2>Concludi run</h2><p>La run in corso verrà abbandonata e il salvataggio cancellato.<br>Torni alla scelta delle Rune.</p>
+    <div class="brow"><button class="btn" id="quitNo">Continua a giocare</button><button class="btn quit" id="quitYes">Concludi run</button></div>`);
+  $('#quitNo').onclick = () => { if (!(G && G.over)) closeModal(); };
+  $('#quitYes').onclick = () => { clearSave(); resetToPick(); };
+}
+
+/* ---- Regolamento ---- */
+function showRules() {
+  const o = modal(`<h2>Regolamento</h2><div class="rules">
+    <h3>Obiettivo</h3><p>Attraversa 3 tappe e sconfiggi la Pagina Bianca. Perdi se i PV arrivano a 0 o se l'<b>Aza</b> arriva a 100.</p>
+    <h3>Follia e Aza</h3><p><b>Follia</b> (0-100): i tuoi PV massimi sono <b>100 − Follia</b>. Alcune carte si trasformano quando la Follia supera una soglia, ovunque siano (mano, campo, mazzo).<br><b>Aza</b> (0-100): sale con le carte potenti e con certi effetti nemici.</p>
+    <h3>Rune e mazzo</h3><p>Scegli 3 Rune (puoi ripeterle), poi un pacchetto da 4 carte per ognuna (più 4 carte base: 16 in tutto). Una carta si gioca solo se hai <b>tutte</b> le sue Rune (da 1 a 3). Dopo ogni scontro scegli 1 carta su 3 da aggiungere.</p>
+    <h3>Mana, Riserva e costi</h3><p>Ogni turno hai 1 Mana in più (max 10). Il Mana non speso va in <b>Riserva</b> (max 5). <b>Residuale X</b>: paga prima con la Riserva (fino a X), poi con il Mana; non sostituisce le Rune. <b>Costo in Sangue</b>: sacrifichi creature tue. <b>Costo di Scarto</b>: scarti carte dalla mano.</p>
+    <h3>Creature</h3><p>Appena evocata una creatura è in <b>pausa</b> per un turno. Poi scegli la postura: <b>Attacco</b> (⚔, può colpire) o <b>Difesa</b> (🛡). Finché l'avversario ha creature in Difesa, devi colpire solo quelle (Provocazione). Una creatura che ha attaccato non cambia più postura nel turno.</p>
+    <h3>Stati</h3><p><b>Paralizzato</b>: niente Attacco. <b>Vulnerabile</b>: niente Difesa e niente Provocazione. <b>Macchiata</b> (carta): costa +1 Mana finché non è purificata.</p>
+    <h3>Portali</h3><p>Un solo Portale attivo alla volta: uno nuovo sostituisce il vecchio e cambia lo sfondo.</p>
+    <h3>Poteri delle Rune</h3><p>Ogni Runa ha un termometro: sale di 1 per ogni carta di quella Runa che giochi, parte da 0 a ogni scontro. Con il medaglione esegui il potere del livello raggiunto (1-3) e azzeri quel termometro. Una Runa scelta 2 volte sale più in fretta (soglie 1·2·3 invece di 1·2·4); scelta 3 volte parte anche dal livello 1.</p>
+    <h3>Fatica</h3><p>A mazzo vuoto, ogni carta che non puoi pescare ti infligge danni crescenti: 1, 2, 3…</p>
+    <h3>Mappa</h3><p>A ogni tappa scegli un nodo: <b>Combattimento</b>, <b>Scriptorium</b> (potenzia o copia), <b>Fossa dei Sacrifici</b> (rimuovi), <b>Tavola delle Incisioni</b> (Sangue, Scarto, Residuale), <b>Fucina dei Glifi</b> (parole-chiave), <b>Sorgente della Purificazione</b> (togli gli stati), <b>Santuario</b> (un Editto), <b>Bivio del Cultista</b> (rischio e ricompensa). La run si salva da sola.</p>
+  </div><button class="btn" id="mclose">Ho capito</button>`, true);
+  $('#mclose').onclick = () => { try { localStorage.setItem('tls_rules_seen', '1'); } catch (e) { /* ignora */ } if (G && G.over) return; closeModal(); };
+}
+
+/* ---- Nodi ---- */
+const canUpgrade = r => { const d = CARDS[r.id]; return (r.tier || 0) < maxTier(d) && (d.t === 'c' || d.cost > 0); };
+function upgradeFlow(back, done) { pickCard('Scegli la carta da potenziare', RUN.deck.filter(canUpgrade), r => { r.tier = (r.tier || 0) + 1; done(); }, back); }
+function nodeScript() {
+  options('Scriptorium', 'Una sola scelta. Una carta si potenzia fino a 1 + (Rune richieste) volte.', [
+    { t: 'Potenzia', d: 'Creatura: +1 ATK/PV alternati. Altre: −1 costo.', dis: !RUN.deck.some(canUpgrade), fn: () => upgradeFlow(nodeScript, nodeDone) },
+    { t: 'Copia', d: 'Duplica una carta (max 3 copie).', fn: () => pickCard('Scegli la carta da copiare', RUN.deck.filter(r => RUN.deck.filter(x => x.id === r.id).length < 3),
+        r => { RUN.deck.push({ ...r, k: RUN.k++ }); nodeDone(); }, nodeScript) },
+    { t: 'Lascia', d: 'Prosegui senza fare nulla.', fn: nodeDone },
+  ]);
+}
+function nodeFossa() {
+  options('Fossa dei Sacrifici', `Una carta viene gettata nella fossa (mazzo minimo: ${START.minDeck}).`, [
+    { t: 'Sacrifica', d: 'Rimuovi una carta dal mazzo.', dis: RUN.deck.length <= START.minDeck,
+      fn: () => pickCard('Scegli la carta da sacrificare', RUN.deck, r => { RUN.deck = RUN.deck.filter(x => x !== r); nodeDone(); }, nodeFossa) },
+    { t: 'Lascia', d: 'Prosegui.', fn: nodeDone },
+  ]);
+}
+function nodeTavola() {
+  const inf = (kind, txt) => ({ t: INF[kind], d: txt, fn: () => pickCard(`Incisione: ${INF[kind]}`, RUN.deck.filter(r => !r.inf && CARDS[r.id].cost > 0), r => { r.inf = kind; nodeDone(); }, nodeTavola) });
+  options('Tavola delle Incisioni', 'Una incisione per carta, permanente.', [
+    inf('blood', '+1 Costo in Sangue, −2 Mana.'), inf('disc', '+1 Costo di Scarto, −1 Mana.'), inf('res', '+1 Residuale (usa più Riserva).'),
+    { t: 'Lascia', d: 'Prosegui.', fn: nodeDone },
+  ]);
+}
+function nodeSantuario() {
+  const ids = pickN(Object.keys(EDICTS).filter(k => k !== RUN.edict), 3);
+  options('Santuario Teschi di Cristallo', `Un solo Editto attivo: il nuovo sostituisce il vecchio${RUN.edict ? ` (${EDICTS[RUN.edict].n})` : ''}.`, [
+    ...ids.map(k => ({ t: EDICTS[k].n, d: EDICTS[k].txt, fn: () => { RUN.edict = k; if (EDICTS[k].on) EDICTS[k].on(); nodeDone(); } })),
+    { t: 'Lascia', d: 'Mantieni la situazione attuale.', fn: nodeDone },
+  ]);
+}
+function nodeFucina() {
+  const g = k => ({ t: GLYPHS[k].n, d: GLYPHS[k].txt + (GLYPHS[k].c ? ' (creature)' : ' (ogni carta)'),
+    fn: () => pickCard(`Glifo: ${GLYPHS[k].n}`, RUN.deck.filter(r => !r.glyph && (!GLYPHS[k].c || CARDS[r.id].t === 'c')), r => { r.glyph = k; nodeDone(); }, nodeFucina) });
+  options('Fucina dei Glifi', 'Un glifo per carta, permanente.', [...Object.keys(GLYPHS).map(g), { t: 'Lascia', d: 'Prosegui.', fn: nodeDone }]);
+}
+function nodeSorgente() {
+  const has = RUN.deck.some(r => r.st);
+  options('Sorgente della Purificazione', `Carte macchiate nel mazzo: ${RUN.deck.filter(r => r.st).length}. La Macchia costa +1 Mana.`, [
+    { t: 'Purifica una carta', d: 'Rimuove lo stato da una carta.', dis: !has, fn: () => pickCard('Scegli la carta da purificare', RUN.deck.filter(r => r.st), r => { r.st = null; nodeDone(); }, nodeSorgente) },
+    { t: 'Lavacro', d: 'Rimuove ogni stato dal mazzo. Aza +6.', dis: !has, fn: () => { RUN.deck.forEach(r => { r.st = null; }); runAza(6); nodeDone(); } },
+    { t: 'Bere', d: 'Aza −10, Follia −5.', fn: () => { runAza(-10); runFol(-5); nodeDone(); } },
+    { t: 'Lascia', d: 'Prosegui.', fn: nodeDone },
+  ]);
+}
+const BIVIO = [
+  { t: 'Patto di Sangue', d: 'Perdi 15 PV. Ottieni una carta (draft).', run: () => { RUN.hp = Math.max(1, RUN.hp - 15); draft(nodeDone); } },
+  { t: 'Sussurro Proibito', d: 'Aza +12, Follia −8.', run: () => { runAza(12); runFol(-8); nodeDone(); } },
+  { t: 'Offerta Folle', d: 'Follia +10. Potenzi gratis una carta.', run: () => { runFol(10); upgradeFlow(nodeDone, nodeDone); } },
+  { t: 'Rinuncia', d: 'Aza −15. Perdi una carta a caso.', run: () => { runAza(-15); if (RUN.deck.length > START.minDeck) RUN.deck.splice(Math.random() * RUN.deck.length | 0, 1); nodeDone(); } },
+  { t: 'Banchetto Oscuro', d: 'Cura completa. Aza +10.', run: () => { RUN.hp = 100 - RUN.fol; runAza(10); nodeDone(); } },
+  { t: 'Inchiostro Impuro', d: 'Potenzi gratis una carta, ma 2 carte a caso si Macchiano.', run: () => { pickN(RUN.deck, 2).forEach(r => { r.st = 'macchiata'; }); upgradeFlow(nodeDone, nodeDone); } },
+  { t: 'Scommessa', d: '50%: Follia −15. 50%: Follia +15 e Aza +10.', run: () => { if (Math.random() < .5) runFol(-15); else { runFol(15); runAza(10); } nodeDone(); } },
+];
+function nodeBivio() {
+  options('Bivio del Cultista', 'Un uomo incappucciato ti tende due mani.', pickN(BIVIO, 2).map(b => ({ t: b.t, d: b.d, fn: b.run })));
+}
+
+/* ==========================================================================
+   UI: selezione generica (sacrificio, scarto, bersaglio, attacco)
+   ========================================================================== */
+UI.select = (prompt, refs, need, done) => { UI.sel = { prompt, refs, need: Math.min(need, refs.length), picked: [], done }; render(); };
+UI.cancel = () => { if (UI.sel) { UI.sel = null; render(); } };
+function onRef(ref) {
+  const sel = UI.sel;
+  if (sel) {
+    if (!sel.refs.includes(ref)) return toast('Scelta non valida.');
+    sel.picked = sel.picked.includes(ref) ? sel.picked.filter(r => r !== ref) : [...sel.picked, ref];
+    if (sel.picked.length >= sel.need) { UI.sel = null; sel.done(sel.picked); if (!UI.sel) render(); } else render();
+    return;
+  }
+  if (G.phase !== 'player' || G.over) return;
+  if (ref[0] === 'k') { const c = G.p.hand.find(x => x.uid === +ref.slice(2)); if (c) tryPlay(c); }
+  else if (ref[0] === 'c') {
+    const c = G.p.board.find(x => x.uid === +ref.slice(2));
+    if (c && canAttack(c)) UI.select(`${name(c, 'p')}: scegli chi colpire`, attackRefs('p'), 1, p => { resolveAttack('p', c, parseRef(p[0])); });
+  }
+}
+function setPosture(uid, mode) {
+  const c = G.p.board.find(x => x.uid === uid);
+  if (!c || G.phase !== 'player' || UI.sel || c.posture === 'rest' || c.acted) return;
+  if (mode === 'atk' && c.stunned) return toast('Paralizzato: niente Attacco.');
+  if (mode === 'def' && c.vuln > 0) return toast('Vulnerabile: non può difendere.');
+  c.posture = mode; render();
+}
+
+/* ==========================================================================
+   RENDER
+   ========================================================================== */
+const bar = (c, v, m = 100) => `<div class="bar" style="--c:${c}"><i style="width:${Math.max(0, v) / m * 100}%"></i><u></u></div>`;
+function setScreen(n) { $('#app').dataset.screen = n; hidePv(); }
+function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 1800); }
+function selCls(ref) { const s = UI.sel; if (!s) return ''; return s.picked.includes(ref) ? ' pick' : s.refs.includes(ref) ? ' ok' : ' dim'; }
+const flashCls = ref => UI.flash.has(ref) ? ' hit' : '';
+
+function tags(d, side) {
+  const t = [];
+  if (d.res) t.push(`Residuale ${d.res}`);
+  if (d.blood) t.push(`🩸 Sangue ${d.blood}`);
+  if (d.disc) t.push(`🗑 Scarto ${d.disc}`);
+  if (d.fol && side === 'p') t.push(`FOL +${d.fol}`);
+  if (d.aza && side === 'p') t.push(`AZA +${d.aza}`);
+  return t.join(' · ');
+}
+/** Faccia di carta (mano, deck building, draft, pannello mazzo). */
+function face(d, o = {}) {
+  const rs = d.runes || [], c1 = rs.length ? GOD[rs[0]].color : '#9a63e6', c2 = rs.length > 1 ? GOD[rs[1]].color : c1;
+  const ty = (d.t === 'c' ? 'Creatura' : d.t === 'p' ? 'Portale' : 'Incantesimo') + (o.stars ? ' ' + '★'.repeat(o.stars) : '');
+  const extra = [o.hint, tags(d, 'p'), o.inf ? `Incisione: ${INF[o.inf]}` : '', o.glyph ? `Glifo: ${GLYPHS[o.glyph].n}` : '', o.st ? 'Macchiata' : ''].filter(Boolean).join(' · ');
+  return `<div class="card ${o.cls || ''}" ${o.ref ? `data-ref="${o.ref}"` : ''} title="${o.title || ''}" style="--rc:${c1};--rc2:${c2};${o.style || ''}">
+    <span class="gem cost">${d.cost}</span>
+    ${rs.length ? `<div class="rgems">${rs.map(r => `<span class="rgem" style="background:${GOD[r].color}" title="${GOD[r].god}">${GOD[r].icon}</span>`).join('')}</div>` : ''}
+    <div class="win">${d.art}</div><div class="ribbon">${d.n}</div><div class="ty">${ty}</div>
+    <div class="box"><p>${d.txt}</p>${extra ? `<em>${extra}</em>` : ''}</div>
+    ${d.t === 'c' ? `<span class="gem atk">${o.atk ?? d.atk}</span><span class="gem hp">${o.hp ?? d.hp}</span>` : ''}</div>`;
+}
+const recFace = r => { const b = CARDS[r.id]; return face(eff(r), { cls: 'fc', stars: r.tier, inf: r.inf, glyph: r.glyph, st: r.st, hint: b.mad ? `Follia ≥ ${b.mad.at}` : '' }); };
+
+function handCard(c, i, n) {
+  const d = eff(c), base = CARDS[c.id], why = whyNot(c), off = i - (n - 1) / 2;
+  return face(d, { cls: `hc${why ? ' no' : ''}${isMad(c) ? ' mad' : ''}${selCls('k:' + c.uid)}`, ref: 'k:' + c.uid, title: why, atk: atk(c, 'p'), stars: c.tier, inf: c.inf, glyph: c.glyph, st: c.st,
+    hint: base.mad && !isMad(c) ? `Follia ≥ ${base.mad.at}` : '', style: `--r:${(off * 3).toFixed(1)}deg;--y:${(off * off * 1.2).toFixed(1)}px` });
+}
+function boardCard(c, side) {
+  const d = eff(c, side), ref = 'c:' + c.uid, mineC = side === 'p';
+  const ready = mineC && G.phase === 'player' && !UI.sel && canAttack(c);
+  const st = c.posture === 'rest' ? ['<span class="stat-zz">💤 Pausa</span>']
+    : [c.posture === 'atk' ? '⚔ Attacco' : '🛡 Difesa', ...(c.stunned || c.par ? ['<span class="stat-zz">😵 Paral.</span>'] : []), ...(c.vuln > 0 ? ['<span class="stat-vu">🎯 Vuln.</span>'] : [])];
+  const ctrl = mineC && c.posture !== 'rest' && !c.acted && G.phase === 'player' && !UI.sel
+    ? `<div class="pbtn"><button data-act="pos" data-uid="${c.uid}" data-mode="atk" class="${c.posture === 'atk' ? 'on' : ''}" ${c.stunned ? 'disabled' : ''} title="Attacco">⚔</button>
+       <button data-act="pos" data-uid="${c.uid}" data-mode="def" class="${c.posture === 'def' ? 'on' : ''}" ${c.vuln > 0 ? 'disabled' : ''} title="Difesa">🛡</button></div>` : '';
+  const buffed = (c.buff || 0) + portalAtk(side) + edictAtk(side) > 0;
+  return `<div class="mn ${c.posture}${ready ? ' ready' : ''}${selCls(ref)}${flashCls(ref)}" data-ref="${ref}" style="--rc:${mineC ? 'var(--viola-l)' : '#c0504a'}" title="${d.n}: ${d.txt}">
+    <div class="badge">${st.join(' ')}</div><div class="win">${d.art}</div><div class="mname">${d.n}</div>
+    <span class="gem atk${buffed ? ' buffed' : ''}">${atk(c, side)}</span><span class="gem hp${c.dmg ? ' hurt' : ''}">${hpNow(c, side)}</span>${ctrl}</div>`;
+}
+function heroDesc(r) {
+  const lv = lvOf(r), shown = Math.max(lv, 1);
+  return `<b>${GOD[r].pw}</b> (soglie ${thr(r).slice(1).join('·')}${rcount(r) > 1 ? ', Runa ×' + rcount(r) : ''}) — ${lv ? `Livello ${lv}` : 'Livello 0 (anteprima Lv1)'}: ${HEROFX[r][shown].txt}`;
+}
+function renderSide() {
+  const p = G.p, canAct = G.phase === 'player' && !UI.sel && !G.over;
+  const pips = (n, tot, col, capN = tot) => `<div class="pips" style="--c:${col}">${Array.from({ length: tot }, (_, i) => `<span class="pip ${i < n ? 'f' : i >= capN ? 'd' : ''}"></span>`).join('')}</div>`;
+  const ready = p.runes.find(r => lvOf(r) > 0) || p.runes[0];
+  const ed = RUN.edict ? EDICTS[RUN.edict].n : 'Nessun Editto';
+  $('#side').innerHTML = `
+    <div class="portalbar">${G.portal ? '⛧ ' + PORTALS[G.portal.id] : 'Nessun Portale'}</div>
+    <div><div class="lbl"><span>Punti Vita</span><span>${p.hp} / ${maxHp()}</span></div>${bar('var(--hp)', p.hp, 100)}</div>
+    <div><div class="lbl"><span>Follia</span><span>${p.fol}</span></div>${bar('var(--fol)', p.fol)}</div>
+    <div><div class="lbl"><span>Aza</span><span>${p.aza} / 100</span></div>${bar('var(--aza)', p.aza)}</div>
+    <div><div class="lbl"><span>Mana</span><span>${p.mana} / ${p.cap}</span></div>${pips(p.mana, MAX_MANA, 'var(--mana)', p.cap)}</div>
+    <div><div class="lbl"><span>Riserva</span><span>${p.reserve} / ${MAX_RES}</span></div>${pips(p.reserve, MAX_RES, 'var(--res)')}</div>
+    <div class="hpw"><div class="meds">${p.runes.map(r => `<div class="hm" data-hrune="${r}"><button class="medal" data-act="hero" data-rune="${r}" ${lvOf(r) && canAct ? '' : 'disabled'}
+      style="--t:${p.therm[r] / THERM_MAX * 100};--rc:${GOD[r].color}"><span>${GOD[r].icon}</span><small>Lv ${lvOf(r)} · ${p.therm[r]}/${THERM_MAX}</small></button></div>`).join('')}</div>
+      <p id="hpdesc">${heroDesc(ready)}</p></div>
+    <div class="edict" title="${RUN.edict ? EDICTS[RUN.edict].txt : ''}">💎 ${ed}</div>
+    <div style="flex:1"></div>
+    <div class="lbl"><span>Mazzo ${p.deck.length}</span><span>Cimitero ${p.discard.length}</span></div>
+    ${p.deck.length ? '' : `<div class="edict" style="border-color:var(--hp)">☠ Fatica: prossima pescata ${p.fat + 1} danni</div>`}
+    <button class="btn" data-act="deck">Mostra mazzo</button>
+    <div class="btnrow"><button class="btn sm" data-act="rules">Regolamento</button><button class="btn sm quit" data-act="quit">Concludi run</button></div>
+    <button class="btn end${canAct && !p.hand.some(c => !whyNot(c)) ? ' go' : ''}" data-act="end" ${canAct && !G.over ? '' : 'disabled'}>FINE TURNO</button>`;
+}
+/** Sovrapposizione (px) tra carte adiacenti in mano, così l'intera mano sta nell'arena a qualsiasi larghezza. */
+function handOverlap(n) {
+  if (n < 2) return 0;
+  const avail = VIEW.w - 236 - 210 - 20 - 20 - 12 - 24;        // arena = finestra − pannello − log − gap − padding − bordi
+  return Math.max(18, Math.ceil((n * 134 - avail) / (n - 1)));
+}
+function renderArena() {
+  const e = G.e, p = G.p, myTurn = G.phase === 'player';
+  const hint = UI.sel ? `<div class="hint">${UI.sel.prompt} (${UI.sel.picked.length}/${UI.sel.need}) <button class="btn" data-act="cancel">Annulla</button></div>` : '';
+  $('#arena').innerHTML = `${hint}
+    <div class="ehead">
+      <div class="backs">${'<i></i>'.repeat(e.hand.length)}</div>
+      <div class="hero${selCls('h:e')}${flashCls('h:e')}" data-ref="h:e">
+        <div class="face">${e.icon}</div><span class="gem hp">${e.hp}</span><div class="ribbon">${e.name}</div></div>
+      <div class="emana">Mana ${e.mana}/${e.cap}${myTurn ? '' : ' · agisce…'}</div>
+    </div>
+    <div class="row enemy">${e.board.map(c => boardCard(c, 'e')).join('') || '<span class="empty">campo nemico vuoto</span>'}</div>
+    <div class="row mine">${p.board.map(c => boardCard(c, 'p')).join('') || '<span class="empty">il tuo campo è vuoto</span>'}</div>
+    <div class="pstrip">${myTurn ? 'Clicca una creatura in Attacco per colpire · ⚔/🛡 cambiano postura' : 'Turno nemico…'}</div>
+    <div class="hand" style="--ml:${-handOverlap(p.hand.length)}px">${p.hand.map((c, i) => handCard(c, i, p.hand.length)).join('')}</div>`;
+}
+function renderLog() { const el = $('#logbox'); el.innerHTML = G.log.map(l => `<div class="${l.cls}">${l.msg}</div>`).join(''); el.scrollTop = el.scrollHeight; }
+function render() {
+  if (!G || UI.fast) return;
+  document.body.dataset.portal = G.portal ? G.portal.id : 'none';
+  hidePv(); renderSide(); renderArena(); renderLog();
+  UI.flash.clear();
+}
+
+/* ==========================================================================
+   SCELTA RUNE · DECK BUILDING
+   ========================================================================== */
+function renderPick() {
+  const cnt = id => UI.picked.filter(x => x === id).length;
+  $('#gods').innerHTML = GODS.map(g => { const n = cnt(g.id); return `<div class="god${n ? ' on' : ''}" data-god="${g.id}" style="--rc:${g.color}">
+    ${n ? `<span class="gcount">×${n}</span><button class="gminus" data-gminus="${g.id}" title="Rimuovi una copia">−</button>` : ''}
+    <div class="ic">${g.icon}</div><b>${g.sin}</b><span class="gn">${g.god}</span><small>${g.col} · ${g.blurb}</small><i>${g.pw}</i></div>`; }).join('');
+  $('#slots').innerHTML = [0, 1, 2].map(i => { const r = UI.picked[i];
+    return `<div class="slot${r ? ' f' : ''}" ${r ? `style="--rc:${GOD[r].color}" title="${GOD[r].sin}"` : ''}>${r ? GOD[r].icon : i + 1}</div>`; }).join('');
+  $('#startBtn').disabled = UI.picked.length !== 3;
+  const sv = loadSave(), c = $('#contBtn');
+  c.style.display = sv ? '' : 'none';
+  if (sv) c.textContent = `Continua run (tappa ${Math.min(sv.stage + 1, sv.levels.length)}/${sv.levels.length} · ${sv.runes.map(r => GOD[r].sin).join(', ')})`;
+  document.body.dataset.portal = 'none';
+}
+/* ---- Pacchetti tematici"); b=js.index("/* ==========================================================================\n   EVENTI GLOBALI")
+new=r'''/* ---- Pacchetti tematici: 3 scelte, una per volta (3 pacchetti da 4 carte = 12). Si può riscegliere la stessa Runa (3/0/0, 2/1/0, 1/1/1) ---- */
+const PACKS = {
+  ira: [
+    { n: 'Furia Cruda', s: "Aggro: creature a basso costo (il Cultista 3/1) e una sola Rossa Marea per ripulire il campo. Veloce, ma fragile.", c: ['cultista', 'cultista', 'marea', 'cane'] },
+    { n: 'Marea Rossa', s: 'Controllo: spazzacampo (Marea), Abisso Cremisi (+1 ATK) e rimozione. Prendi il tempo, poi chiudi.', c: ['marea', 'abisso', 'goccia', 'lama'] },
+    { n: 'Brace', s: "Portale aggressivo: l'Abisso potenzia Cultista e Divoratore. Tanto danno, il Divoratore costa Sangue.", c: ['cultista', 'abisso', 'divora', 'scriba'] }],
+  superbia: [
+    { n: 'Corte Gialla', s: 'Potenza e Follia: due Re in Giallo che si svelano a Follia 45; la Corona li rende enormi.', c: ['re', 're', 'corona', 'biblio'] },
+    { n: 'Maschera', s: 'Re e Corona con rimozione (Lama) e lo Scriba che muta a Follia 50: piano per spingere la Follia.', c: ['re', 'corona', 'scriba', 'lama'] },
+    { n: 'Orgoglio', s: 'Re e Corona protetti da Golem e Goccia: più stabile, più lento.', c: ['re', 'corona', 'golem', 'goccia'] }],
+  avarizia: [
+    { n: 'Archivio', s: 'Pesca massiccia: due Sapere Proibito e la Biblioteca Sommersa. Molte carte, Aza che sale (attenzione alla Fatica).', c: ['sapere', 'sapere', 'biblioteca', 'pagina'] },
+    { n: 'Occhio', s: 'Portale di carte con Sguardo Obliquo per rendere Vulnerabili i bersagli; il Bibliotecario fa da muro.', c: ['biblioteca', 'sapere', 'biblio', 'sguardo'] },
+    { n: 'Studio', s: 'Cicli a basso costo: Sapere, Pagina Strappata, Cane e Goccia. Economico e flessibile.', c: ['sapere', 'pagina', 'cane', 'goccia'] }],
+  invidia: [
+    { n: 'Maschere', s: 'Rimozione e controllo: Volto Rubato, Marchio (Vulnerabili a tutti) e Lama. Spezza i bersagli più forti.', c: ['volto', 'marchio', 'sguardo', 'lama'] },
+    { n: 'Furto', s: 'Doppio Volto Rubato: elimini le minacce una a una, mentre Scriba e Cane tengono il campo.', c: ['volto', 'volto', 'scriba', 'cane'] },
+    { n: 'Marchio', s: 'Doppio Marchio: i nemici restano Vulnerabili e si colpiscono senza ostacoli. Il Bibliotecario difende.', c: ['marchio', 'marchio', 'volto', 'biblio'] }],
+  lussuria: [
+    { n: 'Nidiata', s: 'Prole e Cuccioli: campo largo e cure. Resiste a lungo.', c: ['prole', 'prole', 'abbraccio', 'cane'] },
+    { n: 'Fecondo', s: 'Doppio Abbraccio Fecondo: cure e Cuccioli a catena. Molto sostenuto, poco danno.', c: ['abbraccio', 'abbraccio', 'prole', 'scriba'] },
+    { n: 'Giardino', s: 'Prole e Abbraccio con Golem e Bibliotecario: un muro enorme di PV.', c: ['prole', 'abbraccio', 'biblio', 'golem'] }],
+  gola: [
+    { n: 'Sacrificio', s: 'Due Fauci (5/5 per 2 Mana) pagate con Sangue: serve carne da offrire (lo Scriba).', c: ['fauci', 'fauci', 'banchetto', 'scriba'] },
+    { n: 'Banchetto', s: 'Doppio Banchetto: cura e Riserva che sostengono Fauci e Divoratore. Rischioso, potente.', c: ['banchetto', 'banchetto', 'fauci', 'divora'] },
+    { n: 'Fame', s: 'Fauci, Banchetto e Divoratore: tutto a Costo in Sangue. Pagina Strappata ti rifornisce.', c: ['fauci', 'banchetto', 'divora', 'pagina'] }],
+  accidia: [
+    { n: 'Sonno', s: 'Paralisi: due Sonno e il Torpore Collettivo bloccano il nemico mentre il Bibliotecario regge.', c: ['sonno', 'sonno', 'torpore', 'biblio'] },
+    { n: 'Torpore', s: 'Torpore e Sonno con Goccia e Cane: controllo del tempo a basso costo.', c: ['torpore', 'sonno', 'goccia', 'cane'] },
+    { n: 'Veglia', s: 'Sonno e Torpore con Golem e Sguardo: blocchi, poi colpisci le creature Vulnerabili con un grosso corpo.', c: ['sonno', 'torpore', 'golem', 'sguardo'] }],
+};
+const PACKS_N = 3;
+const BASIC = ['scriba', 'scriba', 'goccia', 'cane'];
+function startBuild() { UI.build = { picks: [], cur: null, prev: null }; setScreen('build'); renderBuild(); }
+const runeSet = () => [...new Set(UI.picked)];
+const packDist = () => runeSet().map(r => UI.picked.filter(x => x === r).length).sort((x, y) => y - x).join('/');
+/** Carte dei pacchetti scelti (le 4 carte base si aggiungono sempre e sono mostrate a parte). */
+const pickedIds = () => UI.build.picks.flatMap(k => { const [r, i] = k.split(':'); return PACKS[r][+i].c; });
+/** "2× Scriba Novizio, Goccia d'Inchiostro, …" per le carte base. */
+const baseList = () => Object.entries(BASIC.reduce((m, id) => (m[id] = (m[id] || 0) + 1, m), {})).map(([id, n]) => (n > 1 ? n + '× ' : '') + CARDS[id].n + ` (${CARDS[id].cost})`).join(', ');
+/** Curva di mana: carte per costo (0…5+), creature/altro; il pacchetto in anteprima compare tratteggiato. */
+function curveHtml(ghostKey) {
+  const B = 6, T = ['c', 's', 'p'], NAMES = { c: 'Creature', s: 'Incantesimi', p: 'Portali' };
+  const kind = id => CARDS[id].t === 'c' ? 'c' : CARDS[id].t === 'p' ? 'p' : 's';
+  const cnt = ids => { const a = Array.from({ length: B }, () => ({ c: 0, s: 0, p: 0 })); ids.forEach(id => a[Math.min(B - 1, CARDS[id].cost)][kind(id)]++); return a; };
+  const own = [...BASIC, ...pickedIds()], cur = cnt(own);
+  const gIds = ghostKey && !UI.build.picks.includes(ghostKey) ? PACKS[ghostKey.split(':')[0]][+ghostKey.split(':')[1]].c : [];
+  const gh = cnt(gIds), all = [...own, ...gIds];
+  const sum = x => x.c + x.s + x.p, tot = cur.map((x, n) => sum(x) + sum(gh[n])), max = Math.max(4, ...tot);
+  const avg = all.length ? (all.reduce((t, id) => t + CARDS[id].cost, 0) / all.length).toFixed(1) : '0';
+  const seg = (x, g, n) => T.map(k => x[k] ? `<i class="sg k-${k}${g ? ' g' : ''}" style="height:${x[k] / tot[n] * 100}%"></i>` : '').join('');
+  return `<div class="curve"><h4>Curva di mana <small>${all.length} carte · costo medio ${avg}</small></h4>
+    <div class="cbars">${cur.map((x, n) => `<div class="cbar">${tot[n] || ''}<div class="st" style="height:${tot[n] / max * 100}%">${seg(x, false, n)}${seg(gh[n], true, n)}</div></div>`).join('')}</div>
+    <div class="cx">${cur.map((_, n) => `<span>${n === B - 1 ? B - 1 + '+' : n}</span>`).join('')}</div>
+    <div class="cleg">${T.map(k => `<span><i class="sg k-${k}"></i>${NAMES[k]}</span>`).join('')}${gIds.length ? '<span><i class="sg k-c g"></i>A strisce: anteprima del pacchetto</span>' : ''}</div>
+    <p class="cbase"><b>Carte base:</b> ${baseList()}. Sono sempre nel mazzo, a prescindere dai pacchetti: portano il mazzo a 16 carte, così la Fatica (danni a mazzo vuoto) arriva più tardi.</p></div>`;
+}
+/** Anteprima del pacchetto: strategia + le 4 carte. */
+function packPreview(key) {
+  const [r, i] = key.split(':'), p = PACKS[r][+i];
+  return `<h3 style="color:${GOD[r].color}">${GOD[r].icon} ${p.n}</h3><p class="strat">${p.s}</p>
+    <div class="pcards">${p.c.map(id => face(eff({ id }), { cls: 'fc' })).join('')}</div>${curveHtml(key)}`;
+}
+function renderBuild() {
+  const b = UI.build, step = b.picks.length, done = step === PACKS_N, r = UI.picked[step];
+  $('#bhint').textContent = done ? `Mazzo pronto · Rune ${packDist()}. Conferma per iniziare.`
+    : `Scelta ${step + 1} di ${PACKS_N}: scegli il pacchetto per la Runa ${GOD[r].sin}. Passa sopra un pacchetto per vedere strategia e carte.`;
+  const chips = `<div class="slotrow">${UI.picked.map((x, i) => `<div class="slotchip${i === step ? ' cur' : ''}${i < step ? ' done' : ''}" style="--rc:${GOD[x].color}">
+    <span>${GOD[x].icon}</span><small>${i < step ? PACKS[x][+b.picks[i].split(':')[1]].n : GOD[x].sin}</small></div>`).join('')}</div>`;
+  if (done) {
+    $('#bgrid').innerHTML = chips + `<div class="summary">${b.picks.map((p, n) => { const [x, i] = p.split(':'); return `<div class="pack sel" style="--rc:${GOD[x].color}" data-prev="${p}"><small>Pacchetto ${n + 1} · ${GOD[x].sin}</small><b>${PACKS[x][+i].n}</b>
+      <p class="strat">${PACKS[x][+i].s}</p></div>`; }).join('')}</div>`;
+  } else {
+    $('#bgrid').innerHTML = chips + `<h2 class="rh" style="color:${GOD[r].color}">${GOD[r].icon} ${GOD[r].sin} <small>${GOD[r].god}</small></h2>
+      <div class="packlist" style="--rc:${GOD[r].color}">${PACKS[r].map((p, i) => { const k = r + ':' + i, taken = b.picks.includes(k);
+        return `<div class="pack${b.cur === k ? ' sel' : ''}${taken ? ' taken' : ''}" data-pack="${k}" data-prev="${k}"><b>${p.n}${taken ? ' ✔ già scelto' : ''}</b>
+          <ul>${p.c.map(id => `<li><span class="c">${CARDS[id].cost}</span>${CARDS[id].n}<small>${CARDS[id].t === 'c' ? ` ${CARDS[id].atk}/${CARDS[id].hp}` : ''}</small></li>`).join('')}</ul></div>`; }).join('')}</div>`;
+  }
+  $('#bprev').innerHTML = b.prev ? packPreview(b.prev) : '<p class="strat">Passa il mouse su un pacchetto per leggere la sua strategia e vedere le carte.</p>' + curveHtml(null);
+  $('#bcount').textContent = `Scelte ${step} / ${PACKS_N}`;
+  $('#bNext').textContent = done ? 'Conferma mazzo' : 'Scegli pacchetto';
+  $('#bNext').disabled = !done && !b.cur;
+  $('#bBack').textContent = step || done ? 'Annulla ultima scelta' : 'Indietro';
+}
+function buildNext() {
+  const b = UI.build;
+  if (b.picks.length === PACKS_N) return confirmDeck();
+  if (!b.cur) return;
+  b.picks.push(b.cur); b.cur = null; b.prev = null; renderBuild();
+}
+function buildBack() {
+  const b = UI.build;
+  if (!b.picks.length) return setScreen('pick');
+  b.picks.pop(); b.cur = null; b.prev = null; renderBuild();
+}
+function autoBuild() {
+  const b = UI.build; b.picks = []; b.cur = null; b.prev = null;
+  UI.picked.forEach(r => { const free = PACKS[r].map((_, i) => r + ':' + i).filter(k => !b.picks.includes(k)); b.picks.push(free[Math.random() * free.length | 0]); });
+  renderBuild();
+}
+function confirmDeck() {
+  const runes = runeSet(), pool = poolFor(runes), cnt = {}, ids = [];
+  const add = id => { if ((cnt[id] || 0) < START.copies) { cnt[id] = (cnt[id] || 0) + 1; ids.push(id); } };
+  UI.build.picks.forEach(p => { const [r, i] = p.split(':'); PACKS[r][+i].c.forEach(add); });
+  while (ids.length < START.deck) add(pool[Math.random() * pool.length | 0]);        // copie in eccesso: riempi con carte della pool
+  BASIC.forEach(id => ids.push(id));                                              // 4 carte base: il mazzo arriva a 16 e la Fatica arriva più tardi
+  RUN = { v: 2, runes, rcount: Object.fromEntries(runes.map(r => [r, UI.picked.filter(x => x === r).length])), deck: [], k: 1, fol: START.fol, aza: START.aza, hp: 100 - START.fol, stage: 0, picks: [], combats: 0, edict: null, levels: genMap() };
+  ids.forEach(id => RUN.deck.push({ id, tier: 0, inf: null, k: RUN.k++ }));
+  save(); showMap();
+}
+
+/* ---- Anteprima carta di una creatura sul campo ---- */
+function showPv(el) {
+  const f = findC(+el.dataset.ref.slice(2)), pv = $('#cardpv'); if (!f) return hidePv();
+  const i = f.inst, d = eff(i, f.side);
+  const st = [i.posture === 'rest' ? 'In pausa' : i.posture === 'atk' ? 'Postura: Attacco' : 'Postura: Difesa', i.par > 0 || i.stunned ? 'Paralizzato' : '', i.vuln > 0 ? 'Vulnerabile' : '', i.shield ? 'Egida attiva' : ''].filter(Boolean).join(' · ');
+  pv.innerHTML = face(d, { cls: 'fc', atk: atk(i, f.side), hp: hpNow(i, f.side), stars: i.tier, inf: i.inf, glyph: i.glyph, st: i.st }) + `<div class="pvst">${st}</div>`;
+  pv.style.display = 'block';
+  const r = el.getBoundingClientRect(), z = VIEW.z, w = 160 * z;                // r e la posizione di #cardpv sono in px reali; la scala z è un transform
+  const x = Math.max(8, r.right + 16 + w > innerWidth ? r.left - w - 16 : r.right + 16);
+  pv.style.left = x + 'px';
+  pv.style.top = clamp(r.top + r.height / 2 - 150 * z, 8, innerHeight - 340 * z) + 'px';
+}
+function hidePv() { const pv = $('#cardpv'); if (pv) pv.style.display = 'none'; }
+
+/* ==========================================================================
+   EVENTI GLOBALI
+   ========================================================================== */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const gm = t.closest('[data-gminus]');
+  if (gm) { const i = UI.picked.lastIndexOf(gm.dataset.gminus); if (i >= 0) UI.picked.splice(i, 1); return renderPick(); }
+  const god = t.closest('[data-god]');
+  if (god) { if (UI.picked.length < 3) UI.picked.push(god.dataset.god); return renderPick(); }       // la stessa Runa si può scegliere più volte
+  if (t.closest('#startBtn')) return startBuild();
+  if (t.closest('#contBtn')) { RUN = loadSave(); return RUN && showMap(); }
+  const pk = t.closest('[data-pack]');
+  if (pk) { if (!UI.build.picks.includes(pk.dataset.pack)) { UI.build.cur = pk.dataset.pack; UI.build.prev = pk.dataset.pack; renderBuild(); } return; }
+  if (t.closest('#bAuto')) return autoBuild();
+  if (t.closest('#bNext')) return buildNext();
+  if (t.closest('#bBack')) return buildBack();
+  if (t.closest('#toMap')) return winCombat();
+  if (t.closest('#again')) return resetToPick();
+  const nd = t.closest('[data-node]'); if (nd && RUN && !G) return enterNode(+nd.dataset.node);
+  const act = t.closest('[data-act]');
+  if (act && act.dataset.act === 'rules') return showRules();
+  if (act && act.dataset.act === 'quit') return RUN && askQuit();
+  if (act && act.dataset.act === 'deck') return RUN && showDeck();
+  if (!G) return;
+  if (act) {
+    const a = act.dataset.act;
+    if (a === 'end') endTurn(); else if (a === 'hero') useHero(act.dataset.rune); else if (a === 'cancel') UI.cancel();
+    else if (a === 'pos') setPosture(+act.dataset.uid, act.dataset.mode);
+    return;
+  }
+  const el = t.closest('[data-ref]');
+  if (el && !$('#overlay').classList.contains('on')) onRef(el.dataset.ref);
+});
+document.addEventListener('mouseover', e => {
+  const h = e.target.closest('[data-hrune]');
+  if (h && G && $('#hpdesc')) $('#hpdesc').innerHTML = heroDesc(h.dataset.hrune);
+  const pk = e.target.closest('[data-prev]');                                   // anteprima pacchetto
+  if (pk && UI.build && $('#app').dataset.screen === 'build' && UI.build.prev !== pk.dataset.prev) { UI.build.prev = pk.dataset.prev; $('#bprev').innerHTML = packPreview(pk.dataset.prev); }
+  const m = e.target.closest('.mn');                                            // anteprima creatura
+  if (m && G) showPv(m); else hidePv();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') UI.cancel(); });
+/** Adatta l'interfaccia alla finestra: l'app è progettata per 1280×800 e scala (transform) per entrare sempre intera. */
+function fit() {
+  const z = clamp(Math.min(innerWidth / 1280, innerHeight / 800), .4, 1.3), s = document.documentElement.style;
+  VIEW.z = z; VIEW.w = innerWidth / z; VIEW.h = innerHeight / z;
+  s.setProperty('--z', z.toFixed(4)); s.setProperty('--W', VIEW.w.toFixed(2) + 'px'); s.setProperty('--H', VIEW.h.toFixed(2) + 'px');
+}
+addEventListener('resize', () => { fit(); hidePv(); if (G && !UI.fast) render(); });
+fit(); addEventListener('load', () => { fit(); if (G) render(); });
+renderPick();
+try { if (!localStorage.getItem('tls_rules_seen')) showRules(); } catch (e) { /* storage non disponibile */ }
+</script>
+</body>
+</html>
