@@ -325,6 +325,29 @@ body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact #bprev h3{f
 .rh{font-size:30px;text-align:center;margin:0 0 10px}.rh small{font-family:var(--sans);font-size:12px;color:var(--muted)}
 
 
+/* ---- talenti permanenti ---- */
+#talents{flex-direction:column;align-items:center;gap:8px}
+#app[data-screen="talents"] #talents{display:flex}
+.tl-head{display:flex;align-items:center;gap:22px;justify-content:center}.tl-head h1{margin:0}
+.tl-bank{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:2px solid var(--gold);border-radius:999px;padding:4px 16px 4px 8px;font-size:20px;color:#ffe9a8;font-weight:700}
+.tl-bank .ei,.tl-bank .ico{width:26px;height:26px}
+.tl-diff{max-width:900px;text-align:center;font-size:14px;line-height:1.4;margin:0;opacity:.92}.tl-diff b{color:#ff9a8a}.tl-diff em{color:#8fe3a0;font-style:normal}
+.tl-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:1120px;flex:1;min-height:0}
+.tl-col{border:2px solid var(--bc);border-radius:14px;background:linear-gradient(rgba(30,14,56,.75),rgba(14,6,30,.75));padding:10px 10px 12px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 28px color-mix(in srgb,var(--bc) 18%,transparent)}
+.tl-col h2{margin:0;text-align:center;font-size:24px;color:var(--bc)}.tl-col h2 small{display:block;font-size:12px;opacity:.75;color:var(--crema);font-weight:400;letter-spacing:.06em}
+.tl-tier{display:flex;gap:10px;justify-content:center;position:relative}
+.tl-tier+.tl-tier::before{content:"";position:absolute;top:-14px;left:50%;height:14px;border-left:2px solid var(--bc);opacity:.6}
+.tn{flex:1;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:8px 8px 9px;border-radius:12px;border:2px solid #4a3a78;background:rgba(10,4,24,.7);color:var(--crema);font:inherit;cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s}
+.tn .ti{width:46px;height:46px;border-radius:50%;border:2px solid var(--bc);background:#120a26;padding:6px;box-sizing:border-box}.tn .ti .ico{width:100%;height:100%}
+.tn b{font-size:15px;line-height:1.1}.tn .td{font-size:11.5px;line-height:1.25;opacity:.88;min-height:2.5em}
+.tn .tp{display:flex;gap:4px}.tn .tp i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--bc);background:transparent}.tn .tp i.on{background:var(--bc);box-shadow:0 0 6px var(--bc)}
+.tn .tc{font-size:12.5px;font-weight:700;color:#ffe9a8;min-height:1.2em}
+.tn.can{border-color:var(--bc)}.tn.can:hover{transform:translateY(-2px);box-shadow:0 0 16px color-mix(in srgb,var(--bc) 55%,transparent)}
+.tn.poor{border-color:#6b4a3a}.tn.poor .tc{color:#ff9a8a}
+.tn.lock{filter:grayscale(.85) brightness(.6);cursor:not-allowed}
+.tn.max{border-color:#6fd68a;background:rgba(20,50,30,.55)}.tn.max .tc{color:#8fe3a0}
+.tl-foot{display:flex;gap:12px;align-items:center}
+.tl-gain{margin:4px 0 0;color:#ffe9a8;font-size:16px}.tl-gain b{color:#fff}
 /* ---- draft: stepper e pacchetti più leggibili ---- */
 .slotrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .slotchip{display:flex;align-items:center;gap:8px;padding:6px 8px;text-align:left;min-width:0;opacity:.6}
@@ -704,8 +727,10 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
     <div class="slots" id="slots"></div>
     <div class="brow clockrow" id="clockrow"></div>
     <div class="brow"><button class="btn" id="startBtn" disabled>Scegli i pacchetti</button></div>
-    <div class="brow"><button class="btn" id="contBtn" style="display:none"></button><button class="btn" data-act="rules">Regolamento</button></div>
+    <div class="brow"><button class="btn" id="contBtn" style="display:none"></button><button class="btn" data-act="talents" id="talBtn">Talenti</button><button class="btn" data-act="rules">Regolamento</button></div>
   </section>
+
+  <section id="talents" class="screen"></section>
 
   <section id="build" class="screen">
     <h1>Il Tuo Mazzo</h1>
@@ -1229,6 +1254,66 @@ const wait = ms => UI.fast ? Promise.resolve() : new Promise(r => setTimeout(r, 
 const pickN = (a, n) => shuffle([...a]).slice(0, n);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mk = rec => ({ uid: ++uidSeq, id: rec.id, k: rec.k, tier: rec.tier || 0, inf: rec.inf || null, glyph: rec.glyph || null, st: rec.st || null, gr: rec.gr || null, shield: false, dmg: 0, posture: 'rest', par: 0, vuln: 0, buff: 0, stunned: false, acted: false });
+
+/* ==========================================================================
+   DIFFICOLTÀ E TALENTI PERMANENTI
+   Le prime run sono volutamente durissime. Ogni run (anche persa) dà Frammenti da spendere nell'albero dei talenti,
+   che resta tra una run e l'altra e rimette il gioco in equilibrio.
+   ========================================================================== */
+const DIFF = { hp: 1.35, boss: 1.4, atk: 1, atkFrom: 2, draw: 1 };      // PV nemici ×1.35 (boss ×1.4), ATK +1 dalla tappa 3, il nemico pesca 1 carta in più
+const TALENT_BR = [
+  { id: 'corpo',  n: 'Corpo',  sub: 'Resistere',          col: '#e0624f' },
+  { id: 'sapere', n: 'Sapere', sub: 'Partire meglio',     col: '#5aa0ff' },
+  { id: 'culto',  n: 'Culto',  sub: 'Indebolire i nemici', col: '#b07aff' }];
+const TALENTS = {
+  skin:     { br: 'corpo',  tier: 0, ic: 'shield',   n: "Pelle d'Inchiostro", d: 'Follia iniziale −3 per grado.',                      cost: [8, 12, 16] },
+  scar:     { br: 'corpo',  tier: 1, ic: 'flask',    n: 'Cicatrici',          d: '+4 PV recuperati dopo ogni scontro, per grado.',     cost: [10, 14, 18], req: 'skin' },
+  calm:     { br: 'corpo',  tier: 1, ic: 'moon',     n: 'Mente Quieta',       d: 'Dopo ogni scontro la Follia cala di 2 in più.',      cost: [12, 16], req: 'skin' },
+  ink:      { br: 'sapere', tier: 0, ic: 'drop',     n: 'Calamaio Pieno',     d: '+2 Inchiostro iniziale per grado.',                  cost: [6, 9, 12] },
+  hand:     { br: 'sapere', tier: 1, ic: 'openbook', n: 'Mano Larga',         d: '+1 carta nella mano iniziale.',                      cost: [20], req: 'ink' },
+  bonesack: { br: 'sapere', tier: 1, ic: 'bone',     n: 'Sacco di Ossa',      d: '+1 Osso iniziale per grado.',                        cost: [8, 10, 12], req: 'ink' },
+  sigil:    { br: 'sapere', tier: 2, ic: 'seal',     n: 'Sigillo Antico',     d: '+1 Sigillo iniziale per grado.',                     cost: [14, 20], req: 'hand' },
+  stealth:  { br: 'culto',  tier: 0, ic: 'runner',   n: 'Passo Felpato',      d: 'Nemici con −4% PV per grado.',                       cost: [8, 12, 16] },
+  blunt:    { br: 'culto',  tier: 1, ic: 'knife',    n: 'Lame Smussate',      d: 'Le creature nemiche perdono il +1 ATK da difficoltà.', cost: [24], req: 'stealth' },
+  fear:     { br: 'culto',  tier: 1, ic: 'amulet',   n: 'Mente Fredda',       d: 'Aza iniziale −3 per grado.',                         cost: [8, 10, 12], req: 'stealth' },
+  nodraw:   { br: 'culto',  tier: 2, ic: 'page',     n: 'Pagine Mancanti',    d: 'Il nemico pesca 1 carta in meno a inizio scontro.',  cost: [30], req: 'blunt' },
+};
+const talAll = () => metaGet().tal || {};
+const tal = id => talAll()[id] || 0;
+const fragGet = () => metaGet().frag || 0;
+const talOk = id => { const t = TALENTS[id]; return !t.req || tal(t.req) >= 1; };
+/** Frammenti guadagnati a fine run: scontri vinti e tappe raggiunte contano anche se perdi; la vittoria dà un bonus grosso. */
+const fragGain = (win, R) => Math.max(3, 2 * (R ? R.combats : 0) + 2 * (R ? R.stage : 0) + (win ? 30 : 0));
+function talBuy(id) {
+  const t = TALENTS[id], r = tal(id); if (r >= t.cost.length || !talOk(id) || fragGet() < t.cost[r]) return;
+  metaSet({ frag: fragGet() - t.cost[r], tal: { ...talAll(), [id]: r + 1 } }); renderTalents();
+}
+function talReset() {
+  const back = Object.entries(talAll()).reduce((s, [id, r]) => s + TALENTS[id].cost.slice(0, r).reduce((a, b) => a + b, 0), 0);
+  metaSet({ frag: fragGet() + back, tal: {} }); renderTalents();
+}
+/** Riga di sintesi: quanto è dura la run adesso, con i talenti già comprati. */
+function diffLine() {
+  const hp = Math.round((DIFF.hp * (1 - .04 * tal('stealth')) - 1) * 100), atk = Math.max(0, DIFF.atk - tal('blunt')), dr = Math.max(0, DIFF.draw - tal('nodraw'));
+  return `Difficoltà attuale: nemici con <b>PV ${hp >= 0 ? '+' : ''}${hp}%</b> (boss ×${DIFF.boss}), ${atk ? `<b>ATK +${atk}</b> dalla tappa ${DIFF.atkFrom + 1}` : '<em>nessun bonus ATK</em>'}, ${dr ? `<b>+${dr} carta</b> in mano al nemico` : '<em>mano nemica normale</em>'}.`;
+}
+function showTalents() { renderTalents(); setScreen('talents'); }
+function renderTalents() {
+  const fr = fragGet(), tiers = 3;
+  const node = (id, col) => { const t = TALENTS[id], r = tal(id), mx = t.cost.length, ok = talOk(id), max = r >= mx, price = max ? null : t.cost[r], can = ok && !max && fr >= price;
+    const cls = !ok ? 'lock' : max ? 'max' : can ? 'can' : 'poor';
+    return `<button class="tn ${cls}" data-tal="${id}" style="--bc:${col}" ${!ok ? `title="Richiede: ${TALENTS[t.req].n}"` : ''}>
+      <span class="ti">${artHtml(t.ic)}</span><b>${t.n}</b><span class="td">${t.d}</span>
+      <span class="tp">${t.cost.map((_, k) => `<i class="${k < r ? 'on' : ''}"></i>`).join('')}</span>
+      <span class="tc">${!ok ? `🔒 ${TALENTS[t.req].n}` : max ? 'Al massimo' : `${price} ✦`}</span></button>`; };
+  $('#talents').innerHTML = `<div class="tl-head"><h1>Talenti</h1><div class="tl-bank">${artHtml('gem')}<span>${fr}</span><small style="font-size:13px;font-weight:400">Frammenti</small></div></div>
+    <p class="tl-diff">I Talenti restano tra una run e l'altra. Ogni run, anche persa, ti dà Frammenti: più scontri vinci e più tappe superi, più ne ricevi (+30 se vinci).<br>${diffLine()}</p>
+    <div class="tl-cols">${TALENT_BR.map(b => `<div class="tl-col" style="--bc:${b.col}"><h2>${b.n}<small>${b.sub}</small></h2>
+      ${[...Array(tiers).keys()].map(ti => { const ids = Object.keys(TALENTS).filter(k => TALENTS[k].br === b.id && TALENTS[k].tier === ti); return ids.length ? `<div class="tl-tier">${ids.map(id => node(id, b.col)).join('')}</div>` : ''; }).join('')}</div>`).join('')}</div>
+    <div class="tl-foot"><button class="btn" id="talBack">Indietro</button><button class="btn quit" id="talReset">Reimposta (rimborso totale)</button></div>`;
+  $('#talents').querySelectorAll('[data-tal]').forEach(b => { b.onclick = () => talBuy(b.dataset.tal); });
+  $('#talBack').onclick = () => resetToPick(); $('#talReset').onclick = () => talReset();
+}
 
 /* ---- Salvataggio ---- */
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(RUN)); } catch (e) { /* storage non disponibile */ } }
@@ -2074,6 +2159,7 @@ function startCombat(type, skipDlg) {
   if (type === 'boss' && H > 2) en = { ...en, hp: en.hp + 4 * (H - 2) };
   if (type === 'ambush' && RUN.amb && RUN.amb.dis === 'pen') { runFol(5); runAza(8); }          // Imboscata: penalità a Follia e Aza prima dello scontro
   const tut = type === 'combat' && !!RUN.firstFight; if (tut) { RUN.firstFight = 0; en = { ...en, hp: Math.min(en.hp, 22) }; }   // primo scontro guidato: nemico debole, niente orologio
+  if (!tut) en = { ...en, hp: Math.round(en.hp * (type === 'boss' ? DIFF.boss : DIFF.hp) * (1 - .04 * tal('stealth'))) };       // difficoltà base, attenuata dal talento Passo Felpato
   const deck = shuffle(RUN.deck.map(mk));
   const cheap = deck.filter(c => { const d = eff(c); return d.cost <= 2 && !d.blood && !d.disc && !d.tg && d.t !== 'p'; }).slice(0, 2);
   cheap.forEach(c => deck.push(deck.splice(deck.indexOf(c), 1)[0]));          // mano iniziale giocabile
@@ -2083,12 +2169,14 @@ function startCombat(type, skipDlg) {
          therm: Object.fromEntries(RUN.runes.map(r => [r, rcount(r) >= 3 ? 1 : 0])), deck, hand: [], discard: [], board: [] },
     e: { name: en.name, icon: en.icon, por: en.por || 'cultista', hp: en.hp, maxHp: en.hp, mana: 0, cap: 0, turns: 0, fat: 0, deck: shuffle(en.deck.map(id => mk({ id }))), hand: [], discard: [], board: [] },
   };
-  G.e.atkB = type === 'combat' ? (R >= 4 ? 1 : 0) + (R >= 6 ? 1 : 0) : 0;                       // gradi alti: creature nemiche con ATK +1 (+2 al grado 6)
-  if (G.e.atkB) log(`Stanza di grado ${R} (${RARITIES[R].n}): le creature nemiche hanno ATK +${G.e.atkB}.`, 'm');
+  const gB = type === 'combat' ? (R >= 4 ? 1 : 0) + (R >= 6 ? 1 : 0) : 0, dB = !tut && RUN.stage >= DIFF.atkFrom ? Math.max(0, DIFF.atk - tal('blunt')) : 0;
+  G.e.atkB = gB + dB;                                                                           // gradi alti: ATK +1 (+2 al grado 6); difficoltà: +1 dalla tappa 3, tolto dal talento Lame Smussate
+  if (gB) log(`Stanza di grado ${R} (${RARITIES[R].n}): le creature nemiche hanno ATK +${gB}.`, 'm');
+  if (dB) log(`Il Culto è feroce: le sue creature hanno ATK +${dB}.`, 'm');
   const ck = !tut && RUN.clock && RUN.clock.base ? RUN.clock : null;
   G.clock = ck ? { p: ck.base * 1000, e: ck.base * 1000, inc: ck.inc * 1000, base: ck.base * 1000, run: 'p', last: performance.now() } : null;
   UI.tip = null; UI.tipQ = []; if (!tut) { tutShow('start'); tutShow('mx'); } if (G.clock) tutShow('clock');
-  draw('p', START.hand); draw('e', en.hand + (H >= 3 && type !== 'boss' ? 1 : 0));
+  draw('p', START.hand + tal('hand')); draw('e', en.hand + (H >= 3 && type !== 'boss' ? 1 : 0) + (tut ? 0 : Math.max(0, DIFF.draw - tal('nodraw'))));
   if (H >= 4 && type !== 'boss') { G.e.turns = 1; log('Il Culto ti aspettava: il nemico parte con 1 Mana in più.', 'm'); }
   fireRules('battle');                                                                       // Tessuto della Realtà: regole «A inizio scontro»
   log(`Scontro: ${en.name}.`, 'x');
@@ -2296,8 +2384,8 @@ function lootFor(type, Rg, isElite) {
 function winCombat() {
   const boss = G.type === 'boss', amb = G.type === 'ambush';
   if (G.loot && Object.keys(G.loot).length) { Object.entries(G.loot).forEach(([k, v]) => { RUN.wal[k] = (RUN.wal[k] || 0) + v; }); }
-  const calm = boss ? 0 : (RUN.cur && RUN.cur.type === 'elite' ? 6 : 5);                                              // respiro dopo lo scontro (tarato con un bot): Follia −5 (−6 élite), Aza −10, +18 PV
-  RUN.fol = Math.max(0, G.p.fol - calm); RUN.hp = Math.min(100 - RUN.fol, G.p.hp + (boss ? 0 : 18)); RUN.aza = Math.max(0, G.p.aza - (boss ? 0 : 10)); RUN.combats++;
+  const calm = boss ? 0 : (RUN.cur && RUN.cur.type === 'elite' ? 6 : 5) + (boss ? 0 : 2 * tal('calm'));                                              // respiro dopo lo scontro (tarato con un bot): Follia −5 (−6 élite), Aza −10, +18 PV
+  RUN.fol = Math.max(0, G.p.fol - calm); RUN.hp = Math.min(100 - RUN.fol, G.p.hp + (boss ? 0 : 18 + 4 * tal('scar'))); RUN.aza = Math.max(0, G.p.aza - (boss ? 0 : 10)); RUN.combats++;
   G = null;
   if (boss) return runOver(true);
   if (!amb && RUN.cur && RUN.cur.type === 'elite') heatAdd(1, 'Hai abbattuto un campione del Culto.');
@@ -2341,8 +2429,9 @@ function summaryHtml(win, msg) {
 }
 function runOver(win, msg) {
   clearSave();
-  { const m = metaGet(); metaSet({ wins: (m.wins || 0) + (win ? 1 : 0), best: Math.max(m.best || 0, RUN ? RUN.stage : 0) }); }
-  modal(summaryHtml(win, msg), true);
+  const gain = fragGain(win, RUN);
+  { const m = metaGet(); metaSet({ wins: (m.wins || 0) + (win ? 1 : 0), best: Math.max(m.best || 0, RUN ? RUN.stage : 0), frag: (m.frag || 0) + gain }); }
+  modal(summaryHtml(win, msg).replace('<button class="btn" id="again">', `<p class="tl-gain">+<b>${gain}</b> Frammenti per i Talenti (totale ${fragGet()})</p><div class="brow"><button class="btn" id="tbtn">Talenti</button><button class="btn" id="again">`).replace(/Nuova Run<\/button>$/, 'Nuova Run</button></div>'), true);
 }
 
 /* ==========================================================================
@@ -3255,6 +3344,7 @@ function renderPick() {
     return `<div class="slot${r ? ' f' : ''}" ${r ? `style="--rc:${GOD[r].color}" title="${GOD[r].sin}"` : ''}>${r ? GOD[r].icon : i + 1}</div>`; }).join('');
   $('#clockrow').innerHTML = `<span>⏱ Orologio di turno (per scontro, stile scacchi):</span>${CLOCKS.map(c => `<button class="cchip${UI.clock === c.id ? ' on' : ''}" data-clock="${c.id}">${c.n}</button>`).join('')}`;
   $('#startBtn').disabled = UI.picked.length !== 3;
+  $('#talBtn').innerHTML = `Talenti · ${fragGet()} ✦`;
   const sv = loadSave(), c = $('#contBtn');
   c.style.display = sv ? '' : 'none';
   if (sv) c.textContent = `Continua run (tappa ${Math.min(sv.stage + 1, sv.levels.length)}/${sv.levels.length} · ${sv.runes.map(r => GOD[r].sin).join(', ')})`;
@@ -3436,6 +3526,8 @@ function confirmDeck() {
   RUN = { v: SAVE_V, runes, rcount: Object.fromEntries(runes.map(r => [r, UI.picked.filter(x => x === r).length])), deck: [], k: 1, fol: START.fol, aza: START.aza, hp: 100 - START.fol, stage: 0, picks: [], combats: 0, edict: null, levels: genMap(), cult: genCult(), st: newStats(), amb: null, cur: null, clock: CLOCKS.find(c => c.id === UI.clock) || CLOCKS[0],
           wal: { ink: 4, bone: 1, sigil: 0 }, heat: 0, fz: {}, fzn: 0, flip: 0, hist: [], peek: -1, sd: {} };
   ids.forEach(id => RUN.deck.push({ id, tier: 0, inf: null, k: RUN.k++ }));
+  RUN.fol = Math.max(0, START.fol - 3 * tal('skin')); RUN.hp = 100 - RUN.fol; RUN.aza = Math.max(0, START.aza - 3 * tal('fear'));          // talenti permanenti: partenza migliore
+  RUN.wal.ink += 2 * tal('ink'); RUN.wal.bone += tal('bonesack'); RUN.wal.sigil += tal('sigil');
   { const m = metaGet(); RUN.guided = m.runs ? 0 : 1; RUN.firstFight = RUN.guided; RUN.pact = null; metaSet({ runs: (m.runs || 0) + 1 });
     if (m.wins) unlockRandom(m.wins >= 3 ? 2 : 1); }                     // sblocco permanente: più vittorie, più blocchi del Tessuto di partenza
   save(); showMap();
@@ -3447,7 +3539,7 @@ function confirmDeck() {
 function quickGuide(done) {
   const st = [
     ['🗺', 'Il labirinto', 'Scegli una stanza per riga: scontri, riposi, Calderone per fondere le carte, Scriptorium per potenziarle. Vincendo guadagni Inchiostro, Ossa e Sigilli.'],
-    ['🧵', 'Più avanti', 'Dalla prossima run: Patti, Ricercato (il Culto ti dà la caccia), gradi di rarità e il Tessuto della Realtà con le Prove del Sigillo.']];
+    ['🧵', 'Più avanti', 'Le prime run sono durissime: ogni run, anche persa, ti dà Frammenti da spendere nei Talenti permanenti. Dalla prossima run: Patti, Ricercato (il Culto ti dà la caccia), gradi di rarità e il Tessuto della Realtà con le Prove del Sigillo.']];
   let i = 0;
   const paint = () => { const [ic, h, t] = st[i];
     modal(`<div class="qg"><div class="qgi">${ic}</div><h2>${h}</h2><p>${t}</p><div class="qgd">${st.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
@@ -3541,9 +3633,11 @@ document.addEventListener('click', e => {
   if (t.closest('#ambGo')) return startCombat('ambush');
   if (t.closest('#ambRun')) return ambushEscape();
   if (t.closest('#again')) return resetToPick();
+  if (t.closest('#tbtn')) { closeModal(); G = null; RUN = null; return showTalents(); }
   const nd = t.closest('[data-node]'); if (nd && RUN && !G) return enterNode(+nd.dataset.node);
   const act = t.closest('[data-act]');
   if (act && act.dataset.act === 'rules') return showRules();
+  if (act && act.dataset.act === 'talents') return showTalents();
   if (act && act.dataset.act === 'quit') return RUN && askQuit();
   if (act && act.dataset.act === 'deck') return RUN && showDeck();
   if (!G) return;
