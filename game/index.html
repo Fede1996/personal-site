@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <title>The Last Scribble — Demo</title>
 <meta name="claude:search" content="Demo giocabile di The Last Scribble, un gioco di carte roguelite di horror cosmico in stile dark ink. Scegli tre Rune di dèi lovecraftiani, gioca carte con Mana, Riserva, sacrifici e Follia che trasforma le carte, e affronta un nemico controllato dall'IA. Estetica nera e inchiostro, simile a Inscryption.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#130b20">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -199,7 +201,7 @@ body.narrow .bwrap{flex-direction:column;gap:8px}body.narrow .bwrap .bgrid{flex:
 /* telefono in orizzontale: pacchetti in fila sopra, anteprima sotto (niente scroll nelle liste) */
 body.compact .bwrap{flex-direction:column;gap:6px}body.compact .bwrap .bgrid{flex:0 0 auto;width:100%;max-height:none;overflow:visible;padding:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center}
 body.compact .bgrid .slotrow{flex:none}body.compact .bgrid h2.rh{display:none}body.compact .bgrid .packlist{display:flex;gap:8px;flex:1 1 60%}body.compact .packlist .pack{flex:1;margin:0;padding:6px 8px}body.compact .pack ul{font-size:11px;margin-top:3px}
-body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact #bprev h3{font-size:22px}body.compact #bprev .strat{margin-bottom:6px;font-size:12.5px}body.compact .pcards{flex-wrap:nowrap;gap:10px;overflow:visible;padding-top:2px}body.compact .pcards .card{zoom:.72}body.compact #bprev .pvcurve .cbars{height:38px}body.compact #bprev .pvcurve .cleg,body.compact #bprev .pvcurve .cx{display:none}
+body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact #bprev h3{font-size:22px}body.compact #bprev .strat{margin-bottom:6px;font-size:12.5px}body.compact .pcards{flex-wrap:nowrap;gap:10px;overflow:visible;padding-top:2px}body.compact .pcards .card{zoom:.84}body.compact #bprev .pvcurve .cbars{height:38px}body.compact #bprev .pvcurve .cleg,body.compact #bprev .pvcurve .cx{display:none}
 /* ---- Schermata iniziale: ritratti incorniciati ai lati del titolo ---- */
 #pick{position:relative;gap:10px}
 .pickhead{display:flex;align-items:flex-end;justify-content:center;gap:28px;width:min(1180px,100%)}
@@ -278,7 +280,8 @@ body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact #bprev h3{f
 #bprev .pvtop{flex:1 1 auto;min-height:0;overflow:auto}#bprev .pvcurve{flex:none;border-top:1px solid var(--viola-m);padding-top:6px}#bprev .pvcurve .cbase{display:none}#bprev .pvcurve .curve{margin:0;border:0;padding:0}#bprev .pvcurve .cbars{height:64px}#bprev .pvcurve .curve h4{font-size:16px;margin-bottom:2px}#bprev .pvcurve .cleg{font-size:10.5px}
 #bprev h3{font-family:var(--serif);font-weight:normal;font-size:30px;margin:0 0 4px}
 .strat{margin:0 0 14px;color:var(--crema);line-height:1.5;font-size:14px}
-.pcards{display:flex;flex-wrap:wrap;gap:20px 12px;justify-content:center;padding-top:6px}.pcards.fit4{flex-wrap:nowrap;padding-left:10px;padding-right:10px}
+.pcards{display:flex;flex-wrap:wrap;gap:20px 12px;justify-content:center;padding:16px 30px}.pcards.fit4{flex-wrap:nowrap}
+#bprev .pvtop{overflow-x:hidden}.bgrid,#bprev .pvtop{scrollbar-width:thin;scrollbar-color:var(--viola-m) transparent}.bwrap .bgrid{overflow-x:hidden}
 .rtabs{display:flex;gap:8px;margin-bottom:12px}
 .rtab{flex:1;border:3px solid var(--viola-m);border-radius:12px;background:#1a102c;padding:8px 4px;font-family:var(--serif);font-size:19px}
 .rtab small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted)}
@@ -325,6 +328,9 @@ body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact #bprev h3{f
 .rh{font-size:30px;text-align:center;margin:0 0 10px}.rh small{font-family:var(--sans);font-size:12px;color:var(--muted)}
 
 
+/* ---- telefono (Android): niente zoom col doppio tocco, niente pull-to-refresh, niente flash grigio sui tocchi ---- */
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}input,textarea{user-select:text}
+#rot .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 /* ---- talenti permanenti ---- */
 #talents{flex-direction:column;align-items:center;gap:8px}
 #app[data-screen="talents"] #talents{display:flex}
@@ -332,7 +338,7 @@ body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact #bprev h3{f
 .tl-bank{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:2px solid var(--gold);border-radius:999px;padding:4px 16px 4px 8px;font-size:20px;color:#ffe9a8;font-weight:700}
 .tl-bank .ei,.tl-bank .ico{width:26px;height:26px}
 .tl-diff{max-width:900px;text-align:center;font-size:14px;line-height:1.4;margin:0;opacity:.92}.tl-diff b{color:#ff9a8a}.tl-diff em{color:#8fe3a0;font-style:normal}
-.tl-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:1120px;flex:1;min-height:0}
+.tl-cols{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1fr);gap:14px;width:100%;max-width:1120px;flex:1;min-height:0}
 .tl-col{border:2px solid var(--bc);border-radius:14px;background:linear-gradient(rgba(30,14,56,.75),rgba(14,6,30,.75));padding:10px 10px 12px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 28px color-mix(in srgb,var(--bc) 18%,transparent)}
 .tl-col h2{margin:0;text-align:center;font-size:24px;color:var(--bc)}.tl-col h2 small{display:block;font-size:12px;opacity:.75;color:var(--crema);font-weight:400;letter-spacing:.06em}
 .tl-tier{display:flex;gap:10px;justify-content:center;position:relative}
@@ -348,6 +354,13 @@ body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact #bprev h3{f
 .tn.max{border-color:#6fd68a;background:rgba(20,50,30,.55)}.tn.max .tc{color:#8fe3a0}
 .tl-foot{display:flex;gap:12px;align-items:center}
 .tl-gain{margin:4px 0 0;color:#ffe9a8;font-size:16px}.tl-gain b{color:#fff}
+body.compact #talents{gap:4px;padding:8px 14px}body.compact .tl-head h1{font-size:30px}body.compact .tl-bank{font-size:17px;padding:2px 12px 2px 6px}
+body.compact .tl-diff{font-size:12.5px;line-height:1.25}body.compact .tl-diff .tl-intro{display:none}
+body.compact .tl-cols{gap:10px}body.compact .tl-col{padding:6px 8px 8px;gap:10px}body.compact .tl-col h2{font-size:20px}body.compact .tl-col h2 small{display:none}
+body.compact .tn{padding:5px 6px 6px;max-width:150px;gap:2px}body.compact .tn .ti{width:34px;height:34px;padding:4px}body.compact .tn b{font-size:14px}body.compact .tn .td{display:none}
+body.compact .tn.sel{box-shadow:0 0 0 3px var(--bc),0 0 16px var(--bc);transform:none}
+.tl-info{display:flex;gap:12px;align-items:center;justify-content:center;max-width:1000px;width:100%;background:rgba(0,0,0,.4);border:2px solid #4a3a78;border-radius:10px;padding:6px 12px;font-size:14px;line-height:1.3}.tl-info em{color:#ff9a8a;font-style:normal}.tl-info .btn{flex:none;padding:6px 16px}
+body.compact .mapgrid .node{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:1px 5px;padding:2px 20px}body.compact .mapgrid .node .ic{font-size:16px}body.compact .mapgrid .node b{font-size:11.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.compact .mapgrid .node .rtag{font-size:9px;left:4px}body.compact .mapgrid .node .oth{right:2px;top:0;font-size:9px;padding:0 3px}body.compact .mapgrid .node .bdg{display:flex;gap:4px;flex-basis:100%;justify-content:center;flex-wrap:nowrap}
 /* ---- draft: stepper e pacchetti più leggibili ---- */
 .slotrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .slotchip{display:flex;align-items:center;gap:8px;padding:6px 8px;text-align:left;min-width:0;opacity:.6}
@@ -379,6 +392,25 @@ body[data-tip="end"] .btn.end,body[data-tip="strike"] .row.mine .mn.atk{outline:
 .rules h3{break-after:avoid}.rules h3:first-child{margin-top:0}
 .rules h3{font-family:var(--serif);font-weight:normal;font-size:21px;color:var(--viola);margin:10px 0 2px}
 .rules p{margin:0;color:var(--ink)}
+/* regolamento a schede: PC = 2 colonne, tablet/telefono = 1 colonna e schede scorrevoli */
+.rl-modal{width:min(1000px,calc(var(--W)*.94))}
+.rl-tabs{display:flex;gap:8px;width:100%;overflow-x:auto;scrollbar-width:none;flex:none;padding:2px 2px 4px}.rl-tabs::-webkit-scrollbar{display:none}
+.rl-tab{flex:1 0 auto;font-family:var(--serif);font-size:18px;color:var(--ink);background:#fff7;border:2px solid var(--viola-m);border-radius:999px;padding:5px 16px;cursor:pointer;white-space:nowrap;transition:.15s}
+.rl-tab:hover{background:#fff}.rl-tab.on{background:var(--viola);border-color:var(--viola);color:#fff}
+.rl-modal .rules{width:100%;height:calc(var(--H)*.56);max-height:none;overscroll-behavior:contain;columns:auto;overflow-x:hidden}.rl-in{columns:2 420px;column-gap:32px}
+.rl-modal .brow{flex:none;flex-wrap:wrap;justify-content:center}
+.rl-modal .brow .btn,.rl-modal .brow .btn.sm{width:220px;min-height:46px;box-sizing:border-box;padding:0 12px;font-size:15px;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+body.compact .rl-modal .brow .btn,body.compact .rl-modal .brow .btn.sm{width:170px;min-height:34px;font-size:12px}
+body.narrow .rl-modal .rules{font-size:14px}body.narrow .rl-in{columns:1}
+body.narrow .rl-modal{padding:16px 18px}
+body.narrow .rl-modal h2{font-size:32px}
+body.narrow .rl-tab{font-size:16px;padding:5px 12px}
+body.compact .rl-modal{padding:10px 16px;gap:6px}
+body.compact .rl-modal h2{font-size:24px;line-height:1}
+body.compact .rl-modal .rules{height:calc(var(--H)*.5);font-size:13px;line-height:1.4}
+body.compact .rl-modal .rules h3{font-size:18px;margin:8px 0 1px}
+body.compact .rl-tab{font-size:14px;padding:3px 11px}
+@media (orientation:portrait){body.narrow .rl-modal .rules{font-size:20px;line-height:1.45}body.narrow .rl-modal .rules h3{font-size:28px}body.narrow .rl-tab{font-size:22px;padding:8px 16px}body.narrow .rl-modal h2{font-size:44px}body.narrow .rl-modal .rules{height:calc(var(--H)*.62)}body.narrow .rl-modal .btn{font-size:18px;padding:10px 18px}}
 .btn.sm{padding:5px 14px;font-size:12px}
 .btnrow{display:flex;gap:6px}.btnrow .btn{flex:1;padding:5px 4px;white-space:nowrap}
 .btn.quit{background:linear-gradient(#a8443a,#7a1a14 60%,#5a120d);box-shadow:0 3px 0 #3a0b08,0 6px 14px #0008,inset 0 1px 0 #fff4}
@@ -613,6 +645,7 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 .msay{position:absolute;left:26px;bottom:24px;z-index:20;display:flex;gap:12px;align-items:center;max-width:430px;background:#fff;color:#1d1020;border:2px solid #1d1020;border-radius:16px;padding:8px 18px 8px 10px;font-family:var(--serif);font-size:19px;box-shadow:0 5px 16px #000a;animation:bpop .3s cubic-bezier(.2,1.7,.4,1)}.msay p{margin:0;color:#1d1020}
 
 .compact #side{width:200px;padding:8px;gap:5px;overflow-x:hidden}.compact .hand{min-height:210px}.compact #logbox{width:140px;font-size:10.5px;padding:6px}
+.compact .hm .medal{width:52px;height:52px}.compact .hm .medal span{font-size:19px}.compact #side .meds{gap:6px;justify-content:center}.compact .btnrow{flex-wrap:wrap}.compact .btnrow .btn.sm{flex:1 1 40%;min-width:0;font-size:11px;padding:4px 2px;letter-spacing:0;white-space:normal;line-height:1.1}.compact #side .btn{font-size:13px;padding:7px 8px}
 .compact .portalbar{font-size:13px}.compact #hpdesc,.compact #side .edict,.compact .folnext,.compact .myhero .wal{display:none}.compact .btnrow{gap:4px}
 /* ---- Guida rapida, patti, barra guida ---- */
 .qg{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:480px}.qgi{font-size:56px}.qg p{margin:0;line-height:1.5}
@@ -704,13 +737,13 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 .gt.on{border-color:#ffe27a;transform:translateY(-6px)}
 .bal{display:flex;gap:10px;align-items:stretch;justify-content:center;margin:8px 0}.pan{flex:1;min-height:70px;border:2px dashed var(--viola-m);border-radius:10px;padding:4px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:center}
 .pan h4{width:100%;margin:0;font-size:13px}.pan.tbl{margin:6px 0}.tilt{align-self:center;font-weight:700;color:var(--viola);min-width:120px}
-.stone{width:38px;height:38px;border-radius:50%;border:3px solid #3a2410;background:radial-gradient(circle at 35% 30%,#d8cfc0,#7a6a58);font-weight:700;font-size:16px;cursor:pointer}
+.pan.over{border-style:solid;border-color:var(--viola);background:#7b3fc622}.stone{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.stone.drag{cursor:grabbing;box-shadow:0 8px 18px #0008}.stone{width:38px;height:38px;border-radius:50%;border:3px solid #3a2410;background:radial-gradient(circle at 35% 30%,#d8cfc0,#7a6a58);font-weight:700;font-size:16px;cursor:pointer}
 .phr,.wbag{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0;min-height:34px}
 .wd{padding:4px 10px;border-radius:8px;border:2px solid var(--viola-m);background:#1a1030;color:var(--crema);font:inherit;cursor:pointer}.wd.ok{background:#2a6a4a;border-color:#7be07b}.wd.used{opacity:.25}
 </style>
 </head>
 <body data-portal="none">
-<div id="rot"><div class="ph">📱</div><b>Ruota il telefono</b><span>Il Necronomicon si legge meglio in orizzontale.</span><button onclick="document.body.classList.add('rotok')">Continua comunque</button></div>
+<div id="rot"><div class="ph">📱</div><b>Ruota il telefono</b><span>Il Necronomicon si legge meglio in orizzontale.</span><div class="btns"><button onclick="goLandscape()">Schermo intero in orizzontale</button><button onclick="document.body.classList.add('rotok')">Continua comunque</button></div></div>
 <div id="app" data-screen="pick">
 
   <section id="pick" class="screen">
@@ -1302,16 +1335,21 @@ function renderTalents() {
   const fr = fragGet(), tiers = 3;
   const node = (id, col) => { const t = TALENTS[id], r = tal(id), mx = t.cost.length, ok = talOk(id), max = r >= mx, price = max ? null : t.cost[r], can = ok && !max && fr >= price;
     const cls = !ok ? 'lock' : max ? 'max' : can ? 'can' : 'poor';
-    return `<button class="tn ${cls}" data-tal="${id}" style="--bc:${col}" ${!ok ? `title="Richiede: ${TALENTS[t.req].n}"` : ''}>
+    return `<button class="tn ${cls}${UI.talSel === id ? ' sel' : ''}" data-tal="${id}" style="--bc:${col}" ${!ok ? `title="Richiede: ${TALENTS[t.req].n}"` : ''}>
       <span class="ti">${artHtml(t.ic)}</span><b>${t.n}</b><span class="td">${t.d}</span>
       <span class="tp">${t.cost.map((_, k) => `<i class="${k < r ? 'on' : ''}"></i>`).join('')}</span>
       <span class="tc">${!ok ? `🔒 ${TALENTS[t.req].n}` : max ? 'Al massimo' : `${price} ✦`}</span></button>`; };
+  const cmp = document.body.classList.contains('compact'), sel = cmp && TALENTS[UI.talSel] ? UI.talSel : null;   // telefono in orizzontale: descrizione al tocco, in una barra sotto l'albero
+  const info = () => { if (!sel) return `<div class="tl-info"><span>Tocca un talento per leggerlo, poi premi «Compra».</span></div>`; const t = TALENTS[sel], r = tal(sel), max = r >= t.cost.length, ok = talOk(sel), price = max ? 0 : t.cost[r];
+    return `<div class="tl-info"><span><b>${t.n}</b> · ${t.d} ${!ok ? `<em>Richiede: ${TALENTS[t.req].n}.</em>` : ''}</span><button class="btn" id="talBuy" ${max || !ok || fr < price ? 'disabled' : ''}>${max ? 'Al massimo' : `Compra · ${price} ✦`}</button></div>`; };
   $('#talents').innerHTML = `<div class="tl-head"><h1>Talenti</h1><div class="tl-bank">${artHtml('gem')}<span>${fr}</span><small style="font-size:13px;font-weight:400">Frammenti</small></div></div>
-    <p class="tl-diff">I Talenti restano tra una run e l'altra. Ogni run, anche persa, ti dà Frammenti: più scontri vinci e più tappe superi, più ne ricevi (+30 se vinci).<br>${diffLine()}</p>
+    <p class="tl-diff"><span class="tl-intro">I Talenti restano tra una run e l'altra. Ogni run, anche persa, ti dà Frammenti: più scontri vinci e più tappe superi, più ne ricevi (+30 se vinci).<br></span>${diffLine()}</p>
     <div class="tl-cols">${TALENT_BR.map(b => `<div class="tl-col" style="--bc:${b.col}"><h2>${b.n}<small>${b.sub}</small></h2>
       ${[...Array(tiers).keys()].map(ti => { const ids = Object.keys(TALENTS).filter(k => TALENTS[k].br === b.id && TALENTS[k].tier === ti); return ids.length ? `<div class="tl-tier">${ids.map(id => node(id, b.col)).join('')}</div>` : ''; }).join('')}</div>`).join('')}</div>
+    ${cmp ? info() : ''}
     <div class="tl-foot"><button class="btn" id="talBack">Indietro</button><button class="btn quit" id="talReset">Reimposta (rimborso totale)</button></div>`;
-  $('#talents').querySelectorAll('[data-tal]').forEach(b => { b.onclick = () => talBuy(b.dataset.tal); });
+  $('#talents').querySelectorAll('[data-tal]').forEach(b => { b.onclick = () => { if (cmp) { UI.talSel = b.dataset.tal; renderTalents(); } else talBuy(b.dataset.tal); }; });
+  if ($('#talBuy')) $('#talBuy').onclick = () => talBuy(UI.talSel);
   $('#talBack').onclick = () => resetToPick(); $('#talReset').onclick = () => talReset();
 }
 
@@ -2561,10 +2599,10 @@ function heatSabotage() {
   return opts.length ? rpick(opts)() : '';
 }
 
-function showMap() { closeModal(); G = null; renderMap(); setScreen('map'); }
+function showMap() { closeModal(); G = null; setScreen('map'); renderMap(); }
 /** La mappa usa tutto lo spazio virtuale disponibile (larghezza e altezza della finestra dopo la scala). */
 let MAP_W = 880;
-const rowH = N => clamp(Math.floor((VIEW.h - 178 - (RUN && RUN.guided ? 26 : 0)) / N), 40, 124), nodeH = N => Math.min(96, rowH(N) - 12);
+const rowH = N => clamp(Math.floor((VIEW.h - (document.body.classList.contains('compact') ? 138 : 178) - (RUN && RUN.guided ? 26 : 0)) / N), 40, 124), nodeH = N => Math.min(96, rowH(N) - 12);
 function nodeBadges(n, i) {
   const b = [], rar = rarOf(n, i), ty = nt(n);
   if (ty === 'combat') b.push('<i>⚔ Scontro</i>');
@@ -2712,33 +2750,50 @@ function askQuit() {
 }
 
 /* ---- Regolamento ---- */
+/** Testo della sezione «Difficoltà e Talenti» del Regolamento (valori letti da DIFF e TALENTS, così restano allineati). */
+function rulesDiff() {
+  const names = Object.values(TALENTS).map(t => t.n).join(', ');
+  return `Le run sono <b>dure di proposito</b>: nemici con PV ×${DIFF.hp} (boss ×${DIFF.boss}), creature nemiche con <b>ATK +${DIFF.atk}</b> dalla tappa ${DIFF.atkFrom + 1} e ${DIFF.draw} carta in più in mano al nemico. Il primo scontro della prima run è però facile e guidato.<br>A fine run, vinta o persa, ottieni <b>Frammenti</b>: 2 per ogni scontro vinto, 2 per ogni tappa raggiunta e +30 se vinci (minimo 3). Con i Frammenti compri i <b>Talenti</b>, che restano tra una run e l'altra (salvati solo su questo browser): ${names}. Dal titolo o dal riepilogo premi «Talenti»; «Reimposta» ti restituisce tutti i Frammenti spesi.<br>${diffLine()}`;
+}
 function showRules() {
-  const o = modal(`<h2>Regolamento</h2><div class="rules">
-    <h3>Obiettivo</h3><p>Attraversa 3 tappe e sconfiggi la Pagina Bianca. Perdi se i PV arrivano a 0 o se l'<b>Aza</b> arriva a 100.</p>
-    <h3>Follia e Aza</h3><p><b>Follia</b> (0-100): i tuoi PV massimi sono <b>100 − Follia</b>.<br><b>Aza</b> (0-100): sale con le carte potenti e con certi effetti nemici.</p>
-    <h3>Le tre soglie della Follia</h3><p>Ogni pergamena ha tre sigilli: <b>Ⅰ Turbamento</b> (Follia ≥ 50), <b>Ⅱ Delirio</b> (≥ 65), <b>Ⅲ Abisso</b> (≥ 80). Sotto la prima soglia ogni carta è <b>lucida</b>: scegli tu bersagli e posture, e l'effetto è quello scritto. Oltre le soglie la carta impazzisce: è più potente ma entra il caso (bersagli e valori casuali, dadi, attacchi da sola). <b>Non c'è mai sorpresa sulle regole</b>: passa il mouse su una carta per leggere cosa fa da lucida e cosa farà a ogni soglia, con gli intervalli dei numeri casuali. Dopo ogni scontro vinto Follia −5 (−6 élite) e Aza −10: la pazzia è una scelta di ritmo.</p>
-    <h3>Valute, potenziamenti e fusioni</h3><p>Vincendo guadagni 🖋️ Inchiostro, 🦴 Ossa e 🔯 Sigilli. Allo <b>Scriptorium</b> li spendi per potenziare o copiare una carta; se non puoi permetterti nulla c'è sempre l'<b>Offerta di consolazione</b>. Al <b>Calderone</b> fondi due pergamene in una (creatura + creatura, incantesimo + incantesimo) o innesti un incantesimo come Evocazione di una creatura; la carta fusa eredita le tre follie di entrambe. Gli <b>Innesti</b> (Carne, Ali, Cera, Zanna, Lingua, Osso, Occhio, Seme) aggiungono un tratto permanente.</p>
-    <h3>Il labirinto a due facce</h3><p>Ogni stanza ha un fronte e un retro. Le <b>Leve</b> aprono un passaggio e rimescolano i corridoi; lo <b>Specchio</b> capovolge l'intera mappa mostrando le stanze del retro, o ti lascia sbirciare avanti. Le stanze lontane sono nascoste: scegli la strada guardando anche gli echi ⟲ dell'altra faccia.</p>
-    <h3>Rarità: 6 gradi</h3><p>Carte e stanze condividono la stessa scala: ${RARITIES.slice(1).map((x, i) => `<b class="rchip" style="color:${x.c};border-color:${x.c}">${x.ic} ${i + 1} ${x.n}</b>`).join(' ')}. Il grado di una carta è colorato sul bordo e nel badge in alto a destra. Allo Scriptorium l'<b>Ascensione</b> alza una carta di un grado (fino al 6°) migliorando stat o costo, senza chiedere Rune aggiuntive; prima di confermare vedi la carta Prima e Dopo affiancate. Il grado delle stanze cresce con la riga della mappa (e con Follia, Aza e ricerca): una stanza più rara ha nemici più duri (PV +7% per grado, ATK +1 dal 4°), bottino e draft più ricchi e più rari, e negli eventi, santuari, tavole e fucine ricompense migliori ma più rischio su Follia/Aza. Cliccando una stanza vedi un'anteprima di cosa cambia prima di entrare.</p>
-    <h3>Tessuto della Realtà (Editti a blocchi)</h3><p>Ogni Editto è una frase di tre blocchi: <b>[QUANDO]</b> + <b>[SOGGETTO]</b> + <b>[EFFETTO]</b>, ad esempio «Quando giochi un MOSTRO, +1 Riserva». Al Santuario carichi un modello nell'editor e puoi sostituire un blocco con uno di quelli sbloccati (clic o trascinamento), cambiando il tipo di carta, l'effetto o il momento. Vedi sempre la frase risultante e la <b>potenza</b> (⚡): se supera quella che il «Quando» regge, o se mischi effetti continui con trigger sbagliati, non puoi confermare. Al massimo ${RULE_MAX} regole attive; ognuna scatta al più una volta per turno e il motore di combattimento le legge direttamente (inizio scontro, inizio/fine turno, carta giocata, bonus continui). I blocchi si sbloccano con le <b>Prove del Sigillo</b> (Santuario e Calderone): riordina i glifi, bilancia le pietre tra Follia e Riserva, ricomponi la frase proibita. Vittoria: 2 blocchi e 1 🔯; parziale: 1 blocco; fallimento: Follia +4 e Aza +4.</p>
-    <h3>Ricercato (👁 0–5)</h3><p>Più ostacoli il Culto, più il Culto si accanisce. Gli occhi salgono quando abbatti un'élite, ogni 3 scontri vinti e quando respingi un Cultista; scendono alla Sorgente della Purificazione e quando capovolgi la mappa. Con più occhi: Cultisti in più alle tue spalle, passi più rapidi (da 3 occhi), imboscate più dure ma con bottino più ricco, nemici più robusti e, dopo ogni stanza, <b>sabotaggi</b> (corridoio murato, furto di valute, carta maledetta, Aza). A 5 occhi ti dà la caccia l'Inquisitore Cremisi. Passa il mouse sugli occhi per leggere gli effetti del livello attuale e del prossimo.</p>
-    <h3>Patti e progressi</h3><p>La <b>prima run</b> è guidata: Ricercato e gradi alti sono spenti e parte una guida rapida. Dalla seconda, a inizio run puoi stringere un <b>Patto</b> con il Necronomicon: un vantaggio in cambio di un costo per tutta la run. Le vittorie (salvate solo su questo browser) sbloccano nuovi Patti e fanno partire la run con più blocchi del Tessuto.</p>
-    <h3>Il turno del nemico</h3><p>Il nemico non annuncia le mosse, ma accanto al suo ritratto leggi «Ha appena fatto»: le ultime azioni del suo turno (carte giocate, attacchi, danni). La musica si fa stonata man mano che la Follia sale.</p>
-    <h3>Dialoghi</h3><p>Il Professore, i Cultisti e le entità del Necronomicon parlano prima degli scontri importanti e durante il combattimento (fumetti sopra i ritratti). Con Esc o «Salta» puoi saltare i dialoghi.</p>
-    <h3>Rune e mazzo</h3><p>Scegli 3 Rune (puoi ripeterle), poi un pacchetto da 4 carte per ognuna (più 4 carte base: 16 in tutto). Una carta si gioca solo se hai <b>tutte</b> le sue Rune (da 1 a 3). Dopo ogni scontro scegli 1 carta su 3 da aggiungere.</p>
-    <h3>Mana, Riserva e costi</h3><p>Ogni turno hai 1 Mana in più (max 10). Il Mana non speso va in <b>Riserva</b> (max 5). <b>Residuale X</b>: paga prima con la Riserva (fino a X), poi con il Mana; non sostituisce le Rune. <b>Costo in Sangue</b>: sacrifichi creature tue. <b>Costo di Scarto</b>: scarti carte dalla mano.</p>
-    <h3>Creature</h3><p>Appena evocata una creatura è in <b>pausa</b> per un turno. Poi scegli la postura: <b>Attacco</b> (⚔, può colpire) o <b>Difesa</b> (🛡). Finché l'avversario ha creature in Difesa, devi colpire solo quelle (Provocazione). Una creatura che ha attaccato non cambia più postura nel turno.</p>
-    <h3>Parole-chiave</h3><p><b>Impeto</b>: può attaccare subito (niente Pausa). <b>Egida</b>: ignora il primo danno. <b>Eco</b>: alla giocata pesca 1 carta. <b>Ultimo Respiro</b>: alla morte, 2 danni all'eroe nemico. <b>Paralisi</b>: paralizza chi colpisce. <b>Sanguisuga</b>: cura i tuoi PV pari ai danni inflitti. <b>Doppio attacco</b>: colpisce due volte per turno.</p>
-    <h3>Glossario e icone</h3><p>Il pulsante 📖 in basso a destra (o il tasto <b>G</b>) apre sempre il glossario di keyword, stati e regole, con ricerca. Le carte e le creature mostrano piccole icone per ogni keyword o stato: passaci sopra per la spiegazione o cliccale per aprire la voce nel glossario.</p>
-    <h3>Risonanza</h3><p>Se giochi due carte dello stesso Dio di fila nello stesso turno, il termometro di quel Dio sale di 1 in più. Se è già al massimo, la carta successiva costa 1 Mana in meno.</p>
-    <h3>Mappa, Cultisti e Imboscata</h3><p>Nodi speciali: 🔥 Élite (nemico potenziato, draft 1 su 5 e cura), ❓ Evento ignoto (aiuto, rischio o battaglia), 🗝️ Tesoro Maledetto (draft 1 su 4, Aza +4). La mappa ha corsie e bivi: ogni nodo porta ai nodi collegati della riga successiva, fino al Portone del Castello. 🩸 I Cultisti inseguono: avanzano a ogni tuo passo e di uno in più se ti fermi a riposare (ogni nodo che non è un combattimento). Se uno ti raggiunge scatta l'<b>Imboscata</b>: puoi combattere (perdi l'azione del nodo e parti in svantaggio) oppure tentare la <b>fuga</b>, un minigioco a tessere scorrevoli in stile gioco del 15: collega lo Scriba all'Ingresso e poi all'Uscita senza unire la sua strada a quella dei Cultisti. Con Follia ≥ 50 le tessere con ingranaggio ruotano a ogni mossa; con Aza oltre 70 le tessere lontane sono nascoste dalla Nebbia. Se riesci a fuggire eviti lo scontro e mantieni l'azione del nodo. Se vinci lo respingi e ottieni un bottino d'élite. Con Aza oltre 70 la Nebbia nasconde i nodi lontani, ma non i Cultisti. La rarità dei nodi sale con la profondità, la Follia e l'Aza: i combattimenti epici sono élite.</p>
-    <h3>Stati</h3><p><b>Paralizzato</b>: niente Attacco. <b>Vulnerabile</b>: niente Difesa e niente Provocazione. <b>Macchiata</b> (carta): costa +1 Mana finché non è purificata.</p>
-    <h3>Portali</h3><p>Un solo Portale attivo alla volta: uno nuovo sostituisce il vecchio e cambia lo sfondo.</p>
-    <h3>Poteri delle Rune</h3><p>Ogni Runa ha un termometro: sale di 1 per ogni carta di quella Runa che giochi, parte da 0 a ogni scontro. Con il medaglione esegui il potere del livello raggiunto (1-3) e azzeri quel termometro. Una Runa scelta 2 volte sale più in fretta (soglie 1·2·3 invece di 1·2·4); scelta 3 volte parte anche dal livello 1.</p>
-    <h3>Orologio</h3><p>Se scegli un controllo di tempo, ogni scontro ha un orologio stile scacchi: tu e il nemico avete lo stesso tempo, che scorre solo nel proprio turno. A fine turno guadagni l'incremento (massimo 125% del tempo iniziale); il nemico consuma tempo a ogni azione. Se il tuo tempo finisce, perdi lo scontro. Gli ultimi 10 secondi fanno tic. L'orologio si ferma mentre un popup (come questo) è aperto.</p>
-    <h3>Fatica</h3><p>A mazzo vuoto, ogni pescata di inizio turno che non puoi fare ti infligge danni crescenti (1, 2, 3…) e +1 Follia; il conteggio riparte a ogni scontro e non si pesca mai dagli scarti. Le carte che ti fanno pescare non causano Fatica: a mazzo vuoto semplicemente non pescano.</p>
-    <h3>Mappa</h3><p>A ogni tappa scegli un nodo: <b>Combattimento</b>, <b>Scriptorium</b> (potenzia o copia), <b>Fossa dei Sacrifici</b> (rimuovi), <b>Tavola delle Incisioni</b> (Sangue, Scarto, Residuale), <b>Fucina dei Glifi</b> (parole-chiave), <b>Sorgente della Purificazione</b> (togli gli stati), <b>Santuario</b> (un Editto), <b>Bivio del Cultista</b> (rischio e ricompensa). La run si salva da sola.</p>
-  </div><div class="brow"><button class="btn sm" id="tutReset">Riattiva suggerimenti</button><button class="btn" id="mclose">Ho capito</button></div>`, true);
+  const TABS = [
+    ['Combattimento', [['Obiettivo', `Attraversa ${RUN && RUN.levels ? RUN.levels.length : 8} tappe e sconfiggi la Pagina Bianca. Perdi se i PV arrivano a 0 o se l'<b>Aza</b> arriva a 100. Ogni run sconfitta o vinta ti dà <b>Frammenti</b> per i Talenti permanenti.`],
+      ['Follia e Aza', `<b>Follia</b> (0-100): i tuoi PV massimi sono <b>100 − Follia</b>.<br><b>Aza</b> (0-100): sale con le carte potenti e con certi effetti nemici.`],
+      ['Le tre soglie della Follia', `Ogni pergamena ha tre sigilli: <b>Ⅰ Turbamento</b> (Follia ≥ 50), <b>Ⅱ Delirio</b> (≥ 65), <b>Ⅲ Abisso</b> (≥ 80). Sotto la prima soglia ogni carta è <b>lucida</b>: scegli tu bersagli e posture, e l'effetto è quello scritto. Oltre le soglie la carta impazzisce: è più potente ma entra il caso (bersagli e valori casuali, dadi, attacchi da sola). <b>Non c'è mai sorpresa sulle regole</b>: passa il mouse su una carta per leggere cosa fa da lucida e cosa farà a ogni soglia, con gli intervalli dei numeri casuali. Dopo ogni scontro vinto Follia −5 (−6 élite) e Aza −10: la pazzia è una scelta di ritmo.`],
+      ['Mana, Riserva e costi', `Ogni turno hai 1 Mana in più (max 10). Il Mana non speso va in <b>Riserva</b> (max 5). <b>Residuale X</b>: paga prima con la Riserva (fino a X), poi con il Mana; non sostituisce le Rune. <b>Costo in Sangue</b>: sacrifichi creature tue. <b>Costo di Scarto</b>: scarti carte dalla mano.`],
+      ['Creature', `Appena evocata una creatura è in <b>pausa</b> per un turno. Poi scegli la postura: <b>Attacco</b> (⚔, può colpire) o <b>Difesa</b> (🛡). Finché l'avversario ha creature in Difesa, devi colpire solo quelle (Provocazione). Una creatura che ha attaccato non cambia più postura nel turno.`],
+      ['Parole-chiave', `<b>Impeto</b>: può attaccare subito (niente Pausa). <b>Egida</b>: ignora il primo danno. <b>Eco</b>: alla giocata pesca 1 carta. <b>Ultimo Respiro</b>: alla morte, 2 danni all'eroe nemico. <b>Paralisi</b>: paralizza chi colpisce. <b>Sanguisuga</b>: cura i tuoi PV pari ai danni inflitti. <b>Doppio attacco</b>: colpisce due volte per turno.`],
+      ['Stati', `<b>Paralizzato</b>: niente Attacco. <b>Vulnerabile</b>: niente Difesa e niente Provocazione. <b>Macchiata</b> (carta): costa +1 Mana finché non è purificata.`],
+      ['Portali', `Un solo Portale attivo alla volta: uno nuovo sostituisce il vecchio e cambia lo sfondo.`],
+      ['Il turno del nemico', `Il nemico non annuncia le mosse, ma accanto al suo ritratto leggi «Ha appena fatto»: le ultime azioni del suo turno (carte giocate, attacchi, danni). La musica si fa stonata man mano che la Follia sale.`],
+      ['Fatica', `A mazzo vuoto, ogni pescata di inizio turno che non puoi fare ti infligge danni crescenti (1, 2, 3…) e +1 Follia; il conteggio riparte a ogni scontro e non si pesca mai dagli scarti. Le carte che ti fanno pescare non causano Fatica: a mazzo vuoto semplicemente non pescano.`],
+      ['Orologio', `Se scegli un controllo di tempo, ogni scontro ha un orologio stile scacchi: tu e il nemico avete lo stesso tempo, che scorre solo nel proprio turno. A fine turno guadagni l'incremento (massimo 125% del tempo iniziale); il nemico consuma tempo a ogni azione. Se il tuo tempo finisce, perdi lo scontro. Gli ultimi 10 secondi fanno tic. L'orologio si ferma mentre un popup (come questo) è aperto.`]]],
+    ['Mazzo e Rune', [['Rune e mazzo', `Scegli 3 Rune (puoi ripeterle), poi un pacchetto da 4 carte per ognuna (più 4 carte base: 16 in tutto). Una carta si gioca solo se hai <b>tutte</b> le sue Rune (da 1 a 3). Dopo ogni scontro scegli 1 carta su 3 da aggiungere.`],
+      ['Poteri delle Rune', `Ogni Runa ha un termometro: sale di 1 per ogni carta di quella Runa che giochi, parte da 0 a ogni scontro. Con il medaglione esegui il potere del livello raggiunto (1-3) e azzeri quel termometro. Una Runa scelta 2 volte sale più in fretta (soglie 1·2·3 invece di 1·2·4); scelta 3 volte parte anche dal livello 1.`],
+      ['Risonanza', `Se giochi due carte dello stesso Dio di fila nello stesso turno, il termometro di quel Dio sale di 1 in più. Se è già al massimo, la carta successiva costa 1 Mana in meno.`],
+      ['Valute, potenziamenti e fusioni', `Vincendo guadagni 🖋️ Inchiostro, 🦴 Ossa e 🔯 Sigilli. Allo <b>Scriptorium</b> li spendi per potenziare o copiare una carta; se non puoi permetterti nulla c'è sempre l'<b>Offerta di consolazione</b>. Al <b>Calderone</b> fondi due pergamene in una (creatura + creatura, incantesimo + incantesimo) o innesti un incantesimo come Evocazione di una creatura; la carta fusa eredita le tre follie di entrambe. Gli <b>Innesti</b> (Carne, Ali, Cera, Zanna, Lingua, Osso, Occhio, Seme) aggiungono un tratto permanente.`],
+      ['Rarità: 6 gradi', `Carte e stanze condividono la stessa scala: ${RARITIES.slice(1).map((x, i) => `<b class="rchip" style="color:${x.c};border-color:${x.c}">${x.ic} ${i + 1} ${x.n}</b>`).join(' ')}. Il grado di una carta è colorato sul bordo e nel badge in alto a destra. Allo Scriptorium l'<b>Ascensione</b> alza una carta di un grado (fino al 6°) migliorando stat o costo, senza chiedere Rune aggiuntive; prima di confermare vedi la carta Prima e Dopo affiancate. Il grado delle stanze cresce con la riga della mappa (e con Follia, Aza e ricerca): una stanza più rara ha nemici più duri (PV +7% per grado, ATK +1 dal 4°), bottino e draft più ricchi e più rari, e negli eventi, santuari, tavole e fucine ricompense migliori ma più rischio su Follia/Aza. Cliccando una stanza vedi un'anteprima di cosa cambia prima di entrare.`]]],
+    ['Labirinto', [['Mappa', `A ogni tappa scegli un nodo: <b>Combattimento</b>, <b>Scriptorium</b> (potenzia o copia), <b>Fossa dei Sacrifici</b> (rimuovi), <b>Tavola delle Incisioni</b> (Sangue, Scarto, Residuale), <b>Fucina dei Glifi</b> (parole-chiave), <b>Sorgente della Purificazione</b> (togli gli stati), <b>Santuario</b> (un Editto), <b>Bivio del Cultista</b> (rischio e ricompensa). La run si salva da sola.`],
+      ['Il labirinto a due facce', `Ogni stanza ha un fronte e un retro. Le <b>Leve</b> aprono un passaggio e rimescolano i corridoi; lo <b>Specchio</b> capovolge l'intera mappa mostrando le stanze del retro, o ti lascia sbirciare avanti. Le stanze lontane sono nascoste: scegli la strada guardando anche gli echi ⟲ dell'altra faccia.`],
+      ['Mappa, Cultisti e Imboscata', `Nodi speciali: 🔥 Élite (nemico potenziato, draft 1 su 5 e cura), ❓ Evento ignoto (aiuto, rischio o battaglia), 🗝️ Tesoro Maledetto (draft 1 su 4, Aza +4). La mappa ha corsie e bivi: ogni nodo porta ai nodi collegati della riga successiva, fino al Portone del Castello. 🩸 I Cultisti inseguono: avanzano a ogni tuo passo e di uno in più se ti fermi a riposare (ogni nodo che non è un combattimento). Se uno ti raggiunge scatta l'<b>Imboscata</b>: puoi combattere (perdi l'azione del nodo e parti in svantaggio) oppure tentare la <b>fuga</b>, un minigioco a tessere scorrevoli in stile gioco del 15: collega lo Scriba all'Ingresso e poi all'Uscita senza unire la sua strada a quella dei Cultisti. Con Follia ≥ 50 le tessere con ingranaggio ruotano a ogni mossa; con Aza oltre 70 le tessere lontane sono nascoste dalla Nebbia. Se riesci a fuggire eviti lo scontro e mantieni l'azione del nodo. Se vinci lo respingi e ottieni un bottino d'élite. Con Aza oltre 70 la Nebbia nasconde i nodi lontani, ma non i Cultisti. La rarità dei nodi sale con la profondità, la Follia e l'Aza: i combattimenti epici sono élite.`],
+      ['Ricercato (👁 0–5)', `Più ostacoli il Culto, più il Culto si accanisce. Gli occhi salgono quando abbatti un'élite, ogni 3 scontri vinti e quando respingi un Cultista; scendono alla Sorgente della Purificazione e quando capovolgi la mappa. Con più occhi: Cultisti in più alle tue spalle, passi più rapidi (da 3 occhi), imboscate più dure ma con bottino più ricco, nemici più robusti e, dopo ogni stanza, <b>sabotaggi</b> (corridoio murato, furto di valute, carta maledetta, Aza). A 5 occhi ti dà la caccia l'Inquisitore Cremisi. Passa il mouse sugli occhi per leggere gli effetti del livello attuale e del prossimo.`],
+      ['Tessuto della Realtà (Editti a blocchi)', `Ogni Editto è una frase di tre blocchi: <b>[QUANDO]</b> + <b>[SOGGETTO]</b> + <b>[EFFETTO]</b>, ad esempio «Quando giochi un MOSTRO, +1 Riserva». Al Santuario carichi un modello nell'editor e puoi sostituire un blocco con uno di quelli sbloccati (clic o trascinamento), cambiando il tipo di carta, l'effetto o il momento. Vedi sempre la frase risultante e la <b>potenza</b> (⚡): se supera quella che il «Quando» regge, o se mischi effetti continui con trigger sbagliati, non puoi confermare. Al massimo ${RULE_MAX} regole attive; ognuna scatta al più una volta per turno e il motore di combattimento le legge direttamente (inizio scontro, inizio/fine turno, carta giocata, bonus continui). I blocchi si sbloccano con le <b>Prove del Sigillo</b> (Santuario e Calderone): riordina i glifi, bilancia le pietre tra Follia e Riserva, ricomponi la frase proibita. Vittoria: 2 blocchi e 1 🔯; parziale: 1 blocco; fallimento: Follia +4 e Aza +4.`]]],
+    ['Progressione', [['Difficoltà e Talenti', `${rulesDiff()}`],
+      ['Patti e progressi', `La <b>prima run</b> è guidata: il primo scontro è facile e spiegato passo passo, Ricercato e gradi alti sono spenti. Dalla seconda, a inizio run puoi stringere un <b>Patto</b> con il Necronomicon: un vantaggio in cambio di un costo per tutta la run. Le vittorie (salvate solo su questo browser) sbloccano nuovi Patti e fanno partire la run con più blocchi del Tessuto. La run si salva da sola: dal titolo premi «Continua run».`],
+      ['Dialoghi', `Il Professore, i Cultisti e le entità del Necronomicon parlano prima degli scontri importanti e durante il combattimento (fumetti sopra i ritratti). Con Esc o «Salta» puoi saltare i dialoghi.`],
+      ['Glossario e icone', `Il pulsante con il libro in basso a destra (o il tasto <b>G</b>) apre sempre il glossario di keyword, stati e regole, con ricerca. Le carte e le creature mostrano piccole icone per ogni keyword o stato: passaci sopra per la spiegazione o cliccale per aprire la voce nel glossario.`]]]
+  ];
+  const sel = Math.min(UI.rtab || 0, TABS.length - 1);
+  const o = modal(`<h2>Regolamento</h2><div class="rl-tabs" role="tablist">${TABS.map(([n], i) => `<button class="rl-tab${i === sel ? ' on' : ''}" role="tab" data-t="${i}">${n}</button>`).join('')}</div><div class="rules" id="rulesBody"></div><div class="brow"><button class="btn sm" id="tutReset">Riattiva suggerimenti</button><button class="btn" id="mclose">Ho capito</button></div>`, true);
+  o.firstElementChild.classList.add('rl-modal');
+  const show = i => {
+    UI.rtab = i;
+    o.querySelectorAll('.rl-tab').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
+    const body = $('#rulesBody'); body.innerHTML = `<div class="rl-in">${TABS[i][1].map(([t, p]) => `<h3>${t}</h3><p>${p}</p>`).join('')}</div>`; body.scrollTop = 0;
+    const on = o.querySelector('.rl-tab.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  };
+  o.querySelectorAll('.rl-tab').forEach(b => b.onclick = () => show(+b.dataset.t));
+  show(sel);
   $('#tutReset').onclick = () => { try { localStorage.removeItem('tls_tut'); localStorage.removeItem('tls_tut_seen'); } catch (e) { /* ignora */ } toast('Suggerimenti riattivati.'); };
   $('#mclose').onclick = () => { try { localStorage.setItem('tls_rules_seen', '1'); } catch (e) { /* ignora */ } if (G && G.over) return; closeModal(); };
 }
@@ -2883,18 +2938,41 @@ function puzzleGlyphs(finish) {
   };
   paint();
 }
+/** Trascinamento (mouse e touch) di una pietra sui piatti: al rilascio chiama done(zona); se quasi non si muove è un tocco e chiama done(null). */
+function dragStone(e, el, done) {
+  if (e.button > 0) return; e.preventDefault();
+  const r0 = el.getBoundingClientRect(), dx = e.clientX - r0.left, dy = e.clientY - r0.top, x0 = e.clientX, y0 = e.clientY;
+  let ghost = null, over = null;
+  const zoneAt = (x, y) => { const t = document.elementFromPoint(x, y); return t && t.closest ? t.closest('.pan[data-z]') : null; };
+  const move = ev => {
+    if (!ghost && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 6) {
+      ghost = el.cloneNode(true); ghost.classList.add('drag'); ghost.style.cssText = `position:fixed;left:0;top:0;width:${r0.width}px;height:${r0.height}px;pointer-events:none;z-index:999;margin:0`;
+      document.body.appendChild(ghost); el.style.opacity = '.3';
+    }
+    if (!ghost) return;
+    ghost.style.transform = `translate(${ev.clientX - dx}px,${ev.clientY - dy}px) scale(1.15)`;
+    const z = zoneAt(ev.clientX, ev.clientY); if (z !== over) { if (over) over.classList.remove('over'); over = z; if (over) over.classList.add('over'); }
+  };
+  const up = ev => {
+    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+    if (ghost) ghost.remove(); if (over) over.classList.remove('over');
+    if (!ghost) return done(null);                                            // tocco: cicla tavolo → Follia → Riserva
+    const z = zoneAt(ev.clientX, ev.clientY); el.style.opacity = ''; if (z) done(+z.dataset.z);
+  };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+}
 function puzzleBalance(finish) {
   let a, b, c, x, y, z; for (;;) { [a, b, c] = [0, 0, 0].map(() => 1 + Math.random() * 5 | 0); x = 1 + Math.random() * 5 | 0; y = 1 + Math.random() * 5 | 0; z = a + b + c - x - y; if (z >= 1 && z <= 6) break; }
   const st = shuffle([a, b, c, x, y, z]).map(v => ({ v, s: 0 }));                  // s: 0 = tavolo, 1 = piatto della Follia, 2 = piatto della Riserva
   const paint = () => {
     const l = st.filter(s => s.s === 1).reduce((t, s) => t + s.v, 0), r = st.filter(s => s.s === 2).reduce((t, s) => t + s.v, 0);
-    modal(`<h2>La Bilancia dei Pesi</h2><p>Dividi le pietre tra il piatto della <b>Follia</b> e quello della <b>Riserva</b> fino al perfetto equilibrio. Clic: tavolo → Follia → Riserva. Vedi solo da che parte pende.</p>
-      <div class="bal"><div class="pan"><h4>🌀 Follia</h4>${st.map((s, i) => s.s === 1 ? `<button class="stone" data-i="${i}">${s.v}</button>` : '').join('')}</div>
+    modal(`<h2>La Bilancia dei Pesi</h2><p>Dividi le pietre tra il piatto della <b>Follia</b> e quello della <b>Riserva</b> fino al perfetto equilibrio. <b>Trascina</b> ogni pietra su un piatto (o toccala per farla passare: tavolo → Follia → Riserva). Vedi solo da che parte pende.</p>
+      <div class="bal"><div class="pan" data-z="1"><h4>🌀 Follia</h4>${st.map((s, i) => s.s === 1 ? `<button class="stone" data-i="${i}">${s.v}</button>` : '').join('')}</div>
       <div class="tilt">${l === r ? '⚖ equilibrio' : l > r ? '◣ pende a Follia' : '◢ pende a Riserva'}</div>
-      <div class="pan"><h4>💠 Riserva</h4>${st.map((s, i) => s.s === 2 ? `<button class="stone" data-i="${i}">${s.v}</button>` : '').join('')}</div></div>
-      <div class="pan tbl"><h4>Tavolo</h4>${st.map((s, i) => s.s === 0 ? `<button class="stone" data-i="${i}">${s.v}</button>` : '').join('')}</div>
+      <div class="pan" data-z="2"><h4>💠 Riserva</h4>${st.map((s, i) => s.s === 2 ? `<button class="stone" data-i="${i}">${s.v}</button>` : '').join('')}</div></div>
+      <div class="pan tbl" data-z="0"><h4>Tavolo</h4>${st.map((s, i) => s.s === 0 ? `<button class="stone" data-i="${i}">${s.v}</button>` : '').join('')}</div>
       <div class="brow"><button class="btn" id="pzOk">Pesa</button><button class="btn quit" id="pzGive">Rinuncia</button></div>`);
-    $('#overlay').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const s = st[+b.dataset.i]; s.s = (s.s + 1) % 3; paint(); });
+    $('#overlay').querySelectorAll('.stone').forEach(b => b.onpointerdown = e => dragStone(e, b, z => { const s = st[+b.dataset.i]; s.s = z == null ? (s.s + 1) % 3 : z; paint(); }));
     $('#pzOk').onclick = () => { if (st.some(s => !s.s)) return toast('Metti tutte le pietre su un piatto.'); const d = Math.abs(l - r); finish(d === 0 ? 'win' : d <= 2 ? 'partial' : 'fail'); };
     $('#pzGive').onclick = () => finish('fail');
   };
@@ -3463,7 +3541,9 @@ function fitPackCards() {
   const cs = [...el.children].filter(c => c.classList.contains('card')); el.classList.toggle('fit4', cs.length === 4);
   cs.forEach(c => { c.style.zoom = ''; });
   if (cs.length !== 4) return;
-  if (el.scrollWidth > el.clientWidth - 24) cs.forEach(c => { c.style.zoom = ((el.clientWidth - 24) / el.scrollWidth).toFixed(3); });
+  const cst = getComputedStyle(el), wc = cs.reduce((t, c) => t + c.offsetWidth, 0);
+  const fixed = parseFloat(cst.paddingLeft) + parseFloat(cst.paddingRight) + 3 * (parseFloat(cst.columnGap) || 12);   // padding + spazi: non scalano con lo zoom (scrollWidth non va bene: con il centraggio l'overflow a sinistra non si conta)
+  if (wc + fixed > el.clientWidth - 10) cs.forEach(c => { c.style.zoom = Math.max(.3, (el.clientWidth - fixed - 14) / wc).toFixed(3); });
 }
 document.addEventListener('DOMContentLoaded', () => { const b = document.getElementById('bprev'); if (b) new MutationObserver(() => requestAnimationFrame(fitPackCards)).observe(b, { childList: true, subtree: true }); window.addEventListener('resize', fitPackCards); });
 function packPreview(key) {
@@ -3669,6 +3749,11 @@ document.addEventListener('keydown', e => {
   if (UI.dlg) { if ([' ', 'Enter', 'ArrowRight'].includes(e.key)) { e.preventDefault(); dlgNext(); } else if (e.key === 'Escape') dlgEnd(); return; }
   if (e.key === 'Escape') UI.cancel();
 });
+/** Android: prova schermo intero + blocco orizzontale (funziona solo dopo un tocco dell'utente). Se il browser rifiuta, resta il pulsante «Continua comunque». */
+function goLandscape() {
+  const d = document.documentElement, fs = d.requestFullscreen ? d.requestFullscreen() : Promise.reject();
+  Promise.resolve(fs).then(() => screen.orientation && screen.orientation.lock ? screen.orientation.lock('landscape') : 0).catch(() => { /* non supportato: l'utente ruota a mano */ });
+}
 /** Adatta l'interfaccia alla finestra: l'app è progettata per 1280×800 e scala (transform) per entrare sempre intera. */
 function fit() {
   const scr = (document.getElementById('app') || {}).dataset ? $('#app').dataset.screen : 'map', root = document.documentElement, s = root.style;
@@ -3677,18 +3762,19 @@ function fit() {
     document.body.classList.toggle('narrow', VIEW.w < 860); };       // finestre strette: il draft impila lista e anteprima
   const compact = innerHeight < 520 && innerWidth > innerHeight;              // telefono in orizzontale: spazio verticale scarso
   document.body.classList.toggle('compact', compact);
-  const base = clamp(compact ? Math.min(innerWidth / 1100, innerHeight / 730) : Math.min(innerWidth / 1280, innerHeight / 800), .4, 1.3);
+  const base = clamp(compact ? Math.min(innerWidth / 1100, innerHeight / (scr === 'map' ? 610 : 730)) : Math.min(innerWidth / 1280, innerHeight / 800), .4, 1.3);
   apply(base);
-  if (scr === 'pick' || scr === 'build') {                                // schermate di testo: scala più grande possibile senza sbordare né scorrere
-    const el = $('#' + scr), inner = () => scr === 'build' ? ['#bgrid', '#bprev .pvtop'].map(q => $(q)).filter(Boolean) : [];
+  if (scr === 'pick' || scr === 'build' || scr === 'talents') {          // schermate di testo: scala più grande possibile senza sbordare né scorrere
+    const el = $('#' + scr), inner = () => scr === 'build' ? ['#bgrid', '#bprev .pvtop'].map(q => $(q)).filter(Boolean) : scr === 'talents' ? [document.querySelector('.tl-cols'), ...document.querySelectorAll('.tl-col')].filter(Boolean) : [];
     const fits = () => el && el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2 && inner().every(n => n.scrollHeight <= n.clientHeight + 2);
     let ok = false;
-    for (const k of [1.7, 1.55, 1.4, 1.28, 1.18, 1.1, 1.04]) { apply(Math.min(base * k, 1.7)); if (fits()) { ok = true; break; } }
-    if (!ok) apply(scr === 'build' ? Math.min(base * 1.1, 1.7) : base);      // niente entra: meglio leggibile con un po' di scroll
+    for (const k of [1.7, 1.55, 1.4, 1.28, 1.18, 1.1, 1.04, 1, .95, .9, .85, .8, .75, .7, .65, .6, .55, .5]) { apply(clamp(base * k, .34, 1.7)); if (fits()) { ok = true; break; } }   // cerca la scala più grande che entra, anche più piccola della base
+    if (!ok) apply(clamp(base * .5, .34, 1.7));                              // niente entra nemmeno al minimo: scroll solo come ultima risorsa
   }
-  s.setProperty('--dz', clamp(Math.min(innerWidth / 1060, innerHeight / 470), .35, 1.5).toFixed(4));   // il dialogo ha una scala sua: riempie la finestra, anche in orizzontale su telefono
+  s.setProperty('--dz', clamp(Math.min(innerWidth / 1060, innerHeight / 470), .35, 1.5).toFixed(4));
+  if (scr === 'build' && typeof fitPackCards === 'function') fitPackCards();                     // le 4 carte dell'anteprima si ricalcolano con la nuova scala   // il dialogo ha una scala sua: riempie la finestra, anche in orizzontale su telefono
 }
-addEventListener('resize', () => { fit(); hidePv(); if (G && !UI.fast) render(); else if (!G && RUN && $('#app').dataset.screen === 'map') renderMap(); });
+addEventListener('resize', () => { fit(); if ($('#app').dataset.screen === 'talents') renderTalents(); hidePv(); if (G && !UI.fast) render(); else if (!G && RUN && $('#app').dataset.screen === 'map') renderMap(); });
 fit(); addEventListener('load', () => { fit(); if (G) render(); });
 /** Cerchio rituale (settagramma {7/2}: una punta per Dio) come sfondo del tavolo. */
 function ritualSVG() {
