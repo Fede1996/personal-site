@@ -612,7 +612,7 @@ body[data-mad="2"] .candle::before,body[data-mad="3"] .candle::before{background
 body[data-mad="3"] .candle::before{background:radial-gradient(ellipse at 50% 70%,#ffd0d0 0,#ff4a6a 45%,#a0002a 100%);filter:drop-shadow(0 0 10px #ff2a4a)}
 .backs i{width:24px;height:36px;margin-left:-14px;border-radius:3px;border:1.5px solid #4a2e14;background:linear-gradient(90deg,#c9ae7a,#f0dfb4 45%,#c9ae7a);box-shadow:0 2px 4px #000a,inset 0 0 0 2px #8a5a2a55}
 .ehead{z-index:2}.row,.pstrip{z-index:2}
-.pstrip{color:#f7e7d4;text-shadow:0 1px 2px #000,0 0 6px #000}.pstrip{background:linear-gradient(90deg,transparent,#130b20d9 18%,#130b20d9 82%,transparent);padding:3px 2px}
+.pstrip{color:#f7e7d4;text-shadow:0 1px 2px #000,0 0 6px #000}.pstrip{background:none;padding:3px 2px}
 
 /* ---- Necronomicon (mazzo) e Braciere (cimitero) ---- */
 .necro{position:absolute;right:14px;top:calc(50% - 62px);width:88px;height:112px;z-index:3;cursor:pointer;display:grid;place-items:center;border-radius:3px 9px 9px 3px;
@@ -795,6 +795,7 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 body[data-tip] .hand .card.hc,body[data-tip] .row.mine .mn,body[data-tip] .row.mine .pbtn{animation:none!important}
 body[data-tip] .hand .card.hc.peek{outline:none!important}
 @media (pointer:coarse),(max-width:900px){.hero.ok .face,.card.hl-rar .rbadge,.card.hl-atk .gem.atk,.card.hl-hp .gem.hp,.card.hl-cost .gem.cost{animation:none!important}}
+#logbox .tip.coachbox{animation:none;padding:8px 11px;font-size:calc(14px*var(--tz,1));font-weight:700;background:#ffe27a;color:#2a1a10;border-color:#7a4a10}#logbox .tip.coachbox p{margin:0}
 </style>
 </head>
 <body data-portal="none">
@@ -3445,7 +3446,7 @@ function renderArena() {
     </div>
     <div class="row enemy">${e.board.map(c => boardCard(c, 'e')).join('') || '<span class="empty">campo nemico vuoto</span>'}</div>
     <div class="row mine">${p.board.map(c => boardCard(c, 'p')).join('') || '<span class="empty">il tuo campo è vuoto</span>'}</div>
-    <div class="pstrip${(() => { const cs = coachStep(); return cs && !(cs.id === 'start' && !p.board.length) ? ' cdn' : ''; })()}">${clkHtml('clkP', 'Tu')}${(() => { const cs = coachStep(); return cs ? `<b class="coach">${cs.t}</b>` : ''; })()}${p.discount ? '<span class="rchip" title="Risonanza: la prossima carta costa 1 Mana in meno">✦ Risonanza −1 Mana</span>' : ''}</div>
+    <div class="pstrip${(() => { const cs = coachStep(); return cs && !(cs.id === 'start' && !p.board.length) ? ' cdn' : ''; })()}">${clkHtml('clkP', 'Tu')}${p.discount ? '<span class="rchip" title="Risonanza: la prossima carta costa 1 Mana in meno">✦ Risonanza −1 Mana</span>' : ''}</div>
     <div class="hand" style="--ml:${-handOverlap(p.hand.length)}px">${p.hand.map((c, i) => handCard(c, i, p.hand.length)).join('')}</div>${bubHtml()}`;
   requestAnimationFrame(() => { const hd = document.querySelector('#arena .hand'); if (hd && G) hd.style.setProperty('--ml', -handOverlap(G.p.hand.length) + 'px'); 
     if (IS_TOUCH) {                                                                          // touch: papiro accanto alla carta aperta (peek); si chiude con lei
@@ -3474,13 +3475,15 @@ function coachStep() {
   if (playable) return { id: 'start', t: 'Gioca altre carte finché hai Mana, poi FINE TURNO.' };
   return { id: 'end', t: 'Niente più Mana da spendere: premi FINE TURNO.' };
 }
+/** Suggerimento del primo scontro: sta nel pannello laterale, non sopra le carte. */
+function coachHtml() { const cs = coachStep(); return cs ? `<div class="tip coachbox"><p>${cs.t}</p></div>` : ''; }
 function tipHtml() {
   const t = TIPS[UI.tip]; if (!t) return '';
   return `<div class="tip"><b>💡 ${t.h}</b><p>${t.t}</p><p><button class="btn sm" data-act="tipok">${UI.tipQ.length ? 'Avanti' : 'Ok'}</button><button class="tipoff" data-act="tipoff">Non mostrare più</button></p></div>`;
 }
 function renderLog() {
   const el = $('#logbox');
-  el.innerHTML = tipHtml() + '<div class="loglines">' + G.log.map(l => `<div class="${l.cls}">${l.msg}</div>`).join('') + '</div>';   // il suggerimento sta FUORI dall'area che scorre: non può uscire dallo schermo
+  el.innerHTML = coachHtml() + tipHtml() + '<div class="loglines">' + G.log.map(l => `<div class="${l.cls}">${l.msg}</div>`).join('') + '</div>';   // il suggerimento sta FUORI dall'area che scorre: non può uscire dallo schermo
   const ll = el.querySelector('.loglines'); ll.scrollTop = ll.scrollHeight;
 }
 function render() {
