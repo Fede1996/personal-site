@@ -567,6 +567,7 @@ body[data-mad="1"]{--vig:#3a1a66cc}body[data-mad="2"]{--vig:#6a1a7add}body[data-
 .cur{background:#12091f;border:2px solid var(--viola-m);border-radius:999px;padding:0 9px;font-size:calc(13px*var(--tz,1));color:var(--crema);white-space:nowrap}
 .cur b{font-variant-numeric:tabular-nums}
 .modal .wal{margin:0}.modal .cur{background:#2a1a45}
+.bn{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1.5px #000) drop-shadow(0 0 3px #7a4fc0)}
 .cc{white-space:nowrap}.cc.short{color:#e0523f;font-weight:700}
 .tile{position:relative}.tile.off{opacity:.5}.tcost{position:absolute;left:-6px;right:-6px;bottom:-20px;text-align:center;font-size:13px;font-weight:700;color:var(--ink)}
 .tcost.no{opacity:.9}.deckgrid.dense .tile{margin-bottom:22px}
@@ -780,6 +781,15 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 .pan.over{border-style:solid;border-color:var(--viola);background:#7b3fc622}.stone{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.stone.drag{cursor:grabbing;box-shadow:0 8px 18px #0008}.stone{width:38px;height:38px;border-radius:50%;border:3px solid #3a2410;background:radial-gradient(circle at 35% 30%,#d8cfc0,#7a6a58);font-weight:700;font-size:calc(16px*var(--tz,1));cursor:pointer}
 .phr,.wbag{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0;min-height:34px}
 .wd{padding:4px 10px;border-radius:8px;border:2px solid var(--viola-m);background:#1a1030;color:var(--crema);font:inherit;cursor:pointer}.wd.ok{background:#2a6a4a;border-color:#7be07b}.wd.used{opacity:.25}
+/* ---- Leggibilità e quiete (mobile) ---- */
+.mn .badge{top:-12px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% + 24px);font-size:calc(13px*var(--tz,1));font-weight:700;color:#fff;background:#130b20ee;border:1.5px solid #c9a2ff;border-radius:999px;padding:1px 8px;text-shadow:0 1px 2px #000;white-space:nowrap}
+.pstrip{font-size:calc(15px*var(--tz,1));font-weight:700;color:#fff;letter-spacing:.2px;text-shadow:0 1px 3px #000,0 0 8px #000}
+#arena .pstrip{height:calc(24px*var(--tz,1))}
+.stat-zz{color:#c7d2ff}
+@media (pointer:coarse),(max-width:900px){
+  .card.mad,.card.mad2:not(.no),.card.mad3:not(.no),.card.rr6,.mn.ready{animation:none!important}
+  .card.mad3:not(.no){transform:translateY(var(--y,0)) rotate(var(--r,0))}
+}
 </style>
 </head>
 <body data-portal="none">
@@ -1415,7 +1425,7 @@ const GRAFTS = {
   cera:   { n: 'Pelle di Cera',   ic: '🕯️', t: 'Egida: ignora il primo danno.', ok: d => d.t === 'c' },
   zanna:  { n: 'Zanna Nera',      ic: '🦷', t: 'Sanguisuga: cura i tuoi PV pari ai danni inflitti.', ok: d => d.t === 'c' },
   lingua: { n: 'Lingua Doppia',   ic: '👅', t: 'Doppio attacco: colpisce due volte per turno.', ok: d => d.t === 'c' },
-  osso:   { n: 'Osso Cavo',       ic: '🦴', t: 'Costa 1 Mana in meno.', ok: d => d.cost > 0 },
+  osso:   { n: 'Osso Cavo',       ic: '<span class="bn">🦴</span>', t: 'Costa 1 Mana in meno.', ok: d => d.cost > 0 },
   occhio: { n: 'Terzo Occhio',    ic: '👁️', t: 'Eco: alla giocata pesca 1 carta. Aza +3.', ok: d => true },
   seme:   { n: 'Seme Folle',      ic: '🌀', t: 'Le soglie di Follia di questa carta scattano 15 punti prima (35 · 50 · 65).', ok: d => true },
 };
@@ -2587,7 +2597,7 @@ function nodeRarInfo(ty, R) {
   else if (ty === 'script') L.push(`Ascensione: Inchiostro −${Math.floor(b / 2)}${R >= 4 ? `, ma Aza +${R - 3} a ogni Ascensione` : ''}.`);
   else if (ty === 'evento') L.push(`Ricompense più ricche (cure +${3 * b}, draft ${R >= 3 ? 'a 4' : 'a 3'}), ma Follia/Aza più alte (+${b}).`);
   else if (ty === 'santuario') L.push(`${3 + (R >= 3 ? 1 : 0) + (R >= 5 ? 1 : 0)} Editti tra cui scegliere${R >= 4 ? `; il rito costa Follia +${R - 3}` : ''}.`);
-  else if (ty === 'tavola' || ty === 'fucina') L.push(`Ricompensa extra${R >= 3 ? ': +1 🦴' : ''}${R >= 5 ? ' e +1 🔯' : ''}${R >= 4 ? `; il lavoro costa Follia +${R - 3}` : ''}.`);
+  else if (ty === 'tavola' || ty === 'fucina') L.push(`Ricompensa extra${R >= 3 ? ': +1 <span class="bn">🦴</span>' : ''}${R >= 5 ? ' e +1 🔯' : ''}${R >= 4 ? `; il lavoro costa Follia +${R - 3}` : ''}.`);
   else if (ty === 'boss') L.push('Il boss: la Pagina Bianca, grado massimo.');
   else L.push('Nessun effetto particolare di grado.');
   return L;
@@ -2816,7 +2826,7 @@ function showRules() {
     ['Mazzo e Rune', [['Rune e mazzo', `Scegli 3 Rune (puoi ripeterle), poi un pacchetto da 4 carte per ognuna (più 4 carte base: 16 in tutto). Una carta si gioca solo se hai <b>tutte</b> le sue Rune (da 1 a 3). Dopo ogni scontro scegli 1 carta su 3 da aggiungere.`],
       ['Poteri delle Rune', `Ogni Runa ha un termometro: sale di 1 per ogni carta di quella Runa che giochi, parte da 0 a ogni scontro. Con il medaglione esegui il potere del livello raggiunto (1-3) e azzeri quel termometro. Una Runa scelta 2 volte sale più in fretta (soglie 1·2·3 invece di 1·2·4); scelta 3 volte parte anche dal livello 1.`],
       ['Risonanza', `Se giochi due carte dello stesso Dio di fila nello stesso turno, il termometro di quel Dio sale di 1 in più. Se è già al massimo, la carta successiva costa 1 Mana in meno.`],
-      ['Valute, potenziamenti e fusioni', `Vincendo guadagni 🖋️ Inchiostro, 🦴 Ossa e 🔯 Sigilli. Allo <b>Scriptorium</b> li spendi per potenziare o copiare una carta; se non puoi permetterti nulla c'è sempre l'<b>Offerta di consolazione</b>. Al <b>Calderone</b> fondi due pergamene in una (creatura + creatura, incantesimo + incantesimo) o innesti un incantesimo come Evocazione di una creatura; la carta fusa eredita le tre follie di entrambe. Gli <b>Innesti</b> (Carne, Ali, Cera, Zanna, Lingua, Osso, Occhio, Seme) aggiungono un tratto permanente.`],
+      ['Valute, potenziamenti e fusioni', `Vincendo guadagni 🖋️ Inchiostro, <span class="bn">🦴</span> Ossa e 🔯 Sigilli. Allo <b>Scriptorium</b> li spendi per potenziare o copiare una carta; se non puoi permetterti nulla c'è sempre l'<b>Offerta di consolazione</b>. Al <b>Calderone</b> fondi due pergamene in una (creatura + creatura, incantesimo + incantesimo) o innesti un incantesimo come Evocazione di una creatura; la carta fusa eredita le tre follie di entrambe. Gli <b>Innesti</b> (Carne, Ali, Cera, Zanna, Lingua, Osso, Occhio, Seme) aggiungono un tratto permanente.`],
       ['Rarità: 6 gradi', `Carte e stanze condividono la stessa scala: ${RARITIES.slice(1).map((x, i) => `<b class="rchip" style="color:${x.c};border-color:${x.c}">${x.ic} ${i + 1} ${x.n}</b>`).join(' ')}. Il grado di una carta è colorato sul bordo e nel badge in alto a destra. Allo Scriptorium l'<b>Ascensione</b> alza una carta di un grado (fino al 6°) migliorando stat o costo, senza chiedere Rune aggiuntive; prima di confermare vedi la carta Prima e Dopo affiancate. Il grado delle stanze cresce con la riga della mappa (e con Follia, Aza e ricerca): una stanza più rara ha nemici più duri (PV +7% per grado, ATK +1 dal 4°), bottino e draft più ricchi e più rari, e negli eventi, santuari, tavole e fucine ricompense migliori ma più rischio su Follia/Aza. Cliccando una stanza vedi un'anteprima di cosa cambia prima di entrare.`]]],
     ['Labirinto', [['Mappa', `A ogni tappa scegli un nodo: <b>Combattimento</b>, <b>Scriptorium</b> (potenzia o copia), <b>Fossa dei Sacrifici</b> (rimuovi), <b>Tavola delle Incisioni</b> (Sangue, Scarto, Residuale), <b>Fucina dei Glifi</b> (parole-chiave), <b>Sorgente della Purificazione</b> (togli gli stati), <b>Santuario</b> (un Editto), <b>Bivio del Cultista</b> (rischio e ricompensa). La run si salva da sola.`],
       ['Il labirinto a due facce', `Ogni stanza ha un fronte e un retro. Le <b>Leve</b> aprono un passaggio e rimescolano i corridoi; lo <b>Specchio</b> capovolge l'intera mappa mostrando le stanze del retro, o ti lascia sbirciare avanti. Le stanze lontane sono nascoste: scegli la strada guardando anche gli echi ⟲ dell'altra faccia.`],
@@ -2844,10 +2854,10 @@ function showRules() {
 }
 
 /* ---- Nodi ---- */
-/* ---- Valute della run: 🖋️ Inchiostro (comune), 🦴 Ossa (media), 🔯 Sigilli (rari). Si guadagnano vincendo e si spendono ai nodi. ---- */
+/* ---- Valute della run: 🖋️ Inchiostro (comune), <span class="bn">🦴</span> Ossa (media), 🔯 Sigilli (rari). Si guadagnano vincendo e si spendono ai nodi. ---- */
 const CUR = {
   ink:   { ic: '🖋️', n: 'Inchiostro', d: 'Comune: lo ottieni a ogni scontro vinto. Serve a quasi tutto.' },
-  bone:  { ic: '🦴', n: 'Ossa',       d: 'Media: scontri vinti, élite e sacrifici. Servono per i potenziamenti avanzati e le fusioni.' },
+  bone:  { ic: '<span class="bn">🦴</span>', n: 'Ossa',       d: 'Media: scontri vinti, élite e sacrifici. Servono per i potenziamenti avanzati e le fusioni.' },
   sigil: { ic: '🔯', n: 'Sigilli',    d: 'Rari: élite, Cultisti respinti, tesori. Servono per i potenziamenti più alti.' },
 };
 const canPay = c => Object.entries(c).every(([k, v]) => (RUN.wal[k] || 0) >= v);
@@ -2886,7 +2896,7 @@ const consolation = (done, txt = 'Non puoi pagare nulla, ma qualcosa ti spetta.'
 function nodeScript() {
   const ups = RUN.deck.filter(r => canUpgrade(r) && canPay(upCost(r))), cps = RUN.deck.filter(r => RUN.deck.filter(x => x.id === r.id).length < 3), canCopy = cps.length && canPay(COPY_COST);
   const opts = [
-    { t: 'Ascensione', d: `+1 grado di rarità (fino al 6°): creatura +1 ATK/PV alternati, altre −1 costo (poi −1 Follia). Nessuna Runa richiesta. Vedrai Prima e Dopo prima di confermare. Da 🖋️2 (sale coi gradi, poi 🦴 e 🔯). Carte che puoi pagare: ${ups.length}.`, dis: !ups.length, fn: () => upgradeFlow(nodeScript, nodeDone) },
+    { t: 'Ascensione', d: `+1 grado di rarità (fino al 6°): creatura +1 ATK/PV alternati, altre −1 costo (poi −1 Follia). Nessuna Runa richiesta. Vedrai Prima e Dopo prima di confermare. Da 🖋️2 (sale coi gradi, poi <span class="bn">🦴</span> e 🔯). Carte che puoi pagare: ${ups.length}.`, dis: !ups.length, fn: () => upgradeFlow(nodeScript, nodeDone) },
     { t: 'Copia', d: `🖋️3 · Duplica una carta (max 3 copie).`, dis: !canCopy, fn: () => pickCard('Scegli la carta da copiare', cps, r => { pay(COPY_COST); RUN.deck.push({ ...r, k: RUN.k++ }); nodeDone(); }, nodeScript, () => COPY_COST) },
   ];
   if (!ups.length && !canCopy) opts.push(consolation(nodeDone));
@@ -2895,8 +2905,8 @@ function nodeScript() {
   options('Scriptorium', `Hai ${walHtml()}. Stanza ${RARITIES[R].ic} ${RARITIES[R].n}${R >= 3 ? `: Inchiostro −${Math.floor((R - 1) / 2)} sul costo` : ''}${R >= 4 ? `, ma ogni Ascensione costa Aza +${R - 3}` : ''}.`, opts);
 }
 function nodeFossa() {
-  options('Fossa dei Sacrifici', `Una carta viene gettata nella fossa (mazzo minimo: ${START.minDeck}). Le ceneri ti ripagano: 🖋️2 e 🦴1.`, [
-    { t: 'Sacrifica', d: 'Rimuovi una carta dal mazzo e ottieni 2 🖋️ e 1 🦴.', dis: RUN.deck.length <= START.minDeck,
+  options('Fossa dei Sacrifici', `Una carta viene gettata nella fossa (mazzo minimo: ${START.minDeck}). Le ceneri ti ripagano: 🖋️2 e <span class="bn">🦴</span>1.`, [
+    { t: 'Sacrifica', d: 'Rimuovi una carta dal mazzo e ottieni 2 🖋️ e 1 <span class="bn">🦴</span>.', dis: RUN.deck.length <= START.minDeck,
       fn: () => pickCard('Scegli la carta da sacrificare', RUN.deck, r => { RUN.deck = RUN.deck.filter(x => x !== r); gain({ ink: 2, bone: 1 }); nodeDone(); }, nodeFossa) },
     { t: 'Lascia', d: 'Prosegui.', fn: nodeDone },
   ]);
@@ -3714,7 +3724,7 @@ function quickGuide(done) {
 /* ---- Patti: un modificatore di run (bonus + costo), scelto a inizio run ---- */
 const PACTS = {
   inchiostro: { n: 'Patto dell\'Inchiostro', d: '+6 🖋️ Inchiostro. Follia +10.', run: () => { RUN.wal.ink += 6; RUN.fol += 10; } },
-  ossa:       { n: 'Patto d\'Ossa', d: '+4 🦴 Ossa e +1 🔯 Sigillo. Aza +10.', run: () => { RUN.wal.bone += 4; RUN.wal.sigil += 1; RUN.aza += 10; } },
+  ossa:       { n: 'Patto d\'Ossa', d: '+4 <span class="bn">🦴</span> Ossa e +1 🔯 Sigillo. Aza +10.', run: () => { RUN.wal.bone += 4; RUN.wal.sigil += 1; RUN.aza += 10; } },
   cultista:   { n: 'Patto del Cultista', d: '+2 🔯 Sigilli e un blocco del Tessuto. Il Culto ti cerca già: Ricercato 2.', run: () => { RUN.wal.sigil += 2; unlockRandom(1); RUN.heat = 2; while (RUN.cult.length < 2) RUN.cult.push({ r: RUN.stage - 6, c: Math.random() * 3 | 0 }); } },
   quiete:     { n: 'Patto della Quiete', d: 'Follia −10. I nemici hanno +10% PV per tutta la run.', run: () => { RUN.fol = Math.max(0, RUN.fol - 10); } },
   tessuto:    { n: 'Patto del Tessuto', d: 'Inizi con una regola già scritta. Aza +8. (Si sblocca con la prima vittoria)', need: 1, run: () => { RUN.aza += 8; const k = rpick(Object.keys(EDICTS)); rules().push({ ...EDICTS[k].rule, id: k }); } },
