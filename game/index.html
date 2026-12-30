@@ -205,7 +205,7 @@ body:not(.touch) .hand .card.hc:hover .hbridge{display:block;position:absolute;l
 .opt:hover{transform:translateY(-4px);background:#fff;border-color:var(--viola)}
 .opt b{display:block;margin-bottom:4px;font-family:var(--serif);font-weight:normal;font-size:21px;color:var(--viola)}
 .opt small{color:var(--grigio)}
-#toast{position:fixed;bottom:calc(240px*var(--z));left:50%;transform:translateX(-50%) scale(var(--z));transform-origin:50% 100%;background:var(--ink-d);color:var(--crema);border:2px solid var(--hp);border-radius:999px;padding:7px 18px;font-size:calc(13px*var(--tz,1));display:none;z-index:60;box-shadow:0 0 20px #000}
+#toast{display:none!important;position:fixed;bottom:calc(240px*var(--z));left:50%;transform:translateX(-50%) scale(var(--z));transform-origin:50% 100%;background:var(--ink-d);color:var(--crema);border:2px solid var(--hp);border-radius:999px;padding:7px 18px;font-size:calc(13px*var(--tz,1));display:none;z-index:60;box-shadow:0 0 20px #000}
 
 /* ===== Mappa ===== */
 #map{flex-direction:column;align-items:center;justify-content:center;gap:28px}
@@ -3318,7 +3318,8 @@ function setPosture(uid, mode) {
    ========================================================================== */
 const bar = (c, v, m = 100) => `<div class="bar" style="--c:${c}"><i style="width:${Math.max(0, v) / m * 100}%"></i><u></u></div>`;
 function setScreen(n) { $('#app').dataset.screen = n; document.body.dataset.screen = n; fit(); document.body.dataset.mad = n === 'pick' || n === 'build' ? 0 : madLv(curFol()); hidePv(); audMood(n === 'game' ? (G && G.type === 'boss' ? 'boss' : 'combat') : 'calm'); }
-function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 1800); }
+/** Niente più baloon con bordo rosso: si sovrapponevano a dialoghi e carte. Durante uno scontro il messaggio va nel registro (a destra); fuori dallo scontro non compare nulla. */
+function toast(m) { if (typeof G !== 'undefined' && G && !G.over && $('#logbox')) { log(m, 'm'); renderLog(); } }
 function selCls(ref) { const s = UI.sel; if (!s) return ''; return s.picked.includes(ref) ? ' pick' : s.refs.includes(ref) ? ' ok' : ' dim'; }
 const flashCls = ref => UI.flash.has(ref) ? ' hit' : '';
 
