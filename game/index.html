@@ -790,6 +790,10 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
   .card.mad,.card.mad2:not(.no),.card.mad3:not(.no),.card.rr6,.mn.ready{animation:none!important}
   .card.mad3:not(.no){transform:translateY(var(--y,0)) rotate(var(--r,0))}
 }
+/* suggerimenti del tutorial: sulle carte restano fissi (niente pulsazione) e la carta selezionata non ha contorno */
+body[data-tip] .hand .card.hc,body[data-tip] .row.mine .mn,body[data-tip] .row.mine .pbtn{animation:none!important}
+body[data-tip] .hand .card.hc.peek{outline:none!important}
+@media (pointer:coarse),(max-width:900px){.hero.ok .face,.card.hl-rar .rbadge,.card.hl-atk .gem.atk,.card.hl-hp .gem.hp,.card.hl-cost .gem.cost{animation:none!important}}
 </style>
 </head>
 <body data-portal="none">
@@ -1307,7 +1311,7 @@ const NODES = {
   script:    { n: 'Scriptorium', ic: '🕯️', d: 'Potenzia o copia una carta pagando in Inchiostro, Ossa e Sigilli. Se non puoi pagare nulla, lo Scriba ti dà comunque qualcosa.' },
   leva:      { n: 'Leva dei Passaggi', ic: '⛓️', d: 'Cambia strada: apri un nuovo corridoio verso un livello successivo o rimescola i corridoi davanti a te.' },
   specchio:  { n: 'Specchio Rovesciato', ic: '🪞', d: 'Capovolge il labirinto: ogni stanza mostra la sua altra faccia, con tipi di stanza e corridoi diversi. Oppure sbircia il rovescio.' },
-  calderone: { n: 'Calderone della Fusione', ic: '⚗️', d: 'Fondi due carte in una (Inscryption), innesta un incantesimo su una creatura o impianta una mutazione (Innesto).' },
+  calderone: { n: 'Calderone della Fusione', ic: '⚗️', d: 'Fondi due carte in una (Inscryption), impianta un incantesimo su una creatura o applica una mutazione.' },
   fossa:     { n: 'Fossa dei Sacrifici', ic: '🕳️', d: 'Rimuovi una carta dal mazzo.' },
   tavola:    { n: 'Tavola delle Incisioni', ic: '⚒️', d: 'Infondi Sangue, Scarto o Residuale.' },
   santuario: { n: 'Santuario Teschi di Cristallo', ic: '💎', d: 'Un Editto attivo alla volta.' },
@@ -1418,7 +1422,7 @@ const curFol = () => G ? G.p.fol : (RUN ? RUN.fol : START.fol);
 const maxTier = d => 1 + (d.runes || []).length;       // limite potenziamenti: 1 + Rune richieste
 const isMad = c => !!eff(c).mxl;
 
-/** Innesti (Mutazioni del Calderone): un solo innesto per carta, permanente. ok = carte su cui si può impiantare. */
+/** Mutazioni del Calderone: una sola mutazione per carta, permanente. ok = carte su cui si può impiantare. */
 const GRAFTS = {
   carne:  { n: 'Carne Nuova',     ic: '🥩', t: '+2/+2, ma giocarla costa Follia +2.', ok: d => d.t === 'c' },
   ali:    { n: 'Ali di Pergamena', ic: '🪽', t: 'Impeto: può attaccare subito.', ok: d => d.t === 'c' },
@@ -1430,7 +1434,7 @@ const GRAFTS = {
   seme:   { n: 'Seme Folle',      ic: '🌀', t: 'Le soglie di Follia di questa carta scattano 15 punti prima (35 · 50 · 65).', ok: d => true },
 };
 const SEME_SHIFT = 15;
-/** Applica potenziamenti (tier), incisioni e innesti della run. */
+/** Applica potenziamenti (tier), incisioni e mutazioni della run. */
 function modded(d, c) {
   const m = { ...d }, t = c.tier || 0;
   if (t) {
@@ -1462,7 +1466,7 @@ function applyMx(d, m, lv) {
   if (m.into) o.txt = `${b.txt ? b.txt + ' ' : ''}🌀 ${m.t}`; else o.txt = d.t === 's' ? `🌀 ${m.t}` : `${d.txt ? d.txt + ' ' : ''}🌀 ${m.t}`;
   return o;
 }
-/** Definizione effettiva a una data Follia (default: quella attuale): stato folle (solo giocatore), poi potenziamenti/incisioni/innesti. */
+/** Definizione effettiva a una data Follia (default: quella attuale): stato folle (solo giocatore), poi potenziamenti/incisioni/mutazioni. */
 function eff(c, side = 'p', fol = curFol()) {
   let d = CARDS[c.id];
   if (side === 'p' && d.mx) { const lv = madLv(fol, c.gr === 'seme' ? SEME_SHIFT : 0); if (lv) d = applyMx(d, d.mx[lv], lv); }
@@ -1650,7 +1654,7 @@ const LINES = {
   ],
   calderone: [
     { w: 'narr', t: 'Un calderone ribolle di inchiostro e ossa. Le carte, a contatto, si sciolgono e si ricuciono.' },
-    { w: 'eroe', t: 'Fusione, innesto… due metodi, una sola regola: non guardare nel fondo.' },
+    { w: 'eroe', t: 'Fusione, impianto, mutazione… tre metodi, una sola regola: non guardare nel fondo.' },
   ],
 };
 
@@ -2009,8 +2013,8 @@ const GL = {
   buff:      { cat: 'st', ic: '▲', n: 'Potenziata', t: 'ATK aumentato da Portale, Editto o Furia del Boss.' },
   mad:       { cat: 'st', ic: '🌀', n: 'Stato folle', t: 'Carta influenzata dalla Follia: la soglia raggiunta (Ⅰ Ⅱ Ⅲ) cambia la carta. Passa il mouse sulla carta per leggere tutte e tre le soglie in anticipo.' },
   soglie:    { cat: 'ru', ic: 'Ⅲ', n: 'Soglie della Follia', t: 'Turbamento (Ⅰ) a 50, Delirio (Ⅱ) a 65, Abisso (Ⅲ) a 80. Ogni carta ha un effetto per soglia, sempre scritto: senza Follia sei tu a scegliere bersagli e quantità, con la Follia l\'effetto è più forte ma a sorte (e il testo dice quali sono gli esiti possibili).' },
-  valute:    { cat: 'ru', ic: '🖋️', n: 'Inchiostro, Ossa, Sigilli', t: 'Le valute della run: si guadagnano vincendo scontri e si spendono per potenziare, fondere e innestare le carte. Se non puoi permetterti nulla, il nodo ti offre comunque un\'offerta di consolazione.' },
-  fusione:   { cat: 'ru', ic: '⚗️', n: 'Fusione e Innesto', t: 'Al Calderone: Fusione (due creature o due incantesimi diventano una carta sola), Impianto (un incantesimo diventa l\'Evocazione di una creatura) e Mutazione (un innesto permanente scelto tra 3).' },
+  valute:    { cat: 'ru', ic: '<span class="bn">🖋️</span>', n: 'Inchiostro, Ossa, Sigilli', t: 'Le valute della run: si guadagnano vincendo scontri e si spendono per potenziare, fondere, impiantare e mutare le carte. Se non puoi permetterti nulla, il nodo ti offre comunque un\'offerta di consolazione.' },
+  fusione:   { cat: 'ru', ic: '⚗️', n: 'Fusione, Impianto e Mutazione', t: 'Al Calderone: Fusione (due creature o due incantesimi diventano una carta sola), Impianto (un incantesimo diventa l\'Evocazione di una creatura) e Mutazione (un potere permanente scelto tra 3).' },
   tessuto:   { cat: 'ru', ic: '🧵', n: 'Tessuto della Realtà', t: 'Le regole attive (max 2) a blocchi [QUANDO]+[SOGGETTO]+[EFFETTO]: scattano una volta per turno. Si riscrivono al Santuario con i blocchi sbloccati nelle Prove del Sigillo; la frase risultante e la potenza sono sempre in anteprima.' },
   ricercato: { cat: 'ru', ic: '👁', n: 'Ricercato (Occhi del Culto)', t: 'Da 0 a 5 occhi. Sale con élite abbattute, ogni 3° scontro e Cultisti respinti; scende alla Sorgente e allo Specchio. Più sei ricercato: più Cultisti ti inseguono (fino a 4), a 3 occhi avanzano di un passo in più, le imboscate sono più dure (e a 5 arriva l\'Inquisitore Cremisi) ma il loro bottino è più ricco, e dopo ogni stanza il Culto può sabotarti: murare un corridoio, rubarti valute, maledire una carta, consumarti con l\'Aza.' },
   labirinto: { cat: 'ru', ic: '🪞', n: 'Labirinto a due facce', t: 'Ogni stanza ha un fronte e un rovescio. Lo Specchio capovolge la mappa, la Leva apre un corridoio o rimescola i muri. Le stanze lontane sono nascoste finché non ti avvicini.' },
@@ -2597,7 +2601,7 @@ function nodeRarInfo(ty, R) {
   else if (ty === 'script') L.push(`Ascensione: Inchiostro −${Math.floor(b / 2)}${R >= 4 ? `, ma Aza +${R - 3} a ogni Ascensione` : ''}.`);
   else if (ty === 'evento') L.push(`Ricompense più ricche (cure +${3 * b}, draft ${R >= 3 ? 'a 4' : 'a 3'}), ma Follia/Aza più alte (+${b}).`);
   else if (ty === 'santuario') L.push(`${3 + (R >= 3 ? 1 : 0) + (R >= 5 ? 1 : 0)} Editti tra cui scegliere${R >= 4 ? `; il rito costa Follia +${R - 3}` : ''}.`);
-  else if (ty === 'tavola' || ty === 'fucina') L.push(`Ricompensa extra${R >= 3 ? ': +1 <span class="bn">🦴</span>' : ''}${R >= 5 ? ' e +1 🔯' : ''}${R >= 4 ? `; il lavoro costa Follia +${R - 3}` : ''}.`);
+  else if (ty === 'tavola' || ty === 'fucina') L.push(`Ricompensa extra${R >= 3 ? ': +1 <span class="bn">🦴</span>' : ''}${R >= 5 ? ' e +1 <span class="bn">🔯</span>' : ''}${R >= 4 ? `; il lavoro costa Follia +${R - 3}` : ''}.`);
   else if (ty === 'boss') L.push('Il boss: la Pagina Bianca, grado massimo.');
   else L.push('Nessun effetto particolare di grado.');
   return L;
@@ -2672,7 +2676,7 @@ function nodeBadges(n, i) {
   if (ty === 'leva') b.push('<i class="mech">⛓ Cambia strada</i>');
   if (ty === 'specchio') b.push('<i class="mech">🪞 Capovolgi</i>');
   if (ty === 'calderone') b.push('<i class="mech">⚗ Fondi carte</i>');
-  if (ty === 'script') b.push('<i>🖋 Potenzia</i>');
+  if (ty === 'script') b.push('<i><span class="bn">🖋</span> Potenzia</i>');
   if (['tavola', 'fucina', 'sorgente'].includes(ty)) b.push('<i>✔ Sicuro</i>');
   if (ty !== 'boss') b.push(`<i class="rbd" style="color:${RARITIES[rar].c};border-color:${RARITIES[rar].c}">${RARITIES[rar].ic} ${RARITIES[rar].n}</i>`);
   if (wouldAmbush(ty, i)) b.push('<i class="amb">🩸 Imboscata!</i>');
@@ -2826,13 +2830,13 @@ function showRules() {
     ['Mazzo e Rune', [['Rune e mazzo', `Scegli 3 Rune (puoi ripeterle), poi un pacchetto da 4 carte per ognuna (più 4 carte base: 16 in tutto). Una carta si gioca solo se hai <b>tutte</b> le sue Rune (da 1 a 3). Dopo ogni scontro scegli 1 carta su 3 da aggiungere.`],
       ['Poteri delle Rune', `Ogni Runa ha un termometro: sale di 1 per ogni carta di quella Runa che giochi, parte da 0 a ogni scontro. Con il medaglione esegui il potere del livello raggiunto (1-3) e azzeri quel termometro. Una Runa scelta 2 volte sale più in fretta (soglie 1·2·3 invece di 1·2·4); scelta 3 volte parte anche dal livello 1.`],
       ['Risonanza', `Se giochi due carte dello stesso Dio di fila nello stesso turno, il termometro di quel Dio sale di 1 in più. Se è già al massimo, la carta successiva costa 1 Mana in meno.`],
-      ['Valute, potenziamenti e fusioni', `Vincendo guadagni 🖋️ Inchiostro, <span class="bn">🦴</span> Ossa e 🔯 Sigilli. Allo <b>Scriptorium</b> li spendi per potenziare o copiare una carta; se non puoi permetterti nulla c'è sempre l'<b>Offerta di consolazione</b>. Al <b>Calderone</b> fondi due pergamene in una (creatura + creatura, incantesimo + incantesimo) o innesti un incantesimo come Evocazione di una creatura; la carta fusa eredita le tre follie di entrambe. Gli <b>Innesti</b> (Carne, Ali, Cera, Zanna, Lingua, Osso, Occhio, Seme) aggiungono un tratto permanente.`],
+      ['Valute, potenziamenti e fusioni', `Vincendo guadagni <span class="bn">🖋️</span> Inchiostro, <span class="bn">🦴</span> Ossa e <span class="bn">🔯</span> Sigilli. Allo <b>Scriptorium</b> li spendi per potenziare o copiare una carta; se non puoi permetterti nulla c'è sempre l'<b>Offerta di consolazione</b>. Al <b>Calderone</b> fondi due pergamene in una (creatura + creatura, incantesimo + incantesimo) o impianti un incantesimo come Evocazione di una creatura; la carta fusa eredita le tre follie di entrambe. Le <b>Mutazioni</b> (Carne, Ali, Cera, Zanna, Lingua, Osso, Occhio, Seme) aggiungono un tratto permanente.`],
       ['Rarità: 6 gradi', `Carte e stanze condividono la stessa scala: ${RARITIES.slice(1).map((x, i) => `<b class="rchip" style="color:${x.c};border-color:${x.c}">${x.ic} ${i + 1} ${x.n}</b>`).join(' ')}. Il grado di una carta è colorato sul bordo e nel badge in alto a destra. Allo Scriptorium l'<b>Ascensione</b> alza una carta di un grado (fino al 6°) migliorando stat o costo, senza chiedere Rune aggiuntive; prima di confermare vedi la carta Prima e Dopo affiancate. Il grado delle stanze cresce con la riga della mappa (e con Follia, Aza e ricerca): una stanza più rara ha nemici più duri (PV +7% per grado, ATK +1 dal 4°), bottino e draft più ricchi e più rari, e negli eventi, santuari, tavole e fucine ricompense migliori ma più rischio su Follia/Aza. Cliccando una stanza vedi un'anteprima di cosa cambia prima di entrare.`]]],
     ['Labirinto', [['Mappa', `A ogni tappa scegli un nodo: <b>Combattimento</b>, <b>Scriptorium</b> (potenzia o copia), <b>Fossa dei Sacrifici</b> (rimuovi), <b>Tavola delle Incisioni</b> (Sangue, Scarto, Residuale), <b>Fucina dei Glifi</b> (parole-chiave), <b>Sorgente della Purificazione</b> (togli gli stati), <b>Santuario</b> (un Editto), <b>Bivio del Cultista</b> (rischio e ricompensa). La run si salva da sola.`],
       ['Il labirinto a due facce', `Ogni stanza ha un fronte e un retro. Le <b>Leve</b> aprono un passaggio e rimescolano i corridoi; lo <b>Specchio</b> capovolge l'intera mappa mostrando le stanze del retro, o ti lascia sbirciare avanti. Le stanze lontane sono nascoste: scegli la strada guardando anche gli echi ⟲ dell'altra faccia.`],
       ['Mappa, Cultisti e Imboscata', `Nodi speciali: 🔥 Élite (nemico potenziato, draft 1 su 5 e cura), ❓ Evento ignoto (aiuto, rischio o battaglia), 🗝️ Tesoro Maledetto (draft 1 su 4, Aza +4). La mappa ha corsie e bivi: ogni nodo porta ai nodi collegati della riga successiva, fino al Portone del Castello. 🩸 I Cultisti inseguono: avanzano a ogni tuo passo e di uno in più se ti fermi a riposare (ogni nodo che non è un combattimento). Se uno ti raggiunge scatta l'<b>Imboscata</b>: puoi combattere (perdi l'azione del nodo e parti in svantaggio) oppure tentare la <b>fuga</b>, un minigioco a tessere scorrevoli in stile gioco del 15: collega lo Scriba all'Ingresso e poi all'Uscita senza unire la sua strada a quella dei Cultisti. Con Follia ≥ 50 le tessere con ingranaggio ruotano a ogni mossa; con Aza oltre 70 le tessere lontane sono nascoste dalla Nebbia. Se riesci a fuggire eviti lo scontro e mantieni l'azione del nodo. Se vinci lo respingi e ottieni un bottino d'élite. Con Aza oltre 70 la Nebbia nasconde i nodi lontani, ma non i Cultisti. La rarità dei nodi sale con la profondità, la Follia e l'Aza: i combattimenti epici sono élite.`],
       ['Ricercato (👁 0–5)', `Più ostacoli il Culto, più il Culto si accanisce. Gli occhi salgono quando abbatti un'élite, ogni 3 scontri vinti e quando respingi un Cultista; scendono alla Sorgente della Purificazione e quando capovolgi la mappa. Con più occhi: Cultisti in più alle tue spalle, passi più rapidi (da 3 occhi), imboscate più dure ma con bottino più ricco, nemici più robusti e, dopo ogni stanza, <b>sabotaggi</b> (corridoio murato, furto di valute, carta maledetta, Aza). A 5 occhi ti dà la caccia l'Inquisitore Cremisi. Passa il mouse sugli occhi per leggere gli effetti del livello attuale e del prossimo.`],
-      ['Tessuto della Realtà (Editti a blocchi)', `Ogni Editto è una frase di tre blocchi: <b>[QUANDO]</b> + <b>[SOGGETTO]</b> + <b>[EFFETTO]</b>, ad esempio «Quando giochi un MOSTRO, +1 Riserva». Al Santuario carichi un modello nell'editor e puoi sostituire un blocco con uno di quelli sbloccati (clic o trascinamento), cambiando il tipo di carta, l'effetto o il momento. Vedi sempre la frase risultante e la <b>potenza</b> (⚡): se supera quella che il «Quando» regge, o se mischi effetti continui con trigger sbagliati, non puoi confermare. Al massimo ${RULE_MAX} regole attive; ognuna scatta al più una volta per turno e il motore di combattimento le legge direttamente (inizio scontro, inizio/fine turno, carta giocata, bonus continui). I blocchi si sbloccano con le <b>Prove del Sigillo</b> (Santuario e Calderone): riordina i glifi, bilancia le pietre tra Follia e Riserva, ricomponi la frase proibita. Vittoria: 2 blocchi e 1 🔯; parziale: 1 blocco; fallimento: Follia +4 e Aza +4.`]]],
+      ['Tessuto della Realtà (Editti a blocchi)', `Ogni Editto è una frase di tre blocchi: <b>[QUANDO]</b> + <b>[SOGGETTO]</b> + <b>[EFFETTO]</b>, ad esempio «Quando giochi un MOSTRO, +1 Riserva». Al Santuario carichi un modello nell'editor e puoi sostituire un blocco con uno di quelli sbloccati (clic o trascinamento), cambiando il tipo di carta, l'effetto o il momento. Vedi sempre la frase risultante e la <b>potenza</b> (⚡): se supera quella che il «Quando» regge, o se mischi effetti continui con trigger sbagliati, non puoi confermare. Al massimo ${RULE_MAX} regole attive; ognuna scatta al più una volta per turno e il motore di combattimento le legge direttamente (inizio scontro, inizio/fine turno, carta giocata, bonus continui). I blocchi si sbloccano con le <b>Prove del Sigillo</b> (Santuario e Calderone): riordina i glifi, bilancia le pietre tra Follia e Riserva, ricomponi la frase proibita. Vittoria: 2 blocchi e 1 <span class="bn">🔯</span>; parziale: 1 blocco; fallimento: Follia +4 e Aza +4.`]]],
     ['Progressione', [['Difficoltà e Talenti', `${rulesDiff()}`],
       ['Patti e progressi', `La <b>prima run</b> è guidata: il primo scontro è facile e spiegato passo passo, Ricercato e gradi alti sono spenti. Dalla seconda, a inizio run puoi stringere un <b>Patto</b> con il Necronomicon: un vantaggio in cambio di un costo per tutta la run. Le vittorie (salvate solo su questo browser) sbloccano nuovi Patti e fanno partire la run con più blocchi del Tessuto. La run si salva da sola: dal titolo premi «Continua run».`],
       ['Dialoghi', `Il Professore, i Cultisti e le entità del Necronomicon parlano prima degli scontri importanti e durante il combattimento (fumetti sopra i ritratti). Con Esc o «Salta» puoi saltare i dialoghi.`],
@@ -2856,9 +2860,9 @@ function showRules() {
 /* ---- Nodi ---- */
 /* ---- Valute della run: 🖋️ Inchiostro (comune), <span class="bn">🦴</span> Ossa (media), 🔯 Sigilli (rari). Si guadagnano vincendo e si spendono ai nodi. ---- */
 const CUR = {
-  ink:   { ic: '🖋️', n: 'Inchiostro', d: 'Comune: lo ottieni a ogni scontro vinto. Serve a quasi tutto.' },
+  ink:   { ic: '<span class="bn">🖋️</span>', n: 'Inchiostro', d: 'Comune: lo ottieni a ogni scontro vinto. Serve a quasi tutto.' },
   bone:  { ic: '<span class="bn">🦴</span>', n: 'Ossa',       d: 'Media: scontri vinti, élite e sacrifici. Servono per i potenziamenti avanzati e le fusioni.' },
-  sigil: { ic: '🔯', n: 'Sigilli',    d: 'Rari: élite, Cultisti respinti, tesori. Servono per i potenziamenti più alti.' },
+  sigil: { ic: '<span class="bn">🔯</span>', n: 'Sigilli',    d: 'Rari: élite, Cultisti respinti, tesori. Servono per i potenziamenti più alti.' },
 };
 const canPay = c => Object.entries(c).every(([k, v]) => (RUN.wal[k] || 0) >= v);
 const pay = c => Object.entries(c).forEach(([k, v]) => { RUN.wal[k] = (RUN.wal[k] || 0) - v; });
@@ -2892,12 +2896,12 @@ function upgradeFlow(back, done, free) {
     r => upgradePreview(r, back, done, free), back, free ? null : upCost);
 }
 /** Se non puoi permetterti nulla il nodo non va sprecato: un'offerta di consolazione. */
-const consolation = (done, txt = 'Non puoi pagare nulla, ma qualcosa ti spetta.') => ({ t: 'Offerta di consolazione', d: `${txt} Ottieni 3 🖋️, cura 8 PV e Follia −3.`, fn: () => { gain({ ink: 3 }); RUN.hp = Math.min(100 - RUN.fol, RUN.hp + 8); runFol(-3); done(); } });
+const consolation = (done, txt = 'Non puoi pagare nulla, ma qualcosa ti spetta.') => ({ t: 'Offerta di consolazione', d: `${txt} Ottieni 3 <span class="bn">🖋️</span>, cura 8 PV e Follia −3.`, fn: () => { gain({ ink: 3 }); RUN.hp = Math.min(100 - RUN.fol, RUN.hp + 8); runFol(-3); done(); } });
 function nodeScript() {
   const ups = RUN.deck.filter(r => canUpgrade(r) && canPay(upCost(r))), cps = RUN.deck.filter(r => RUN.deck.filter(x => x.id === r.id).length < 3), canCopy = cps.length && canPay(COPY_COST);
   const opts = [
-    { t: 'Ascensione', d: `+1 grado di rarità (fino al 6°): creatura +1 ATK/PV alternati, altre −1 costo (poi −1 Follia). Nessuna Runa richiesta. Vedrai Prima e Dopo prima di confermare. Da 🖋️2 (sale coi gradi, poi <span class="bn">🦴</span> e 🔯). Carte che puoi pagare: ${ups.length}.`, dis: !ups.length, fn: () => upgradeFlow(nodeScript, nodeDone) },
-    { t: 'Copia', d: `🖋️3 · Duplica una carta (max 3 copie).`, dis: !canCopy, fn: () => pickCard('Scegli la carta da copiare', cps, r => { pay(COPY_COST); RUN.deck.push({ ...r, k: RUN.k++ }); nodeDone(); }, nodeScript, () => COPY_COST) },
+    { t: 'Ascensione', d: `+1 grado di rarità (fino al 6°): creatura +1 ATK/PV alternati, altre −1 costo (poi −1 Follia). Nessuna Runa richiesta. Vedrai Prima e Dopo prima di confermare. Da <span class="bn">🖋️</span>2 (sale coi gradi, poi <span class="bn">🦴</span> e <span class="bn">🔯</span>). Carte che puoi pagare: ${ups.length}.`, dis: !ups.length, fn: () => upgradeFlow(nodeScript, nodeDone) },
+    { t: 'Copia', d: `<span class="bn">🖋️</span>3 · Duplica una carta (max 3 copie).`, dis: !canCopy, fn: () => pickCard('Scegli la carta da copiare', cps, r => { pay(COPY_COST); RUN.deck.push({ ...r, k: RUN.k++ }); nodeDone(); }, nodeScript, () => COPY_COST) },
   ];
   if (!ups.length && !canCopy) opts.push(consolation(nodeDone));
   opts.push({ t: 'Lascia', d: 'Prosegui senza fare nulla.', fn: nodeDone });
@@ -2905,8 +2909,8 @@ function nodeScript() {
   options('Scriptorium', `Hai ${walHtml()}. Stanza ${RARITIES[R].ic} ${RARITIES[R].n}${R >= 3 ? `: Inchiostro −${Math.floor((R - 1) / 2)} sul costo` : ''}${R >= 4 ? `, ma ogni Ascensione costa Aza +${R - 3}` : ''}.`, opts);
 }
 function nodeFossa() {
-  options('Fossa dei Sacrifici', `Una carta viene gettata nella fossa (mazzo minimo: ${START.minDeck}). Le ceneri ti ripagano: 🖋️2 e <span class="bn">🦴</span>1.`, [
-    { t: 'Sacrifica', d: 'Rimuovi una carta dal mazzo e ottieni 2 🖋️ e 1 <span class="bn">🦴</span>.', dis: RUN.deck.length <= START.minDeck,
+  options('Fossa dei Sacrifici', `Una carta viene gettata nella fossa (mazzo minimo: ${START.minDeck}). Le ceneri ti ripagano: <span class="bn">🖋️</span>2 e <span class="bn">🦴</span>1.`, [
+    { t: 'Sacrifica', d: 'Rimuovi una carta dal mazzo e ottieni 2 <span class="bn">🖋️</span> e 1 <span class="bn">🦴</span>.', dis: RUN.deck.length <= START.minDeck,
       fn: () => pickCard('Scegli la carta da sacrificare', RUN.deck, r => { RUN.deck = RUN.deck.filter(x => x !== r); gain({ ink: 2, bone: 1 }); nodeDone(); }, nodeFossa) },
     { t: 'Lascia', d: 'Prosegui.', fn: nodeDone },
   ]);
@@ -3061,11 +3065,11 @@ function unlockRandom(n) {
 function puzzleReward(res, back) {
   let got = [];
   if (res === 'win') { got = unlockRandom(2); gain({ sigil: 1 }); } else if (res === 'partial') got = unlockRandom(1); else { runFol(4); runAza(4); }
-  const T = { win: ['Sigillo spezzato', 'Il Tessuto si apre: due nuovi blocchi e 1 🔯.'], partial: ['Il sigillo cede a metà', 'Strappi un solo blocco al Tessuto.'], fail: ['Il sigillo ti scotta', 'Follia +4 e Aza +4. Nessun blocco.'] }[res];
+  const T = { win: ['Sigillo spezzato', 'Il Tessuto si apre: due nuovi blocchi e 1 <span class="bn">🔯</span>.'], partial: ['Il sigillo cede a metà', 'Strappi un solo blocco al Tessuto.'], fail: ['Il sigillo ti scotta', 'Follia +4 e Aza +4. Nessun blocco.'] }[res];
   modal(`<h2>${T[0]}</h2><p>${T[1]}</p>${got.length ? `<p>Nuovi blocchi: ${got.map(g => `<span class="blk">${g}</span>`).join(' ')}</p>` : ''}<div class="brow"><button class="btn" id="pzNext">Continua</button></div>`);
   $('#pzNext').onclick = back;
 }
-const puzzleOpt = back => ({ t: 'Prova del Sigillo (enigma)', d: 'Una prova rapida (glifi, bilancia o frase proibita). Vittoria: 2 blocchi nuovi + 1 🔯. Parziale: 1 blocco. Fallimento: Follia +4, Aza +4. Una per stanza.',
+const puzzleOpt = back => ({ t: 'Prova del Sigillo (enigma)', d: 'Una prova rapida (glifi, bilancia o frase proibita). Vittoria: 2 blocchi nuovi + 1 <span class="bn">🔯</span>. Parziale: 1 blocco. Fallimento: Follia +4, Aza +4. Una per stanza.',
   dis: RUN.pz === RUN.stage, fn: () => { RUN.pz = RUN.stage; runPuzzle(res => puzzleReward(res, back)); } });
 function nodeSantuario() {
   const R = nodeR(), risk = R >= 4 ? R - 3 : 0, count = 3 + (R >= 3 ? 1 : 0) + (R >= 5 ? 1 : 0);          // più rarità = più Editti tra cui scegliere
@@ -3166,8 +3170,8 @@ function flipMap() {
   }, 520);
 }
 
-/* ---- Calderone della Fusione: Fusione (Inscryption) · Impianto e Mutazione (Innesto, Hearthstone) ---- */
-const baseEff = r => eff(r, 'p', 0);                              // carta senza stati folli (con potenziamenti, incisioni, innesti)
+/* ---- Calderone della Fusione: Fusione (Inscryption) · Impianto e Mutazione (Hearthstone) ---- */
+const baseEff = r => eff(r, 'p', 0);                              // carta senza stati folli (con potenziamenti, incisioni, mutazioni)
 const wordOf = n => (n.replace(/^(il|lo|la|l'|i|gli|le|un|una)\s+/i, '').split(/[\s-]+/)[0] || n);
 const chain2 = (f, g) => f && g ? (s, c) => { f(s, c); g(s, c); } : (f || g);
 /** Tipo di unione possibile tra due carte: 'cc' due creature, 'ss' due incantesimi compatibili, null altrimenti. */
@@ -3189,12 +3193,12 @@ function fuseSpec(ra, rb, kind) {
   } else if (kind === 'ss') {
     Object.assign(sp, { n: `${wordOf(a.n)} & ${wordOf(b.n)}`.slice(0, 24), cost: Math.max(1, a.cost + b.cost - 1), fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0), res: Math.max(a.res || 0, b.res || 0), blood: Math.max(a.blood || 0, b.blood || 0), disc: Math.max(a.disc || 0, b.disc || 0) });
   } else {
-    Object.assign(sp, { n: `${a.n} Innestato`.slice(0, 26), atk: a.atk, hp: a.hp, cost: Math.min(10, a.cost + Math.ceil(b.cost / 2)),
+    Object.assign(sp, { n: `${a.n} Impiantato`.slice(0, 26), atk: a.atk, hp: a.hp, cost: Math.min(10, a.cost + Math.ceil(b.cost / 2)),
       glyph: a.glyph || null, drain: !!a.drain, twice: !!a.twice, kwPar: !!a.kwPar, res: a.res || 0, blood: a.blood || 0, disc: a.disc || 0, fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0) });
   }
   return sp;
 }
-/** Bersaglio automatico per un incantesimo innestato su una creatura (Impianto). */
+/** Bersaglio automatico per un incantesimo impiantato su una creatura. */
 function autoTarget(tg) {
   if (tg === 'ownCreature') { const b = G.p.board; return b.length ? { k: 'c', uid: rpick(b).uid } : null; }
   const s = strongest('e')[0]; return s ? { k: 'c', uid: s.uid } : (tg === 'any' ? eHero() : null);
@@ -3231,7 +3235,7 @@ function buildFused(key, sp) {
     Object.assign(d, { atk: sp.atk, hp: sp.hp });
     ['glyph', 'drain', 'twice', 'kwPar'].forEach(f => { if (sp[f]) d[f] = sp[f]; });
     if (sp.kind === 'cc') { d.on = chain2(A.on, B.on); d.txt = [A.txt, B.txt].filter(Boolean).join(' '); d.mx = mergeMx(A.mx, B.mx, 'cc', A, B); }
-    else { d.on = (s, c) => { if (A.on) A.on(s, c); const t = B.tg ? autoTarget(B.tg) : null; if (B.tg && !t) return log('Innesto: nessun bersaglio.', 'x'); B.fx(s, t); };
+    else { d.on = (s, c) => { if (A.on) A.on(s, c); const t = B.tg ? autoTarget(B.tg) : null; if (B.tg && !t) return log('Impianto: nessun bersaglio.', 'x'); B.fx(s, t); };
            d.txt = `${A.txt ? A.txt + ' ' : ''}Evocazione: ${B.txt.replace(/\.$/, '')} (bersaglio automatico).`; d.mx = A.mx; }
   }
   d.rarity = Math.min(RAR_MAX, Math.max(A.rarity || 1, B.rarity || 1) + 1);
@@ -3256,13 +3260,13 @@ function fuseFlow(mode) {
   const partners = ra => RUN.deck.filter(rb => rb !== ra && (mode === 'imp' ? impOk(ra, rb) : fuseKind(ra, rb)));
   const firsts = RUN.deck.filter(r => (mode !== 'imp' || CARDS[r.id].t === 'c') && partners(r).length);
   pickCard(mode === 'imp' ? 'Impianto: scegli la creatura' : 'Fusione: scegli la prima carta', firsts, ra =>
-    pickCard(mode === 'imp' ? 'Scegli l\'incantesimo da innestare' : `Fondi ${CARDS[ra.id].n} con…`, partners(ra), rb => fusePreview(ra, rb, mode === 'imp' ? 'imp' : fuseKind(ra, rb), () => fuseFlow(mode), nodeDone), () => fuseFlow(mode)), nodeCalderone);
+    pickCard(mode === 'imp' ? 'Scegli l\'incantesimo da impiantare' : `Fondi ${CARDS[ra.id].n} con…`, partners(ra), rb => fusePreview(ra, rb, mode === 'imp' ? 'imp' : fuseKind(ra, rb), () => fuseFlow(mode), nodeDone), () => fuseFlow(mode)), nodeCalderone);
 }
 function graftFlow() {
-  pickCard('Mutazione: scegli la carta da innestare', RUN.deck.filter(r => !r.gr && Object.values(GRAFTS).some(g => g.ok(CARDS[r.id]))), r => {
+  pickCard('Mutazione: scegli la carta da mutare', RUN.deck.filter(r => !r.gr && Object.values(GRAFTS).some(g => g.ok(CARDS[r.id]))), r => {
     const opts = pickN(Object.keys(GRAFTS).filter(k => GRAFTS[k].ok(CARDS[r.id])), 3);
-    options(`Innesto su ${CARDS[r.id].n}`, 'Il Calderone ti offre tre mutazioni. Una sola, permanente.', [
-      ...opts.map(k => ({ t: `${GRAFTS[k].ic} ${GRAFTS[k].n}`, d: GRAFTS[k].t, fn: () => { pay(GRAFT_COST); r.gr = k; sfx('hero'); toast(`${GRAFTS[k].n} innestato.`); nodeDone(); } })),
+    options(`Mutazione su ${CARDS[r.id].n}`, 'Il Calderone ti offre tre mutazioni. Una sola, permanente.', [
+      ...opts.map(k => ({ t: `${GRAFTS[k].ic} ${GRAFTS[k].n}`, d: GRAFTS[k].t, fn: () => { pay(GRAFT_COST); r.gr = k; sfx('hero'); toast(`Mutazione: ${GRAFTS[k].n}.`); nodeDone(); } })),
       { t: 'Indietro', d: 'Scegli un\'altra carta.', fn: graftFlow }]);
   }, nodeCalderone, () => GRAFT_COST);
 }
@@ -3272,8 +3276,8 @@ function nodeCalderone() {
   const canG = RUN.deck.some(r => !r.gr) && canPay(GRAFT_COST);
   const opts = [
     { t: 'Fusione', d: `${costHtml(FUSE_COST)} · Due creature (statistiche sommate, effetti uniti) o due incantesimi compatibili (si lanciano insieme) diventano una carta sola.`, dis: !canF, fn: () => fuseFlow('fuse') },
-    { t: 'Impianto', d: `${costHtml(IMP_COST)} · Un incantesimo si innesta su una creatura e diventa il suo effetto di Evocazione (bersaglio automatico).`, dis: !canI, fn: () => fuseFlow('imp') },
-    { t: 'Mutazione', d: `${costHtml(GRAFT_COST)} · Scegli una carta e uno di 3 innesti casuali: ali, zanne, occhi extra, Seme Folle (soglie di Follia anticipate)…`, dis: !canG, fn: graftFlow },
+    { t: 'Impianto', d: `${costHtml(IMP_COST)} · Un incantesimo si impianta su una creatura e diventa il suo effetto di Evocazione (bersaglio automatico).`, dis: !canI, fn: () => fuseFlow('imp') },
+    { t: 'Mutazione', d: `${costHtml(GRAFT_COST)} · Scegli una carta e una di 3 mutazioni casuali: ali, zanne, occhi extra, Seme Folle (soglie di Follia anticipate)…`, dis: !canG, fn: graftFlow },
   ];
   if (!canF && !canI && !canG) opts.push(consolation(nodeDone, 'Il Calderone è freddo per te.'));
   opts.push(puzzleOpt(() => nodeCalderone()));                           // rituale: una Prova del Sigillo per sbloccare blocchi del Tessuto
@@ -3346,7 +3350,7 @@ function tags(d, side) {
 function face(d, o = {}) {
   const rs = d.runes || [], c1 = rs.length ? GOD[rs[0]].color : '#9a63e6', c2 = rs.length > 1 ? GOD[rs[1]].color : c1;
   const ty = (d.t === 'c' ? 'Creatura' : d.t === 'p' ? 'Portale' : 'Incantesimo') + (o.stars ? ' ' + '★'.repeat(o.stars) : '');
-  const extra = [o.hint, tags(d, 'p'), o.inf ? `Incisione: ${INF[o.inf]}` : '', o.glyph ? `Glifo: ${GLYPHS[o.glyph].n}` : '', o.gr ? `Innesto: ${GRAFTS[o.gr].n}` : '', o.st ? 'Macchiata' : ''].filter(Boolean).join(' · ');
+  const extra = [o.hint, tags(d, 'p'), o.inf ? `Incisione: ${INF[o.inf]}` : '', o.glyph ? `Glifo: ${GLYPHS[o.glyph].n}` : '', o.gr ? `Mutazione: ${GRAFTS[o.gr].n}` : '', o.st ? 'Macchiata' : ''].filter(Boolean).join(' · ');
   const shift = o.gr === 'seme' ? SEME_SHIFT : 0;
   const mxs = d.mx ? `<div class="mxs">${[1, 2, 3].map(k => `<i class="${d.mxl === k ? 'on' : ''}${curFol() + shift >= MAD_AT[k - 1] ? ' re' : ''}" title="${MAD_IC[k - 1]} ${MAD_N[k - 1]} (Follia ≥ ${MAD_AT[k - 1] - shift}): ${d.mx[k].s}">${MAD_IC[k - 1]}<small>${MAD_AT[k - 1] - shift}</small></i>`).join('')}</div>` : '';
   const long = d.txt.length > 78 ? ' long' : d.txt.length > 52 ? ' mid' : '';
@@ -3440,7 +3444,7 @@ function renderArena() {
     </div>
     <div class="row enemy">${e.board.map(c => boardCard(c, 'e')).join('') || '<span class="empty">campo nemico vuoto</span>'}</div>
     <div class="row mine">${p.board.map(c => boardCard(c, 'p')).join('') || '<span class="empty">il tuo campo è vuoto</span>'}</div>
-    <div class="pstrip${(() => { const cs = coachStep(); return cs && !(cs.id === 'start' && !p.board.length) ? ' cdn' : ''; })()}">${clkHtml('clkP', 'Tu')}${(() => { const cs = coachStep(); return cs ? `<b class="coach">${cs.t}</b>` : myTurn ? 'Clicca una creatura in Attacco per colpire · ⚔/🛡 cambiano postura' : 'Turno nemico…'; })()}${p.discount ? '<span class="rchip" title="Risonanza: la prossima carta costa 1 Mana in meno">✦ Risonanza −1 Mana</span>' : ''}</div>
+    <div class="pstrip${(() => { const cs = coachStep(); return cs && !(cs.id === 'start' && !p.board.length) ? ' cdn' : ''; })()}">${clkHtml('clkP', 'Tu')}${(() => { const cs = coachStep(); return cs ? `<b class="coach">${cs.t}</b>` : ''; })()}${p.discount ? '<span class="rchip" title="Risonanza: la prossima carta costa 1 Mana in meno">✦ Risonanza −1 Mana</span>' : ''}</div>
     <div class="hand" style="--ml:${-handOverlap(p.hand.length)}px">${p.hand.map((c, i) => handCard(c, i, p.hand.length)).join('')}</div>${bubHtml()}`;
   requestAnimationFrame(() => { const hd = document.querySelector('#arena .hand'); if (hd && G) hd.style.setProperty('--ml', -handOverlap(G.p.hand.length) + 'px'); 
     if (IS_TOUCH) {                                                                          // touch: papiro accanto alla carta aperta (peek); si chiude con lei
@@ -3723,9 +3727,9 @@ function quickGuide(done) {
 }
 /* ---- Patti: un modificatore di run (bonus + costo), scelto a inizio run ---- */
 const PACTS = {
-  inchiostro: { n: 'Patto dell\'Inchiostro', d: '+6 🖋️ Inchiostro. Follia +10.', run: () => { RUN.wal.ink += 6; RUN.fol += 10; } },
-  ossa:       { n: 'Patto d\'Ossa', d: '+4 <span class="bn">🦴</span> Ossa e +1 🔯 Sigillo. Aza +10.', run: () => { RUN.wal.bone += 4; RUN.wal.sigil += 1; RUN.aza += 10; } },
-  cultista:   { n: 'Patto del Cultista', d: '+2 🔯 Sigilli e un blocco del Tessuto. Il Culto ti cerca già: Ricercato 2.', run: () => { RUN.wal.sigil += 2; unlockRandom(1); RUN.heat = 2; while (RUN.cult.length < 2) RUN.cult.push({ r: RUN.stage - 6, c: Math.random() * 3 | 0 }); } },
+  inchiostro: { n: 'Patto dell\'Inchiostro', d: '+6 <span class="bn">🖋️</span> Inchiostro. Follia +10.', run: () => { RUN.wal.ink += 6; RUN.fol += 10; } },
+  ossa:       { n: 'Patto d\'Ossa', d: '+4 <span class="bn">🦴</span> Ossa e +1 <span class="bn">🔯</span> Sigillo. Aza +10.', run: () => { RUN.wal.bone += 4; RUN.wal.sigil += 1; RUN.aza += 10; } },
+  cultista:   { n: 'Patto del Cultista', d: '+2 <span class="bn">🔯</span> Sigilli e un blocco del Tessuto. Il Culto ti cerca già: Ricercato 2.', run: () => { RUN.wal.sigil += 2; unlockRandom(1); RUN.heat = 2; while (RUN.cult.length < 2) RUN.cult.push({ r: RUN.stage - 6, c: Math.random() * 3 | 0 }); } },
   quiete:     { n: 'Patto della Quiete', d: 'Follia −10. I nemici hanno +10% PV per tutta la run.', run: () => { RUN.fol = Math.max(0, RUN.fol - 10); } },
   tessuto:    { n: 'Patto del Tessuto', d: 'Inizi con una regola già scritta. Aza +8. (Si sblocca con la prima vittoria)', need: 1, run: () => { RUN.aza += 8; const k = rpick(Object.keys(EDICTS)); rules().push({ ...EDICTS[k].rule, id: k }); } },
 };
