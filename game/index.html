@@ -2329,9 +2329,10 @@ function banter(kind, after = 0) {
   setTimeout(() => { if (G === g0 && !G.over) say(a[0], rpick(a[1]), 2500); }, after);
   setTimeout(() => { if (G === g0 && !G.over) say(b[0], rpick(b[1]), 2700); }, after + 2600);
 }
+const GHOST_MS = 3000;                                    // durata di una carta fantasma (pescata bruciata / Fatica)
 function ghostCard(kind, o) {
   if (UI.fast || typeof document === 'undefined' || !document.body) return 0;
-  const now = performance.now(), wait = Math.max(0, (UI.gnext || 0) - now); UI.gnext = now + wait + 1900;     // più carte di fila: una dopo l'altra
+  const now = performance.now(), wait = Math.max(0, (UI.gnext || 0) - now); UI.gnext = now + wait + GHOST_MS + 300;     // più carte di fila: una dopo l'altra
   setTimeout(() => {
     const burn = kind === 'burn', z = Math.max(VIEW.z * 1.3, Math.min(2.2, innerHeight * .5 / 188));
     const el = document.createElement('div'); el.className = 'ghost ' + kind;
@@ -2346,16 +2347,16 @@ function ghostCard(kind, o) {
     const fx = r ? r.left + r.width / 2 : ar.left + ar.width * .85, fy = r ? r.top + r.height / 2 : ar.top + ar.height * .3, cx = ar.left + ar.width / 2, cy = ar.top + ar.height * .46;
     const T = (x, y, sc, rot = 0) => `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${rot}deg) scale(${sc})`;
     sfx(burn ? 'fol' : 'big');
-    const A = [{ transform: T(fx, fy, z * .35, -14), opacity: 0 }, { transform: T(cx, cy, z * 1.05, 0), opacity: 1, offset: .22 }, { transform: T(cx, cy, z * 1.1, 0), opacity: 1, offset: .6 }];
-    if (burn) A.push({ transform: T(cx, cy - 6, z * 1.1, 1), opacity: 1, offset: .86, filter: 'sepia(1) saturate(4) hue-rotate(-15deg) brightness(.6)' });
+    const A = [{ transform: T(fx, fy, z * .35, -14), opacity: 0 }, { transform: T(cx, cy, z * 1.05, 0), opacity: 1, offset: .14 }, { transform: T(cx, cy, z * 1.1, 0), opacity: 1, offset: .55 }];
+    if (burn) A.push({ transform: T(cx, cy - 6, z * 1.1, 1), opacity: 1, offset: .85, filter: 'sepia(1) saturate(4) hue-rotate(-15deg) brightness(.6)' });
     A.push(burn ? { transform: T(cx, cy - 26, z * 1.14, 3), opacity: 0, offset: 1, filter: 'sepia(1) saturate(5) hue-rotate(-20deg) brightness(.25) blur(3px)' }
                 : { transform: T(cx, cy, z * 1.0, -3), opacity: 0, offset: 1, filter: 'brightness(2.4) saturate(0)' });
-    const anim = el.animate(A, { duration: 1700, easing: 'ease-in-out', fill: 'forwards' });
-    if (burn) { const b = el.querySelector('.gburn'); b.animate([{ clipPath: 'inset(100% 0 0 0)', opacity: .9 }, { clipPath: 'inset(100% 0 0 0)', opacity: .9, offset: .5 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: .86 }, { clipPath: 'inset(0 0 0 0)', opacity: 0 }], { duration: 1700, fill: 'forwards' }); setTimeout(() => sfx('kill'), 1000); }
-    else setTimeout(() => juice('flash'), 1000);
-    anim.onfinish = () => el.remove(); setTimeout(() => el.remove(), 2600);
+    const anim = el.animate(A, { duration: GHOST_MS, easing: 'ease-in-out', fill: 'forwards' });
+    if (burn) { const b = el.querySelector('.gburn'); b.animate([{ clipPath: 'inset(100% 0 0 0)', opacity: .9 }, { clipPath: 'inset(100% 0 0 0)', opacity: .9, offset: .55 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: .85 }, { clipPath: 'inset(0 0 0 0)', opacity: 0 }], { duration: GHOST_MS, fill: 'forwards' }); setTimeout(() => sfx('kill'), GHOST_MS * .6); }
+    else setTimeout(() => juice('flash'), GHOST_MS * .55);
+    anim.onfinish = () => el.remove(); setTimeout(() => el.remove(), GHOST_MS + 900);
   }, wait);
-  return wait + 1700;
+  return wait + GHOST_MS;
 }
 
 /* ---- Danni, cure, Follia/Aza ---- */
