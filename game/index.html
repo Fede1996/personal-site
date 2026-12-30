@@ -158,16 +158,24 @@ a.btn{display:inline-block;text-decoration:none;text-align:center}
   background:linear-gradient(#4a2c7a,#2a1850);padding:8px 8px 6px;display:flex;flex-direction:column;align-items:center;
   box-shadow:0 0 0 2px var(--ink-d),0 6px 14px #000c;transition:transform .18s,box-shadow .2s,filter .2s;
   transform:translateY(var(--y,0)) rotate(var(--r,0));transform-origin:50% 130%;margin:0 -9px}
-.card .win{height:76px;border-radius:50% / 44%;border:3px solid transparent;background:radial-gradient(circle at 50% 35%,var(--rc),#1c1030 120%) padding-box,linear-gradient(135deg,var(--rc),var(--rc2,var(--rc))) border-box;font-size:40px}
+.card .win{height:76px;border-radius:50% / 44%;border:3px solid transparent;background:radial-gradient(circle at 50% 35%,var(--rc),#1c1030 120%) padding-box,linear-gradient(135deg,var(--rc),var(--rc2,var(--rc)),var(--rc3,var(--rc2,var(--rc)))) border-box;font-size:40px}
 .card .ribbon{margin-top:-6px;position:relative;z-index:1;font-size:14px;text-align:center}
+.card.tight .ty{display:none}
 .card .ty{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 .card .box{flex:1;width:100%;margin-top:3px;background:var(--crema);color:var(--ink);border-radius:6px;padding:4px 5px;text-align:center;
   font-size:11.5px;line-height:1.2;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:inset 0 0 8px #602ba033}
-.card .box p{margin:0}.card .box em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--viola)}
+.card .box p{margin:0}.card .box p b.kw{font-weight:800;color:#4a1f80}
+.kwleg{text-align:left;font-size:12px;line-height:1.25;color:#2a1a10}.kwleg p{margin:3px 0;display:flex;gap:5px;align-items:flex-start}.kwleg .kwi{flex:none;width:16px;height:16px;display:inline-grid;place-items:center}.kwleg .kwi svg,.kwleg .kwi .ico{width:16px;height:16px}.kwleg b{color:#4a1f80}
+.kwleg.under{width:0;min-width:100%;margin-top:6px;padding:5px 7px;background:#f3e6c4;border:2px solid #8a6a3a;border-radius:8px;font-size:11.5px;box-sizing:border-box}
+.kwleg.brief{display:flex;flex-wrap:wrap;gap:2px 6px;justify-content:center}.kwleg.brief .kwt{display:none}.kwleg.brief p{margin:0;align-items:center}
+.kwleg.in{margin-top:6px;padding-top:5px;border-top:1px dashed #8a5a2a88}
+.kwleg.min{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:6px;max-width:200px;justify-content:center}.kwleg.min p{margin:0;align-items:center}.kwleg.min p>span:last-child{font-size:12.5px;white-space:nowrap}
+.pcw{display:flex;flex-direction:column;align-items:stretch}.pcw .kwleg.under{font-size:11px;line-height:1.2}.card .box em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--viola)}
+.rgems.g3{gap:1px}.rgems.g3 .rgem{width:20px;height:20px;font-size:11px}
 .rgems{position:absolute;right:-9px;top:-9px;display:flex;flex-direction:column;gap:2px;z-index:2}.rgem{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:2px solid var(--crema);box-shadow:0 2px 4px #000a}
 .card.hc:hover{transform:translateY(-62px) rotate(0) scale(1.4);z-index:20;box-shadow:0 0 0 2px var(--ink-d),0 0 26px var(--viola-l)}
 .card.no{filter:grayscale(.75) brightness(.65)}
-.card.mad{box-shadow:0 0 0 2px #c9a2ff,0 0 20px #c9a2ff;animation:mad 1.6s infinite alternate}
+.card.mad{box-shadow:0 0 0 2px #e3ceff,0 0 24px #c9a2ff}
 @keyframes mad{to{box-shadow:0 0 0 2px #fff,0 0 30px #d8b8ff}}
 .card:not(.no):not(.mad){box-shadow:0 0 0 2px var(--ink-d),0 0 14px -2px #7be07b66,0 6px 14px #000c}
 .card.ok,.mn.ok .win{outline:3px dashed #7be07b;outline-offset:3px}
@@ -180,8 +188,8 @@ a.btn{display:inline-block;text-decoration:none;text-align:center}
 
 .card .win,.card .ty{flex:none}
 .card .ribbon{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
-.card .ribbon.n1{zoom:.88}.card .ribbon.n2{zoom:.78}.card .ribbon.n3{zoom:.68}
-@supports not (zoom:1){.card .ribbon.n1{letter-spacing:-.02em}.card .ribbon.n2{letter-spacing:-.04em}.card .ribbon.n3{letter-spacing:-.06em}}   /* Firefox < 126: niente zoom, resta il troncamento con … */
+.card .ribbon.n1{zoom:.88}.card .ribbon.n2{zoom:.78}.card .ribbon.n3{zoom:.68}.card .ribbon.n4{zoom:.58}
+@supports not (zoom:1){.card .ribbon.n1{letter-spacing:-.02em}.card .ribbon.n2{letter-spacing:-.04em}.card .ribbon.n3,.card .ribbon.n4{letter-spacing:-.06em}}   /* Firefox < 126: niente zoom, resta il troncamento con … */
 /* ===== Desktop: passando sopra una carta in mano la si legge ingrandita ===== */
 body:not(.touch) .hand .card.hc:hover{transform:translateY(calc(-64px*var(--pd,1.6))) rotate(0) scale(var(--pd,1.6));z-index:40}
 body:not(.touch) .hand .card.hc:hover .box{font-size:11.5px}
@@ -395,7 +403,7 @@ body.compact .mapgrid .node{flex-direction:row;flex-wrap:wrap;align-content:cent
 .slotchip.done>small em{color:#7be07b}.slotchip.cur>small em{color:var(--crema)}
 .rh{display:flex;align-items:center;justify-content:center;gap:10px}
 .rh .rhb{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:0;background:radial-gradient(circle at 40% 30%,var(--rc),#1a102c 140%);border:3px solid var(--crema);box-shadow:0 0 12px var(--rc)}.rh .rhb>.ico{width:84%;height:84%}
-.pack.sel{position:relative}.pack.sel::after{content:"✔";position:absolute;top:-10px;right:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2f9e5b;color:#fff;border:2px solid var(--crema);font-size:calc(14px*var(--tz,1));box-shadow:0 2px 6px #000a}
+.pack.sel{position:relative}.pack.sel::after{content:"";position:absolute;top:-10px;right:10px;width:26px;height:26px;border-radius:50%;background:#2f9e5b url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M5 12.5l4.5 4.5L19 7%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/62% no-repeat;border:2px solid var(--crema);font-size:calc(14px*var(--tz,1));box-shadow:0 2px 6px #000a}
 .pack.pv:not(.sel){border-color:var(--rc);border-style:dashed}
 .pack{border-left-width:6px;border-left-color:var(--rc,var(--viola-m))}
 #bNext:not(:disabled){animation:pul .8s infinite alternate}
@@ -561,7 +569,7 @@ body.jportal::after{animation:jportal 1.1s}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:6px 12px}
 .gi{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:10px;border:2px solid transparent}.gi.hl{border-color:#ffb020;background:#fff6dc;animation:pul .6s 3 alternate}
 .gic{flex:none;width:clamp(30px,8vw,34px);height:clamp(30px,8vw,34px);border-radius:50%;background:#1a102c;display:grid;place-items:center;font-size:calc(17px*var(--tz,1));line-height:1;color:#f3e8ff;border:2px solid #6b4aa8;overflow:hidden;position:relative}
-.x2{position:relative;display:inline-block}.x2{width:1.05em}.x2::after{content:"×2";position:absolute;right:-.45em;bottom:-.35em;font:700 .5em/1 sans-serif;color:#1a102c;background:#ffd45a;border-radius:6px;padding:1px 2px}
+/* Doppio attacco: icona vettoriale dedicata (twice in art.js), niente più badge ×2 */
 .gi b{font-size:calc(14px*var(--tz,1))}.gi p{margin:1px 0 0;font-size:calc(13px*var(--tz,1));line-height:1.3;color:#4a3a6a}
 @media (max-height:480px){.gfoot{display:none}.ghead{padding-block:6px}}
 .gfoot{padding:6px clamp(8px,2.5vw,16px) 10px;font-size:calc(12.5px*var(--tz,1));color:#6a5a8a;border-top:2px solid #d8c9f0}
@@ -598,7 +606,7 @@ body[data-mad="1"]{--vig:#3a1a66cc}body[data-mad="2"]{--vig:#6a1a7add}body[data-
 .myhero.mad1 .por{box-shadow:0 0 0 3px #3a2410,0 0 16px 2px #c9a2ff}.myhero.mad2 .por{box-shadow:0 0 0 3px #3a2410,0 0 20px 4px #e070ff}
 .myhero.mad3 .por{box-shadow:0 0 0 3px #3a2410,0 0 24px 6px #ff3b5a;animation:pul .6s infinite alternate}.myhero.mad3 .por img{filter:saturate(1.4) hue-rotate(-12deg) contrast(1.1)}
 #side{gap:7px;padding:10px}
-.tf-fol .fbar{overflow:visible}.fbar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffffff77;z-index:3}.fbar s.hit{background:#e3ceff;box-shadow:0 0 6px #c9a2ff}
+.tf-fol .fbar{overflow:visible}.fbar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffffff77;z-index:3}.fbar s.reached{background:#e3ceff;box-shadow:0 0 6px #c9a2ff}
 .folnext{font-size:calc(11.5px*var(--tz,1));color:var(--muted);margin-top:2px}
 
 /* ---- Tavolo rituale (campo) ---- */
@@ -645,7 +653,7 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 .card::before,.card::after{content:"";position:absolute;left:-9px;right:-9px;height:14px;border-radius:8px;background:linear-gradient(#efe0b8,#b9996a 55%,#6b5330);border:2px solid #34200e;box-shadow:0 3px 4px #000a,inset 0 1px 0 #fff6;z-index:1;pointer-events:none}
 .card::before{top:-10px}.card::after{bottom:-10px}
 .card .win{height:72px;margin-top:2px;border:3px solid transparent;border-radius:50% / 44%;filter:none;
-  background:radial-gradient(circle at 50% 38%,#fff5 0,#0000 45%) padding-box,repeating-conic-gradient(from 0deg at 50% 62%,color-mix(in srgb,var(--rc) 70%,#000) 0 9deg,color-mix(in srgb,var(--rc) 30%,#000) 9deg 18deg) padding-box,linear-gradient(135deg,var(--rc),var(--rc2,var(--rc))) border-box;
+  background:radial-gradient(circle at 50% 38%,#fff5 0,#0000 45%) padding-box,var(--rb,repeating-conic-gradient(from 0deg at 50% 62%,color-mix(in srgb,var(--rc) 70%,#000) 0 9deg,color-mix(in srgb,var(--rc) 30%,#000) 9deg 18deg)) padding-box,linear-gradient(135deg,var(--rc),var(--rc2,var(--rc)),var(--rc3,var(--rc2,var(--rc)))) border-box;
   box-shadow:0 0 0 2px #4a2e14,0 3px 6px #0008,inset 0 -10px 14px #0007;font-size:38px;text-shadow:0 3px 4px #000a}
 .card .ribbon{background:linear-gradient(#2c1b10,#150d07);color:#f2dca0;border:1.5px solid var(--gold);margin-top:-5px;border-radius:3px;font-size:13.5px}
 .card .ty{color:#6b4a2a;font-size:9.5px}
@@ -664,8 +672,8 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 .card.fc{margin:6px 8px 12px}
 .deckgrid.dense .card{transform:scale(.8);transform-origin:0 0}
 .card.mad1:not(.no),.card.mad1.no{box-shadow:0 0 0 1px #1d1020,0 0 16px 2px #c9a2ff,0 7px 14px #000c,inset 0 0 22px #8a5a2a55}
-.card.mad2:not(.no){box-shadow:0 0 0 1px #1d1020,0 0 20px 4px #e070ff,0 7px 14px #000c,inset 0 0 26px #b05ad055;animation:mad 1.1s infinite alternate}
-.card.mad3:not(.no){box-shadow:0 0 0 1px #1d1020,0 0 24px 6px #ff3b5a,0 7px 14px #000c,inset 0 0 30px #ff2a4a55;animation:madj .35s infinite alternate}
+.card.mad2:not(.no){box-shadow:0 0 0 1px #1d1020,0 0 20px 4px #e070ff,0 7px 14px #000c,inset 0 0 26px #b05ad055}
+.card.mad3:not(.no){box-shadow:0 0 0 1px #1d1020,0 0 24px 6px #ff3b5a,0 7px 14px #000c,inset 0 0 30px #ff2a4a55}
 .card.mad2 .win,.card.mad3 .win{filter:hue-rotate(-30deg) saturate(1.4)}
 .card.mad3 .ribbon{background:linear-gradient(#5a0a1a,#2a0510)}
 @keyframes madj{from{transform:translateY(var(--y,0)) rotate(calc(var(--r,0) - .8deg))}to{transform:translateY(var(--y,0)) rotate(calc(var(--r,0) + .8deg))}}
@@ -680,8 +688,8 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 #cinfo{position:fixed;z-index:70;width:300px;pointer-events:none;display:none;transform:scale(var(--z));transform-origin:0 0;background:linear-gradient(#f6e9c8,#dcc79a);color:#2a1a10;border:3px solid #5a3a1a;border-radius:10px;padding:9px 12px 8px;box-shadow:0 12px 30px #000,0 0 0 2px #1d1020;font-size:calc(13px*var(--tz,1));line-height:1.35}
 #cinfo h4{margin:0 0 4px;font-family:var(--serif);font-weight:normal;font-size:20px;color:#3a1a66}
 .mxr{border-left:4px solid #b9a27a;padding:2px 8px;margin:4px 0;opacity:.72;border-radius:0 6px 6px 0}
-.mxr b{display:block;font-family:var(--serif);font-weight:normal;font-size:calc(14px*var(--tz,1));color:#602ba0}.mxr p{margin:0}.mxr small{color:#5a4a3a;font-style:italic}
-.mxr.base{border-color:#3a7a4a}.mxr.base b{color:#2a6a3a}.mxr.reach{border-color:#9a63e6;opacity:.9}
+.mxr>b{display:block;font-family:var(--serif);font-weight:normal;font-size:calc(14px*var(--tz,1));color:#602ba0}.mxr p{margin:0}.mxr small{color:#5a4a3a;font-style:italic}
+.mxr.base{border-color:#3a7a4a}.mxr.base>b{color:#2a6a3a}.mxr.reach{border-color:#9a63e6;opacity:.9}
 .mxr.on{opacity:1;background:#fff9;border-color:#602ba0;box-shadow:0 0 0 1px #9a63e6}.mxr.base.on{border-color:#2a8a4a;box-shadow:0 0 0 1px #3a9a5a}
 .mxf{margin-top:5px;padding-top:4px;border-top:1px dashed #8a5a2a88;font-size:calc(12.5px*var(--tz,1));color:#4a3a2a}
 
@@ -744,7 +752,7 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 .card{border-color:color-mix(in srgb,var(--rar,#4a2e14) 70%,#2a1a10)}
 .card.rr2,.card.rr3,.card.rr4,.card.rr5,.card.rr6{box-shadow:0 0 0 1px #1d1020,0 0 10px -1px var(--rar),0 7px 14px #000c,inset 0 0 22px #8a5a2a55}
 .card.rr5{box-shadow:0 0 0 1px #1d1020,0 0 16px 1px var(--rar),0 7px 14px #000c,inset 0 0 26px color-mix(in srgb,var(--rar) 30%,#8a5a2a55)}
-.card.rr6{box-shadow:0 0 0 1px #1d1020,0 0 20px 3px var(--rar),0 7px 14px #000c,inset 0 0 30px color-mix(in srgb,var(--rar) 35%,#8a5a2a55);animation:rar6 2.4s infinite alternate}
+.card.rr6{box-shadow:0 0 0 1px #1d1020,0 0 20px 3px var(--rar),0 7px 14px #000c,inset 0 0 30px color-mix(in srgb,var(--rar) 35%,#8a5a2a55)}
 @keyframes rar6{to{filter:brightness(1.12) saturate(1.2)}}
 .card .rbadge{position:absolute;top:8px;right:6px;z-index:3;display:inline-flex;align-items:center;gap:1px;height:15px;padding:0 5px;border-radius:8px;font-size:11.5px;line-height:1;color:#1a1020;background:var(--rar);border:1.5px solid #1d1020;box-shadow:0 1px 3px #000a}
 .card .rbadge b{font-size:10.5px}
@@ -804,6 +812,44 @@ body[data-tip] .hand .card.hc,body[data-tip] .row.mine .mn,body[data-tip] .row.m
 body[data-tip] .hand .card.hc.peek{outline:none!important}
 @media (pointer:coarse),(max-width:900px){.hero.ok .face,.card.hl-rar .rbadge,.card.hl-atk .gem.atk,.card.hl-hp .gem.hp,.card.hl-cost .gem.cost{animation:none!important}}
 #logbox .tip.coachbox{animation:none;padding:8px 11px;font-size:calc(14px*var(--tz,1));font-weight:700;background:#ffe27a;color:#2a1a10;border-color:#7a4a10}#logbox .tip.coachbox p{margin:0}
+
+/* ---- Telefono in orizzontale: testi dell'interfaccia non sotto ~9px sullo schermo (--tz compensa la scala del layout) ---- */
+body.compact .pickmid p.sub{font-size:calc(13px*var(--tz,1))}
+body.compact .mapgrid .node .bdg i,body.compact .bdg i{font-size:calc(10.5px*var(--tz,1))}
+body.compact .behind{font-size:calc(13px*var(--tz,1))}
+body.compact .hm .medal small,body.compact .necro small{font-size:calc(9.5px*var(--tz,1))}
+body.compact .modal .deckgrid:not(.dense) .tile{zoom:1.35}
+body.compact #cinfo:not(.big) .kwleg{font-size:13px}
+#cinfo.big{width:560px;font-size:12.5px}#cinfo.big h4{font-size:17px}#cinfo.big .mxr>b{font-size:14px}#cinfo.big .mxf{font-size:12px}#cinfo .cibox{display:flex;gap:14px;align-items:flex-start}#cinfo .cibig{flex:none}#cinfo .cibig .card{transform:none;margin:0}#cinfo .cibody{flex:1;min-width:0}#cinfo.big .kwleg{font-size:12px}
+body.compact .kwleg.brief{font-size:calc(11px*var(--tz,1))}
+body.compact .pickmid p{font-size:calc(14px*var(--tz,1))}body.compact .pickmid p.sub{font-size:calc(13px*var(--tz,1))}
+body.compact #build>p{font-size:calc(13px*var(--tz,1))}
+body.compact #bprev .card .ty,body.compact .modal .card .ty{display:none}           /* la riga «CREATURA» è ridondante (gemme e icone dicono il tipo) e libera altezza per ingrandire le carte */
+
+/* ---- carta fantasma: pescata bruciata e Fatica ---- */
+.ghost{position:fixed;left:0;top:0;z-index:95;pointer-events:none;transform-origin:50% 50%;will-change:transform,opacity}
+.ghost .card{margin:0;transform:none;animation:none;box-shadow:0 10px 30px #000c,0 0 0 3px #ffe27a66}
+.ghost .gburn{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:12px;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(ellipse at 50% 100%,#fff6b0 0,#ffb13a 22%,#e0431a 48%,#5a0e08 72%,transparent 90%),repeating-linear-gradient(95deg,#ff7a1a55 0 6px,transparent 6px 13px)}
+.ghost .glbl{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:#1d1020ee;color:#ffe27a;border:2px solid #ffe27a;border-radius:8px;padding:2px 10px;font-weight:700;font-size:13px;letter-spacing:.03em}
+.ghost.fat .glbl{color:#ff9a9a;border-color:#ff6a6a}
+.gcard{position:relative;width:134px;height:188px;box-sizing:border-box;border-radius:12px;border:3px solid #a8323a;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 8px;color:#f4e7c8;text-align:center;
+  background:radial-gradient(ellipse at 50% 30%,#4a1426,#1a0a18 78%);box-shadow:0 10px 30px #000c,0 0 0 3px #ff6a6a55,inset 0 0 40px #000a}
+.gcard>div{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip;box-sizing:border-box}.gcard .gft{font-family:var(--serif);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#ff9a9a}
+.gcard .gfi{width:62px;height:62px}.gcard .gfn{font-family:var(--serif);font-size:34px;line-height:1;color:#fff;text-shadow:0 0 14px #ff3a3a}
+.gcard .gfs{font-size:13px;color:#d9c2c2;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---- icone SVG al posto di emoji/simboli: dimensioni coerenti nei contesti speciali ---- */
+.heat .off .ei{opacity:.28}.heat .ei{width:1em;height:1em;vertical-align:-.12em}
+.gt .ei{width:1.5em;height:1.5em}.gt small{font-size:12px}
+.hz-door .ei{width:1em;height:1em;vertical-align:-.15em}
+.dskip .ei{width:1.1em;height:1.1em}
+.tilt .ei{width:1.2em;height:1.2em}
+.portalbar .ei{width:1.05em;height:1.05em;vertical-align:-.15em}
+.fbk .ei,#fbkTop .ei{width:1.2em;height:1.2em;vertical-align:-.25em}
+.gx .ei{width:1.1em;height:1.1em}
+.arr .ei{width:1.8em;height:1.8em}
+.rchip .ei,.rar .ei{width:1.05em;height:1.05em;vertical-align:-.15em}
 </style>
 </head>
 <body data-portal="none">
@@ -816,7 +862,7 @@ body[data-tip] .hand .card.hc.peek{outline:none!important}
       <div class="pickmid">
         <h1>The Last Scribble</h1>
         <p class="sub">Il Necronomicon ha fame di pagine. Siedi al tavolo rituale.</p>
-        <p>Scegli <b>3 Rune</b> (puoi ripetere la stessa Runa: 3/0/0, 2/1/0 o 1/1/1). Poi sceglierai un pacchetto di carte per ognuna. Ogni Runa ha un potere a tre livelli. La Follia consuma i PV massimi; l'Aza ti divora da dentro.</p>
+        <p>Scegli <b>3 Rune</b> (puoi ripetere la stessa Runa: 3/0/0, 2/1/0 o 1/1/1). Poi sceglierai un pacchetto di carte per ognuna. Ogni Runa ha un potere a tre livelli. La Follia consuma i PV massimi; l'<b>Aza</b> misura quanto manca al risveglio di Azathoth.</p>
       </div>
       <div class="pfr pfc"><div id="pickcult"></div><small>Il Culto</small></div>
     </div>
@@ -858,7 +904,7 @@ body[data-tip] .hand .card.hc.peek{outline:none!important}
 /* ==========================================================================
    COSTANTI
    ========================================================================== */
-const MAX_BOARD = 5, MAX_HAND = 8, MAX_RES = 5, MAX_MANA = 10;
+const MAX_BOARD = 5, MAX_HAND = 7, MAX_RES = 5, MAX_MANA = 10;
 const THERM_MAX = 4, THERM_LV = [0, 1, 2, 4];            // soglie per livello 1..3 (per ogni Runa)
 const START = { fol: 40, aza: 10, hand: 4, deck: 16, copies: 2, minDeck: 8 };
 const SAVE_KEY = 'tls_run_v2', SAVE_V = 4;
@@ -890,23 +936,23 @@ const GOD = Object.fromEntries(GODS.map(g => [g.id, g]));
    fx(side, target) incantesimi · on(side) all'evocazione · fol/aza: costo applicato alla giocata · mad: soglia di Follia. */
 const CARDS = {
   /* --- Neutre --- */
-  scriba:   { n: 'Scriba Novizio', t: 'c', cost: 1, atk: 1, hp: 2, art: 'quill', txt: 'Troppo inchiostro lo cambia.' },
+  scriba:   { n: 'Scriba Novizio', t: 'c', cost: 1, atk: 1, hp: 2, art: 'quill', txt: '' },
   goccia:   { n: "Goccia d'Inchiostro", t: 's', cost: 1, art: 'drop', tg: 'any', txt: '2 danni a un bersaglio nemico.', fx: (s, t) => hit(t, 2, "Goccia d'Inchiostro") },
-  golem:    { n: 'Golem di Pergamena', t: 'c', cost: 4, res: 2, atk: 4, hp: 5, art: 'scroll', txt: 'Fatto di pagine.' },
+  golem:    { n: 'Golem di Pergamena', t: 'c', cost: 4, res: 2, atk: 4, hp: 4, ur: ['draw1'], art: 'scroll', txt: 'Ultimo Respiro: pesca 1 carta.' },
   pagina:   { n: 'Pagina Strappata', t: 's', cost: 0, disc: 1, art: 'page', txt: 'Pesca 2 carte.', fx: () => draw('p', 2) },
-  divora:   { n: "Divoratore dell'Indice", t: 'c', cost: 1, blood: 1, atk: 5, hp: 3, art: 'worm', txt: 'Fame di pagine.' },
-  cane:     { n: 'Cane del Calamaio', t: 'c', cost: 2, res: 1, atk: 2, hp: 2, art: 'dog', txt: 'Fedele, anche al buio.' },
-  biblio:   { n: 'Bibliotecario Cieco', t: 'c', cost: 3, atk: 2, hp: 5, art: 'elder', txt: 'Non vede, ricorda.' },
+  divora:   { n: "Divoratore dell'Indice", t: 'c', cost: 1, blood: 1, atk: 5, hp: 3, art: 'worm', txt: '' },
+  cane:     { n: 'Cane del Calamaio', t: 'c', cost: 2, res: 1, atk: 2, hp: 2, art: 'dog', txt: '' },
+  biblio:   { n: 'Bibliotecario Cieco', t: 'c', cost: 3, atk: 2, hp: 4, ur: ['strong3'], art: 'elder', txt: 'Ultimo Respiro: 3 danni alla creatura nemica più forte.' },
   lama:     { n: 'Lama di Carta', t: 's', cost: 2, tg: 'enemyCreature', art: 'dagger', txt: '4 danni a una creatura nemica.', fx: (s, t) => hit(t, 4, 'Lama di Carta') },
   sguardo:  { n: 'Sguardo Obliquo', t: 's', cost: 1, tg: 'enemyCreature', art: 'target', txt: 'Una creatura nemica diventa Vulnerabile (2 turni).', fx: (s, t) => setVuln(t.uid, 2) },
   /* --- Ira --- */
-  marea:    { n: 'Rossa Marea', runes: ['ira'], t: 's', cost: 3, fol: 5, art: 'wave', txt: '3 danni a tutte le creature nemiche.',
+  marea:    { n: 'Rossa Marea', runes: ['ira'], t: 's', cost: 3, res: 1, fol: 5, art: 'wave', txt: '3 danni a tutte le creature nemiche.',
               fx: s => [...S(foe(s)).board].forEach(c => hit({ k: 'c', uid: c.uid }, 3, 'Rossa Marea')) },
   abisso:   { n: 'Abisso Cremisi', runes: ['ira'], t: 'p', cost: 3, aza: 8, art: 'blood', portal: 'abisso', txt: 'Portale: le tue creature hanno +1 ATK.' },
-  cultista: { n: 'Cultista Furente', runes: ['ira'], t: 'c', cost: 2, atk: 3, hp: 1, art: 'knife', txt: 'Vetro e rabbia.' },
+  cultista: { n: 'Cultista Furente', runes: ['ira'], t: 'c', cost: 2, atk: 3, hp: 1, art: 'knife', txt: '' },
   /* --- Superbia --- */
-  re:       { n: 'Re in Giallo', runes: ['superbia'], t: 'c', cost: 3, fol: 5, atk: 3, hp: 3, art: 'crown', txt: 'Il Segno Giallo si svela con la Follia.' },
-  corona:   { n: 'Corona di Spine', runes: ['superbia'], t: 's', cost: 3, fol: 4, tg: 'ownCreature', art: 'trident', txt: '+2 ATK permanente a una tua creatura.',
+  re:       { n: 'Re in Giallo', runes: ['superbia'], t: 'c', cost: 3, fol: 5, atk: 3, hp: 3, ur: ['buff1'], art: 'crown', txt: 'Ultimo Respiro: +1 ATK permanente a una tua creatura.' },
+  corona:   { n: 'Corona di Spine', runes: ['superbia'], t: 's', cost: 3, res: 1, fol: 4, tg: 'ownCreature', art: 'trident', txt: '+2 ATK permanente a una tua creatura.',
               fx: (s, t) => { const f = findC(t.uid); if (f) { f.inst.buff = (f.inst.buff || 0) + 2; log(`${name(f.inst, f.side)} +2 ATK.`, 'p'); } } },
   /* --- Avarizia --- */
   sapere:   { n: 'Sapere Proibito', runes: ['avarizia'], t: 's', cost: 1, res: 1, aza: 8, art: 'openbook', txt: "Pesca 1 carta. +2 Mana subito. 1 danno all'eroe nemico.", fx: () => { draw('p', 1); G.p.mana += 2; hit(EH, 1, 'Sapere Proibito'); } },
@@ -917,17 +963,17 @@ const CARDS = {
               fx: s => S(foe(s)).board.forEach(c => setVuln(c.uid, 2)) },
   /* --- Lussuria --- */
   prole:    { n: 'Prole di Shub-Niggurath', runes: ['lussuria'], t: 'c', cost: 2, atk: 2, hp: 4, art: 'sprig', txt: 'Evocazione: curi 4 PV.', on: () => heal(4, 'Prole') },
-  abbraccio:{ n: 'Abbraccio Fecondo', runes: ['lussuria'], t: 's', cost: 2, art: 'flower', txt: 'Curi 6 PV ed evochi un Cucciolo Nero 1/1.', fx: () => { heal(6, 'Abbraccio'); summon('p', 'cucciolo'); } },
+  abbraccio:{ n: 'Abbraccio Fecondo', runes: ['lussuria'], t: 's', cost: 2, res: 1, art: 'flower', txt: 'Curi 6 PV ed evochi un Cucciolo Nero 1/1.', fx: () => { heal(6, 'Abbraccio'); summon('p', 'cucciolo'); } },
   /* --- Gola --- */
   banchetto:{ n: 'Banchetto di Tsathoggua', runes: ['gola'], t: 's', cost: 1, blood: 1, art: 'meat', txt: 'Curi 8 PV. +2 Riserva. Pesca 1 carta. Follia −2.',
               fx: () => { addFol(-2, 'Banchetto'); heal(8, 'Banchetto'); G.p.reserve = Math.min(MAX_RES, G.p.reserve + 2); draw('p', 1); } },
-  fauci:    { n: 'Fauci di Tsathoggua', runes: ['gola'], t: 'c', cost: 2, blood: 1, atk: 5, hp: 5, art: 'oni', txt: 'Mangia ciò che sacrifichi.' },
+  fauci:    { n: 'Fauci di Tsathoggua', runes: ['gola'], t: 'c', cost: 2, blood: 1, atk: 5, hp: 5, art: 'oni', txt: '' },
   /* --- Accidia --- */
-  sonno:    { n: 'Sonno di Hypnos', runes: ['accidia'], t: 's', cost: 2, aza: 3, tg: 'enemyCreature', art: 'zzz', txt: '2 danni a una creatura nemica e la paralizza per 2 turni.', fx: (s, t) => { hit(t, 2, 'Sonno di Hypnos'); setPar(t.uid, 2); } },
-  torpore:  { n: 'Torpore Collettivo', runes: ['accidia'], t: 's', cost: 3, aza: 4, art: 'moon', txt: '1 danno a tutte le creature nemiche e le paralizza per 1 turno.', fx: s => [...S(foe(s)).board].forEach(c => { hit({ k: 'c', uid: c.uid }, 1, 'Torpore'); setPar(c.uid, 1); }) },
+  sonno:    { n: 'Sonno di Hypnos', runes: ['accidia'], t: 's', cost: 2, res: 1, aza: 3, tg: 'enemyCreature', art: 'zzz', txt: '2 danni a una creatura nemica e la paralizza per 2 turni.', fx: (s, t) => { hit(t, 2, 'Sonno di Hypnos'); setPar(t.uid, 2); } },
+  torpore:  { n: 'Torpore Collettivo', runes: ['accidia'], t: 's', cost: 3, res: 1, aza: 4, art: 'moon', txt: '1 danno a tutte le creature nemiche e le paralizza per 1 turno.', fx: s => [...S(foe(s)).board].forEach(c => { hit({ k: 'c', uid: c.uid }, 1, 'Torpore'); setPar(c.uid, 1); }) },
   /* --- Multi-runa --- */
   trono:    { n: 'Trono di Fiamme', runes: ['ira', 'superbia'], t: 'c', cost: 4, fol: 4, atk: 5, hp: 5, art: 'flame', txt: 'Regna sulle ceneri.' },
-  insang:   { n: 'Biblioteca Insanguinata', runes: ['avarizia', 'invidia'], t: 's', cost: 3, aza: 6, art: 'book', txt: 'Pesca 2 carte e distruggi la creatura nemica più forte.', fx: s => { draw('p', 2); destroyStrongest(s); } },
+  insang:   { n: 'Biblioteca Insanguinata', runes: ['avarizia', 'invidia'], t: 's', cost: 3, res: 1, aza: 6, art: 'book', txt: 'Pesca 2 carte e distruggi la creatura nemica più forte.', fx: s => { draw('p', 2); destroyStrongest(s); } },
   festa:    { n: 'Festa del Mostro', runes: ['gola', 'lussuria'], t: 'c', cost: 3, atk: 3, hp: 6, art: 'toast', txt: 'Evocazione: curi 5 PV.', on: () => heal(5, 'Festa') },
   veglia:   { n: 'Veglia Torpida', runes: ['accidia', 'superbia'], t: 'c', cost: 3, atk: 2, hp: 6, art: 'candle', txt: 'Evocazione: paralizza una creatura nemica a caso (1 turno).',
               on: () => { const b = G.e.board; if (b.length) setPar(b[Math.random() * b.length | 0].uid, 1); } },
@@ -939,40 +985,40 @@ const CARDS = {
               fx: (s, t) => { const f = findC(t.uid); if (f) { f.inst.shield = true; log(`${name(f.inst, f.side)} ottiene Egida.`, 'p'); } } },
   /* --- Nuove: Ira (aggro, danno diretto) --- */
   berserker:{ n: 'Berserker Rosso', runes: ['ira'], t: 'c', cost: 3, fol: 2, atk: 4, hp: 2, glyph: 'impeto', art: 'axe', txt: 'Impeto: può attaccare subito.' },
-  colata:   { n: 'Colata Cremisi', runes: ['ira'], t: 's', cost: 2, fol: 2, art: 'blood', txt: "4 danni all'eroe nemico.", fx: () => hit(EH, 4, 'Colata Cremisi') },
-  gladiatore:{ n: "Gladiatore dell'Abisso", runes: ['ira'], t: 'c', cost: 5, aza: 6, atk: 4, hp: 3, twice: true, art: 'swords', txt: 'Doppio attacco: colpisce due volte per turno.' },
+  colata:   { n: 'Colata Cremisi', runes: ['ira'], t: 's', cost: 2, res: 1, fol: 2, art: 'blood', txt: "4 danni all'eroe nemico.", fx: () => hit(EH, 4, 'Colata Cremisi') },
+  gladiatore:{ n: "Gladiatore dell'Abisso", runes: ['ira'], t: 'c', cost: 5, res: 2, aza: 6, atk: 4, hp: 3, twice: true, art: 'swords', txt: 'Doppio attacco: colpisce due volte per turno.' },
   /* --- Nuove: Superbia (potere e Follia) --- */
   araldo:   { n: 'Araldo Giallo', runes: ['superbia'], t: 'c', cost: 3, atk: 2, hp: 3, glyph: 'egida', art: 'horn', txt: 'Egida: ignora il primo danno.' },
-  scettro:  { n: 'Scettro Nero', runes: ['superbia'], t: 's', cost: 4, fol: 4, art: 'scepter', txt: '+1 ATK permanente a tutte le tue creature. Pesca 1 carta.', fx: () => { mine().forEach(c => { c.buff = (c.buff || 0) + 1; }); draw('p', 1); } },
+  scettro:  { n: 'Scettro Nero', runes: ['superbia'], t: 's', cost: 4, res: 2, fol: 4, art: 'scepter', txt: '+1 ATK permanente a tutte le tue creature. Pesca 1 carta.', fx: () => { mine().forEach(c => { c.buff = (c.buff || 0) + 1; }); draw('p', 1); } },
   /* --- Nuove: Avarizia (carte e Mana) --- */
-  cartografo:{ n: 'Cartografo Cieco', runes: ['avarizia'], t: 'c', cost: 2, atk: 3, hp: 4, glyph: 'eco', art: 'map', txt: 'Eco: alla giocata pesca 1 carta.' },
-  sapienza: { n: 'Sapienza Esplosiva', runes: ['avarizia'], t: 's', cost: 2, aza: 5, tg: 'any', art: 'burst', txt: 'Infligge a un bersaglio nemico 2 danni più una per ogni carta nella tua mano (max 8).', fx: (s, t) => hit(t, Math.min(8, 2 + G.p.hand.length), 'Sapienza Esplosiva') },
-  custode:  { n: "Custode dell'Archivio", runes: ['avarizia'], t: 'c', cost: 3, aza: 3, atk: 4, hp: 4, art: 'wizard', txt: 'Evocazione: pesca 1 carta.', on: () => draw('p', 1) },
+  cartografo:{ n: 'Cartografo Cieco', runes: ['avarizia'], t: 'c', cost: 2, atk: 3, hp: 4, eco: 1, art: 'map', txt: 'Eco: alla giocata pesca 1 carta.' },
+  sapienza: { n: 'Sapienza Esplosiva', runes: ['avarizia'], t: 's', cost: 2, res: 1, aza: 5, tg: 'any', art: 'burst', txt: 'Infligge a un bersaglio nemico 2 danni più una per ogni carta nella tua mano (max 8).', fx: (s, t) => hit(t, Math.min(8, 2 + G.p.hand.length), 'Sapienza Esplosiva') },
+  custode:  { n: "Custode dell'Archivio", runes: ['avarizia'], t: 'c', cost: 3, aza: 3, atk: 4, hp: 4, art: 'wizard', eco: 1, txt: 'Eco: alla giocata pesca 1 carta.' },
   usura:    { n: 'Usura', runes: ['avarizia'], t: 's', cost: 0, aza: 5, art: 'coin', txt: "+2 Mana subito. 2 danni all'eroe nemico.", fx: () => { G.p.mana += 2; hit(EH, 2, 'Usura'); } },
-  archivista:{ n: 'Archivista Avido', runes: ['avarizia'], t: 'c', cost: 4, aza: 4, atk: 5, hp: 5, art: 'monocle', txt: 'Evocazione: pesca 1 carta.', on: () => draw('p', 1) },
+  archivista:{ n: 'Archivista Avido', runes: ['avarizia'], t: 'c', cost: 4, res: 1, aza: 4, atk: 5, hp: 5, art: 'monocle', eco: 1, txt: 'Eco: alla giocata pesca 1 carta.' },
   /* --- Nuove: Invidia (controllo e furto) --- */
   ladro:    { n: 'Ladro di Volti', runes: ['invidia'], t: 'c', cost: 3, atk: 3, hp: 4, art: 'thief', txt: 'Evocazione: la creatura nemica più forte diventa Vulnerabile (2 turni).', on: () => { const c = strongest('e')[0]; if (c) setVuln(c.uid, 2); } },
   impostore:{ n: 'Impostore', runes: ['invidia'], t: 'c', cost: 2, atk: 3, hp: 3, glyph: 'egida', art: 'joker', txt: 'Egida: ignora il primo danno.' },
   sicario:  { n: 'Sicario di Volti', runes: ['invidia'], t: 'c', cost: 4, fol: 2, atk: 5, hp: 4, art: 'knife', txt: 'Evocazione: 3 danni alla creatura nemica più forte.', on: () => { const c = strongest('e')[0]; if (c) hit(crf(c), 3, 'Sicario di Volti'); } },
-  scambio:  { n: 'Scambio Maligno', runes: ['invidia'], t: 's', cost: 3, aza: 3, tg: 'enemyCreature', art: 'swap', txt: "Rimanda in mano al nemico una sua creatura e infligge 2 danni al suo eroe.", fx: (s, t) => { bounce(t.uid); hit(EH, 2, 'Scambio Maligno'); } },
-  imitazione:{ n: 'Imitazione', runes: ['invidia'], t: 's', cost: 4, fol: 3, tg: 'enemyCreature', art: 'mirror', txt: 'Evochi una copia di una creatura nemica.', fx: (s, t) => copyFoe(t.uid) },
+  scambio:  { n: 'Scambio Maligno', runes: ['invidia'], t: 's', cost: 3, res: 1, aza: 3, tg: 'enemyCreature', art: 'swap', txt: "Rimanda in mano al nemico una sua creatura e infligge 2 danni al suo eroe.", fx: (s, t) => { bounce(t.uid); hit(EH, 2, 'Scambio Maligno'); } },
+  imitazione:{ n: 'Imitazione', runes: ['invidia'], t: 's', cost: 4, res: 2, fol: 3, tg: 'enemyCreature', art: 'mirror', txt: 'Evochi una copia di una creatura nemica.', fx: (s, t) => copyFoe(t.uid) },
   /* --- Nuove: Lussuria (sciame e cure) --- */
   madre:    { n: 'Madre Covatrice', runes: ['lussuria'], t: 'c', cost: 3, atk: 2, hp: 5, art: 'web', txt: 'Evocazione: evoca un Cucciolo Nero 1/1.', on: () => summon('p', 'cucciolo') },
-  fioritura:{ n: 'Fioritura', runes: ['lussuria'], t: 's', cost: 3, art: 'bloom', txt: 'Le tue creature guariscono e ottengono +1 ATK permanente. Curi 2 PV.', fx: () => { mine().forEach(c => { c.dmg = 0; c.buff = (c.buff || 0) + 1; }); heal(2, 'Fioritura'); } },
+  fioritura:{ n: 'Fioritura', runes: ['lussuria'], t: 's', cost: 3, res: 1, art: 'bloom', txt: 'Le tue creature guariscono e ottengono +1 ATK permanente. Curi 2 PV.', fx: () => { mine().forEach(c => { c.dmg = 0; c.buff = (c.buff || 0) + 1; }); heal(2, 'Fioritura'); } },
   giardiniere:{ n: 'Giardiniere Notturno', runes: ['lussuria'], t: 'c', cost: 3, atk: 3, hp: 4, drain: true, art: 'moon', txt: 'Sanguisuga: cura i tuoi PV pari ai danni che infligge.' },
   /* --- Nuove: Gola (sacrificio e valore) --- */
-  cannibale:{ n: 'Cannibale Affamato', runes: ['gola'], t: 'c', cost: 1, blood: 1, atk: 5, hp: 3, glyph: 'ultimo', art: 'imp', txt: "Ultimo Respiro: alla morte, 2 danni all'eroe nemico." },
+  cannibale:{ n: 'Cannibale Affamato', runes: ['gola'], t: 'c', cost: 1, blood: 1, atk: 5, hp: 3, ur: ['face2'], art: 'imp', txt: "Ultimo Respiro: 2 danni all'eroe nemico." },
   pasto:    { n: 'Pasto Funebre', runes: ['gola'], t: 's', cost: 0, blood: 1, art: 'coffin', txt: 'Pesca 2 carte. +1 Riserva.', fx: () => { draw('p', 2); addRes(1); } },
-  accolito: { n: 'Accolito Sacrificale', runes: ['gola'], t: 'c', cost: 1, atk: 2, hp: 2, art: 'candle', txt: 'Evocazione: +1 Riserva. Perfetto da offrire.', on: () => addRes(1) },
-  idolo:    { n: 'Idolo Affamato', runes: ['gola'], t: 'c', cost: 3, blood: 1, atk: 6, hp: 7, art: 'idol', txt: 'Costa un sacrificio. Enorme.' },
+  accolito: { n: 'Accolito Sacrificale', runes: ['gola'], t: 'c', cost: 1, atk: 2, hp: 2, art: 'candle', txt: 'Evocazione: +1 Riserva.', on: () => addRes(1) },
+  idolo:    { n: 'Idolo Affamato', runes: ['gola'], t: 'c', cost: 3, blood: 1, atk: 6, hp: 7, art: 'idol', txt: '' },
   /* --- Nuove: Accidia (blocco e tempo) --- */
   guardiano:{ n: 'Guardiano Assopito', runes: ['accidia'], t: 'c', cost: 2, atk: 2, hp: 5, glyph: 'egida', art: 'bed', txt: 'Egida: ignora il primo danno.' },
   sonnambulo:{ n: 'Sonnambulo', runes: ['accidia'], t: 'c', cost: 3, atk: 4, hp: 3, kwPar: true, art: 'sleepy', txt: 'Paralisi: paralizza chi colpisce.' },
   letargia: { n: 'Letargia', runes: ['accidia'], t: 's', cost: 1, aza: 2, tg: 'enemyCreature', art: 'fog', txt: 'Paralizza una creatura nemica (1 turno) e la rende Vulnerabile (2 turni).', fx: (s, t) => { setPar(t.uid, 1); setVuln(t.uid, 2); } },
   /* --- Nuove: multi-Runa --- */
-  macellaio:{ n: 'Macellaio Rosso', runes: ['ira', 'gola'], t: 'c', cost: 4, blood: 1, atk: 5, hp: 4, glyph: 'ultimo', art: 'steak', txt: "Ultimo Respiro: alla morte, 2 danni all'eroe nemico." },
+  macellaio:{ n: 'Macellaio Rosso', runes: ['ira', 'gola'], t: 'c', cost: 4, blood: 1, atk: 5, hp: 4, ur: ['sweep2'], art: 'steak', txt: 'Ultimo Respiro: 2 danni a tutte le creature nemiche.' },
   tributo:  { n: "Tributo d'Oro", runes: ['avarizia', 'superbia'], t: 's', cost: 2, fol: 3, aza: 4, art: 'amphora', txt: 'Pesca 2 carte. +2 Mana subito.', fx: () => { draw('p', 2); G.p.mana += 2; } },
-  ninnananna:{ n: 'Ninnananna', runes: ['lussuria', 'accidia'], t: 's', cost: 4, art: 'notes', txt: 'Paralizza tutte le creature nemiche (1 turno) e cura 3 PV.', fx: () => { foes().forEach(c => setPar(c.uid, 1)); heal(3, 'Ninnananna'); } },
+  ninnananna:{ n: 'Ninnananna', runes: ['lussuria', 'accidia'], t: 's', cost: 4, res: 2, art: 'notes', txt: 'Paralizza tutte le creature nemiche (1 turno) e cura 3 PV.', fx: () => { foes().forEach(c => setPar(c.uid, 1)); heal(3, 'Ninnananna'); } },
   /* --- Fusioni: carte multi-Runa (4a scelta del mazzo) --- */
   tiranno:  { n: 'Tiranno Sanguinario', runes: ['ira', 'superbia'], t: 'c', cost: 5, fol: 3, atk: 5, hp: 4, glyph: 'impeto', art: 'dagger', txt: 'Impeto: può attaccare subito.' },
   rogo:     { n: 'Rogo dei Tomi', runes: ['ira', 'avarizia'], t: 's', cost: 3, aza: 4, art: 'flame', txt: "4 danni all'eroe nemico. Pesca 1 carta.", fx: () => { hit(EH, 4, 'Rogo dei Tomi'); draw('p', 1); } },
@@ -982,20 +1028,20 @@ const CARDS = {
   usurpa:   { n: 'Usurpatore', runes: ['superbia', 'invidia'], t: 'c', cost: 3, fol: 3, atk: 4, hp: 4, art: 'masks', txt: 'Evocazione: la creatura nemica più forte diventa Vulnerabile (2 turni).', on: () => { const c = strongest('e')[0]; if (c) setVuln(c.uid, 2); } },
   regina:   { n: "Regina dell'Alveare", runes: ['superbia', 'lussuria'], t: 'c', cost: 4, atk: 3, hp: 4, art: 'bee', txt: 'Evocazione: evoca due Cuccioli Neri 1/1.', on: () => { summon('p', 'cucciolo'); summon('p', 'cucciolo'); } },
   redivora: { n: 'Re Divoratore', runes: ['superbia', 'gola'], t: 'c', cost: 3, blood: 1, fol: 2, atk: 7, hp: 6, glyph: 'egida', art: 'lion', txt: 'Egida: ignora il primo danno. Evocazione: curi 4 PV.', on: () => heal(4, 'Re Divoratore') },
-  trono:    { n: 'Trono Sonnolento', runes: ['superbia', 'accidia'], t: 's', cost: 4, fol: 3, art: 'throne', txt: '+1 ATK permanente a tutte le tue creature. Paralizza tutte le creature nemiche (1 turno).', fx: () => { mine().forEach(c => { c.buff = (c.buff || 0) + 1; }); foes().forEach(c => setPar(c.uid, 1)); } },
-  mercante: { n: 'Mercante di Volti', runes: ['avarizia', 'invidia'], t: 'c', cost: 3, atk: 4, hp: 4, glyph: 'egida', art: 'suitcase', txt: 'Egida. Evocazione: pesca 1 carta. La creatura nemica più forte diventa Vulnerabile (2 turni).', on: () => { draw('p', 1); const c = strongest('e')[0]; if (c) setVuln(c.uid, 2); } },
+  trono:    { n: 'Trono Sonnolento', runes: ['superbia', 'accidia'], t: 's', cost: 4, res: 1, fol: 3, art: 'throne', txt: '+1 ATK permanente a tutte le tue creature. Paralizza tutte le creature nemiche (1 turno).', fx: () => { mine().forEach(c => { c.buff = (c.buff || 0) + 1; }); foes().forEach(c => setPar(c.uid, 1)); } },
+  mercante: { n: 'Mercante di Volti', runes: ['avarizia', 'invidia'], t: 'c', cost: 3, atk: 4, hp: 4, glyph: 'egida', art: 'suitcase', eco: 1, txt: 'Egida. Eco. Evocazione: la creatura nemica più forte diventa Vulnerabile (2 turni).', on: () => { const c = strongest('e')[0]; if (c) setVuln(c.uid, 2); } },
   dono:     { n: 'Dono Fecondo', runes: ['avarizia', 'lussuria'], t: 's', cost: 1, art: 'gift', txt: 'Pesca 1 carta, evoca una Prole Nera 2/2 e un Cucciolo Nero, curi 2 PV.', fx: () => { draw('p', 1); summon('p', 'prolenera'); summon('p', 'cucciolo'); heal(2, 'Dono Fecondo'); } },
-  tesoriere:{ n: 'Tesoriere Famelico', runes: ['avarizia', 'gola'], t: 'c', cost: 3, aza: 3, atk: 4, hp: 4, art: 'pig', txt: 'Evocazione: pesca 1 carta e +1 Riserva.', on: () => { draw('p', 1); addRes(1); } },
+  tesoriere:{ n: 'Tesoriere Famelico', runes: ['avarizia', 'gola'], t: 'c', cost: 3, res: 1, aza: 3, atk: 4, hp: 3, art: 'pig', eco: 1, txt: 'Eco. Evocazione: +1 Riserva.', on: () => { addRes(1); } },
   festino:  { n: 'Festino di Carte', runes: ['avarizia', 'gola'], t: 's', cost: 2, aza: 4, art: 'plate', txt: 'Pesca 2 carte. +1 Riserva.', fx: () => { draw('p', 2); addRes(1); } },
-  archdorm: { n: 'Archivio Dormiente', runes: ['avarizia', 'accidia'], t: 'c', cost: 3, atk: 5, hp: 6, art: 'cabinet', txt: 'Evocazione: pesca 1 carta e paralizza la creatura nemica più forte (1 turno).', on: () => { draw('p', 1); const c = strongest('e')[0]; if (c) setPar(c.uid, 1); } },
+  archdorm: { n: 'Archivio Dormiente', runes: ['avarizia', 'accidia'], t: 'c', cost: 3, atk: 5, hp: 6, art: 'cabinet', eco: 1, txt: 'Eco. Evocazione: paralizza la creatura nemica più forte (1 turno).', on: () => { const c = strongest('e')[0]; if (c) setPar(c.uid, 1); } },
   doppel:   { n: 'Doppelganger Fecondo', runes: ['invidia', 'lussuria'], t: 's', cost: 3, tg: 'enemyCreature', art: 'pair', txt: 'Evochi una copia di una creatura nemica e curi 3 PV.', fx: (s, t) => { copyFoe(t.uid); heal(3, 'Doppelganger'); } },
   ladroaff: { n: 'Ladro Affamato', runes: ['invidia', 'gola'], t: 'c', cost: 2, blood: 1, atk: 4, hp: 3, art: 'rat', txt: 'Evocazione: 3 danni alla creatura nemica più forte.', on: () => { const c = strongest('e')[0]; if (c) hit(crf(c), 3, 'Ladro Affamato'); } },
   sonnoinv: { n: 'Sonno Invidioso', runes: ['invidia', 'accidia'], t: 's', cost: 2, tg: 'enemyCreature', art: 'drowsy', txt: 'Paralizza una creatura nemica (2 turni) e la rende Vulnerabile (2 turni).', fx: (s, t) => { setPar(t.uid, 2); setVuln(t.uid, 2); } },
   madreaff: { n: 'Madre Affamata', runes: ['lussuria', 'gola'], t: 'c', cost: 3, blood: 1, atk: 3, hp: 6, drain: true, art: 'squid', txt: 'Sanguisuga: cura i tuoi PV pari ai danni che infligge.' },
   letargo:  { n: 'Letargo Sazio', runes: ['gola', 'accidia'], t: 's', cost: 1, blood: 1, art: 'bed', txt: 'Pesca 2 carte. Paralizza tutte le creature nemiche (1 turno).', fx: () => { draw('p', 2); foes().forEach(c => setPar(c.uid, 1)); } },
   /* --- Forme (Follia) e gettoni --- */
-  scribaX:  { n: 'Scriba Posseduto', t: 'c', cost: 1, atk: 3, hp: 2, art: 'bust', txt: 'Ha letto la pagina.', hidden: true },
-  reX:      { n: 'Re Senza Volto', runes: ['superbia'], t: 'c', cost: 3, atk: 5, hp: 4, art: 'masks', txt: 'Il Segno Giallo è completo.', hidden: true },
+  scribaX:  { n: 'Scriba Posseduto', t: 'c', cost: 1, atk: 3, hp: 2, art: 'bust', txt: '', hidden: true },
+  reX:      { n: 'Re Senza Volto', runes: ['superbia'], t: 'c', cost: 3, atk: 5, hp: 4, art: 'masks', txt: '', hidden: true },
   cucciolo: { n: 'Cucciolo Nero', t: 'c', cost: 1, atk: 1, hp: 1, art: 'paw', txt: '', hidden: true },
   prolenera:{ n: 'Prole Nera', t: 'c', cost: 2, atk: 2, hp: 2, art: 'paw', txt: '', hidden: true },
   /* --- Nemiche --- */
@@ -1047,7 +1093,8 @@ function madRampage(c) {
   const nm = name(c, 'p'); log(`${nm} (Abisso) esce dal controllo.`, 'm');
   hit(rpick([eHero(), ...foeRefs()]), atk(c, 'p'), nm); if (!G.over) hit({ k: 'h', side: 'p' }, 1, nm);
 }
-function madDefault(d) {
+function madDefault(d) { const r = madDefault0(d); Object.values(r).forEach(m => { m.gen = true; }); return r; }   // gen = soglia generica: non restituisce l'effetto base, che va fuso nel testo
+function madDefault0(d) {
   if (d.t === 'c') return {
     1: { atk: 1, s: '+1 ATK · evoc. +0…2 ATK', t: '+1 ATK. Evocazione: ottiene +0, +1 o +2 ATK permanenti (a caso).', on: (s, c) => { if (c) { const n = rint(0, 2); c.buff = (c.buff || 0) + n; log(`${name(c, 'p')} (Turbamento): +${n} ATK.`, 'm'); } } },
     2: { atk: 2, hp: 1, s: '+2/+1 · dado a inizio turno', t: '+2/+1. A inizio del tuo turno tira un dado: 1–2 niente; 3–4 colpisce un bersaglio nemico a caso (eroe incluso) per metà del suo ATK; 5–6 ottiene +2 ATK permanenti.', turn: madDie },
@@ -1316,8 +1363,8 @@ const GLYPHS = {
   impeto:  { n: 'Impeto', c: true, txt: 'Nessun turno di pausa.' },
   egida:   { n: 'Egida', c: true, txt: 'Ignora il primo danno subito.' },
   paralisi:{ n: 'Paralisi', c: true, txt: 'Paralizza chi colpisce.' },
-  ultimo:  { n: 'Ultimo Respiro', c: true, txt: "Alla morte: 2 danni all'eroe nemico." },
-  eco:     { n: 'Eco', c: false, txt: 'Alla giocata: pesca 1 carta.' },
+  ultimo:  { n: 'Ultimo Respiro', c: true, txt: 'Alla morte: un effetto (varia da carta a carta).' },
+  eco:     { n: 'Eco', c: false, txt: 'Alla giocata: pesca 1 carta (ogni Eco in più, una carta in più).' },
 };
 const INF = { blood: 'Sangue', disc: 'Scarto', res: 'Residuale' };
 const NODES = {
@@ -1458,15 +1505,113 @@ function modded(d, c) {
   if (c.inf === 'res') m.res = (m.res || 0) + 1;
   if (c.inf === 'blood') { m.blood = (m.blood || 0) + 1; m.cost = Math.max(0, m.cost - 2); }
   if (c.inf === 'disc') { m.disc = (m.disc || 0) + 1; m.cost = Math.max(0, m.cost - 1); }
-  if (c.glyph) { m.glyph = c.glyph; if (c.glyph === 'paralisi') m.kwPar = true; }
+  if (c.glyph === 'ultimo' && d.t === 'c' && !(m.ur && m.ur.length)) { m.ur = urDefault(c.id); m.txt = ((m.txt || '') + ' ' + urClause(m.ur)).trim(); }
+  else if (c.glyph === 'ultimo') { /* già ce l'ha */ }
+  if (c.glyph === 'eco') m.eco = (m.eco || 0) + 1;                      // Eco è un contatore (non occupa lo slot del glifo): si somma e sopravvive alle fusioni
+  else if (c.glyph && c.glyph !== 'ultimo') { m.glyph = c.glyph; if (c.glyph === 'paralisi') m.kwPar = true; }
   if (c.st) { m.cost += 1; m.st = c.st; }          // Macchiata: +1 Mana
   const g = c.gr;
   if (g === 'carne' && d.t === 'c') { m.atk += 2; m.hp += 2; m.fol = (m.fol || 0) + 2; }
   else if (g === 'ali') m.glyph = 'impeto'; else if (g === 'cera') m.glyph = 'egida'; else if (g === 'zanna') m.drain = true;
   else if (g === 'lingua') m.twice = true; else if (g === 'osso') m.cost = Math.max(0, m.cost - 1);
-  else if (g === 'occhio') { m.glyph = 'eco'; m.aza = (m.aza || 0) + 3; }
+  else if (g === 'occhio') { m.eco = (m.eco || 0) + 1; m.aza = (m.aza || 0) + 3; }
   return m;
 }
+/* ---- Testo delle carte folli: fusione (base + soglia) e minimizzazione ----
+   Il testo effettivo di una carta in stato folle = testo base + modifica della soglia. Per le soglie «generiche» (che modificano
+   soltanto come si comporta l'effetto) il testo base è indispensabile, altrimenti non si capisce cosa faccia la carta.
+   fuseMadText(parti): 1) toglie le frasi duplicate; 2) applica abbreviazioni a livelli crescenti (L1 sicure → L2 notazione del gioco
+   «FOL/AZA/al volto» → L3 compatte) e si ferma al primo livello che entra nel budget di caratteri; il testo non abbreviato resta
+   disponibile in `txtFull` (pannello hover della carta). Le abbreviazioni non cambiano mai i numeri. */
+const MAD_TXT_BUDGET = 104;
+/* ---- Parole-chiave nel testo: sulla carta solo il NOME (in grassetto), la spiegazione sta nella legenda ---- */
+const KW_SHORT = [
+  [/Impeto: può attaccare subito\.?/g, 'Impeto.'], [/Egida: ignora il primo danno\.?/g, 'Egida.'], [/Paralisi: paralizza chi colpisce\.?/g, 'Paralisi.'],
+  [/Sanguisuga: cura i tuoi PV pari ai danni (?:che infligge|inflitti)\.?/g, 'Sanguisuga.'], [/Doppio attacco: colpisce due volte per turno\.?/g, 'Doppio attacco.'],
+  [/Eco: alla giocata pesca 1 carta\.?/g, 'Eco.'], [/Eco: alla giocata pesca (\d) carte\.?/g, 'Eco ×$1.'], 
+  [/Ottiene (Impeto|Egida|Paralisi)\./g, 'Ottiene $1.'],
+  [/A inizio (?:del tuo )?turno tira (?:un dado|il dado del Delirio)[^.]*\./g, 'Dado Folle.'],
+  [/A inizio (?:del tuo )?turno colpisce da sol[ao][^.]*\./g, 'Furia Cieca.'],
+  [/(?:Il bersaglio è scelto a caso tra quelli validi\. )?L'effetto si ripete una seconda volta con il 50% di probabilità\./g, 'Bersaglio a caso. Ripetizione 50%.'],
+  [/(Bersaglio a caso\. )?L'effetto si ripete sempre due volte \(nuovo bersaglio a ogni ripetizione\)\./g, 'Bersaglio a caso. Ripetizione ×2.'],
+  [/(Bersaglio a caso\. )?L'effetto si ripete 2 o 3 volte \(a caso\)\./g, 'Bersaglio a caso. Ripetizione ×2–3.'],
+];
+/** Testo di carta in forma compatta: le parole-chiave restano solo come nome. */
+const kwTxt = t => madClean(KW_SHORT.reduce((a, [re, to]) => a.replace(re, to), t || ''));
+const KW_BOLD = /\b(Evocazione|Evoc\.|Portale|Impeto|Egida|Paralisi|Sanguisuga|Doppio attacco|Eco|Ultimo Respiro|Vulnerabile|Provocazione|Residuale|Ripetizione|Dado Folle|Furia Cieca)(?![\w])/g;
+const boldKw = t => t.replace(KW_BOLD, '<b class="kw">$1</b>');
+/** Chiavi del glossario delle parole-chiave che compaiono su una carta (da proprietà e da testo). */
+function kwLegendKeys(d) {
+  const t = kwTxt(d.txt || ''), k = kwKeys(d, null, null), has = (re, key) => { if (re.test(t) && !k.includes(key)) k.push(key); };
+  has(/\bEvoc(?:azione|\.)/, 'evoc'); has(/\bPortale\b/, 'portale'); has(/\bImpeto\b/, 'impeto'); has(/\bEgida\b/, 'egida'); has(/\bParalisi\b/, 'paralisi');
+  has(/\bSanguisuga\b/, 'sanguisuga'); has(/\bDoppio attacco\b/, 'twice'); has(/\bEco\b/, 'eco'); has(/\bUltimo Respiro\b/, 'ultimo');
+  has(/\bVulnerabil/, 'vuln'); has(/\bProvocazione\b/, 'prov'); has(/\bRipetizione\b/, 'rip'); has(/\bDado Folle\b/, 'dadof'); has(/\bFuria Cieca\b/, 'furia');
+  if (d.t === 'p' && !k.includes('portale')) k.push('portale');
+  return k.filter(x => GL[x] && GL[x].cat === 'kw');
+}
+/** Legenda delle parole-chiave di una carta (icona, nome in grassetto, spiegazione). */
+const kwLegend = (d, cls = '') => { const ks = kwLegendKeys(d); return ks.length ? `<div class="kwleg ${cls}">${ks.map(x => `<p data-gl="${x}"><span class="kwi">${GL[x].ic}</span><span><b>${GL[x].n}</b>${cls === 'min' ? '' : `<i class="kwt">: ${GL[x].t}</i>`}</span></p>`).join('')}</div>` : ''; };
+const MAD_SHORT = [
+  [ // L1 — sicure: parole-chiave già mostrate dalle icone, formule ripetute
+    [/Impeto: può attaccare subito\./g, 'Impeto.'], [/Egida: ignora il primo danno\./g, 'Egida.'], [/Paralisi: paralizza chi colpisce\./g, 'Paralisi.'],
+    [/Sanguisuga: cura i tuoi PV pari ai danni che infligge\./g, 'Sanguisuga.'], [/Doppio attacco: colpisce due volte per turno\./g, 'Doppio attacco.'],
+    [/Eco: alla giocata pesca 1 carta\./g, 'Eco: pesca 1.'], [/Ultimo Respiro: 2 danni all'eroe nemico\./g, 'Ultimo Respiro: 2 al volto.'],
+    [/Evocazione:/g, 'Evoc.:'], [/\bpermanent[ei]\b/g, 'perm.'], [/inizio del tuo turno/g, 'inizio turno'], [/con tutto il suo ATK/g, "con tutto l'ATK"],
+    [/un bersaglio nemico a caso/g, 'un nemico a caso'], [/\bscelt([ao]) a caso\b/g, 'a caso'], [/ \(eroe incluso\)/g, ' (eroe incl.)'],
+    [/Il bersaglio è a caso tra quelli validi\. /g, ''],
+  ],
+  [ // L2 — notazione già usata nel gioco
+    [/tira il dado del Delirio \(1–2 niente; 3–4 colpisce a caso per metà ATK; 5–6 \+2 ATK\)/g, 'dado 1–2 niente · 3–4 ½ ATK a caso · 5–6 +2 ATK perm.'],
+    [/L'effetto si ripete una seconda volta con il 50% di probabilità\./g, '50%: si ripete.'], [/L'effetto si ripete sempre due volte \(nuovo bersaglio a ogni ripetizione\)\./g, 'Si ripete 2 volte (nuovi bersagli).'],
+    [/L'effetto si ripete 2 o 3 volte \(a caso\)\./g, 'Si ripete 2–3 volte.'], [/ottiene \+0, \+1 o \+2 ATK perm\. \(a caso\)/g, '+0–2 ATK perm.'],
+    [/tira un dado: 1–2 niente; 3–4 colpisce un nemico a caso \(eroe incl\.\) per metà del suo ATK; 5–6 ottiene \+2 ATK perm\./g, 'dado 1–2 niente · 3–4 colpisce a caso (½ ATK) · 5–6 +2 ATK perm.'],
+    [/Follia \+(\d)/g, 'FOL +$1'], [/Follia −(\d)/g, 'FOL −$1'], [/Aza \+(\d)/g, 'AZA +$1'], [/Aza −(\d)/g, 'AZA −$1'],
+    [/ danni all'eroe nemico/g, ' al volto'], [/ danno all'eroe nemico/g, ' al volto'], [/ danni al suo eroe/g, ' al volto'],
+    [/tu subisci (\d+) dann[io]/g, 'tu subisci $1'], [/ \(tirati separatamente\)/g, ''], [/ \(a caso\)/g, ''],
+  ],
+  [ // L3 — compatte (ordine: prima le più lunghe)
+    [/\((\d) turni?\)/g, '($1t)'], [/ per (\d) turni?/g, ' $1t'], [/\b([Pp])esca (\d) cart[ae]\b/g, '$1esca $2'],
+    [/ ed /g, ' + '],
+    [/Infligge a un bersaglio nemico (\d+) danni più una per ogni carta nella tua mano/g, '$1 danni +1 per carta in mano'], [/nella tua mano/g, 'in mano'],
+    [/tutte le creature nemiche/g, 'tutti i nemici'], [/ogni creatura nemica/g, 'ogni nemico'], [/\b(?:una|la) creatura nemica/g, 'un nemico'], [/creature nemiche/g, 'nemici'], [/un bersaglio nemico/g, 'un nemico'],
+    [/\ba tutte le tue creature/g, 'alle tue creature'], [/tutte le tue creature/g, 'le tue creature'], [/\bpermanent[ei]\b/g, 'perm.'], [/ \+(\d) Mana subito/g, ' +$1 Mana'], [/ subito\b/g, ''],
+    [/colpisce da sol([ao]) un nemico a caso(?: \(eroe incl\.\))? con tutto l'ATK[,;] ?(?:e )?tu subisci (\d+)\.?/g, "attacca da sol$1 a caso (tutto l'ATK); tu subisci $2."],
+    [/A inizio turno /g, 'Inizio turno: '], [/\balla creatura nemica più forte/g, 'al nemico più forte'], [/(^|[^a-z])([Ll]a|una) creatura nemica più forte/g, '$1il nemico più forte'], [/una creatura nemica/g, 'un nemico'],
+    [/Bersaglio a caso\. Si ripete 2 volte \(nuovi bersagli\)\./g, 'Bersaglio a caso, ×2.'], [/Bersaglio a caso\. Si ripete 2–3 volte\./g, 'Bersaglio a caso, ×2–3.'], [/50%: si ripete\./g, 'Bersaglio a caso, 50% ×2.'],
+  ],
+  [ // L4 — telegrafico (ultima risorsa, per le fusioni più lunghe)
+    [/Bersaglio a caso\. /g, 'A caso: '], [/Paralizza tutti i nemici/g, 'Paralizza tutti'], [/Rimanda in mano al nemico una sua creatura a caso e infligge/g, 'Rimanda 1 nemico e infligge'],
+    [/Cura da (\d+) a (\d+) PV/g, 'Cura $1–$2'], [/\b[Cc]ur[ai] (\d+) PV/g, 'Cura $1'], [/, curi (\d+) PV/g, ', cura $1'], [/Riserva al massimo/g, 'Riserva max'], [/ e (\d+) al volto/g, ' +$1 al volto'],
+    [/evoca una Prole Nera 2\/2 e un Cucciolo Nero/g, 'evoca Prole 2/2 + Cucciolo'], [/\(1t\)/g, '1t'], [/ \.\s/g, '. '],
+  ],
+];
+/** Applica cumulativamente i livelli di abbreviazione 1..lv a un testo già compatto. */
+const abbrTxt = (t, lv) => { for (let L = 0; L < Math.min(lv, MAD_SHORT.length); L++) t = madClean(MAD_SHORT[L].reduce((a, [re, to]) => a.replace(re, to), t)); return t; };
+const madClean = t => t.replace(/\s+([.,;:])/g, '$1').replace(/\.{2,}/g, '.').replace(/\s{2,}/g, ' ').trim();
+/** Frasi (separate da «. ») che compaiono più volte, o che sono contenute in un'altra: si tiene la prima/più lunga. */
+function madDedupe(parts) {
+  const sents = parts.filter(Boolean).flatMap(p => p.replace(/\.\s+/g, '.\u0001').split('\u0001')).map(x => x.trim()).filter(Boolean), keep = [];
+  for (const x of sents) { const n = x.toLowerCase(); if (!keep.some(y => y.toLowerCase().includes(n))) { for (let i = keep.length - 1; i >= 0; i--) if (n.includes(keep[i].toLowerCase())) keep.splice(i, 1); keep.push(x); } }
+  return keep;
+}
+/** Comprime un testo (parole-chiave ridotte al nome, duplicati tolti, abbreviazioni a livelli) fino a stare nel budget di caratteri. */
+function shrinkTxt(txt, budget = MAD_TXT_BUDGET) {
+  let t = madClean(madDedupe([kwTxt(txt)]).join(' '));
+  for (let L = 0; L < MAD_SHORT.length && t.length > budget; L++) t = madClean(MAD_SHORT[L].reduce((acc, [re, to]) => acc.replace(re, to), t));
+  return t;
+}
+/** Fonde le parti (testo base, modifica di soglia…) e le minimizza fino a stare nel budget. Ritorna { text, full, lvl }. */
+function fuseMadText(base, mod, budget = MAD_TXT_BUDGET) {
+  const mark = '🌀 ', join = (x, y) => (x ? x + ' ' : '') + mark + y;
+  const b = madDedupe([kwTxt(base)]).join(' '), m = madDedupe([kwTxt(mod)]).join(' '), full = madClean(m ? join(b, m) : b);   // full: parole-chiave ridotte al nome (la legenda le spiega), niente abbreviazioni
+  let t = madClean(m ? join(b, m) : b), lvl = 0;
+  for (let L = 0; L < MAD_SHORT.length; L++) {
+    if (madClean(t).length - (mark.length - 1) <= budget) break;
+    lvl = L + 1; t = MAD_SHORT[L].reduce((acc, [re, to]) => acc.replace(re, to), t);
+  }
+  return { text: madClean(t), full, lvl };
+}
+
 /** Applica a d lo stato folle m (livello lv): trasformazione, statistiche, parole-chiave, effetti. */
 function applyMx(d, m, lv) {
   const b = m.into ? CARDS[m.into] : d, o = { ...b, mxl: lv, mxo: m, mx: d.mx, runes: d.runes };
@@ -1477,7 +1622,9 @@ function applyMx(d, m, lv) {
   if (m.fx) o.fx = m.fx;
   if (m.on) { const f = m.rep ? null : b.on; o.on = f ? (s, c) => { f(s, c); m.on(s, c); } : m.on; }
   if (m.turn) o.turn = m.turn;
-  if (m.into) o.txt = `${b.txt ? b.txt + ' ' : ''}🌀 ${m.t}`; else o.txt = d.t === 's' ? `🌀 ${m.t}` : `${d.txt ? d.txt + ' ' : ''}🌀 ${m.t}`;
+  // testo: creature/portali = base + modifica; incantesimi = solo la soglia, salvo soglia generica (che non restituisce l'effetto) → anche la base
+  const baseTxt = m.into ? b.txt : (d.t !== 's' || m.gen) ? d.txt : '', ft = fuseMadText(baseTxt, m.t);
+  o.txt = ft.text; o.txtFull = ft.full;
   return o;
 }
 /** Definizione effettiva a una data Follia (default: quella attuale): stato folle (solo giocatore), poi potenziamenti/incisioni/mutazioni. */
@@ -1545,12 +1692,13 @@ function draw(side, n, turn = false) {
     if (!s.deck.length) {
       if (!turn) break;                                     // pescata da carta a mazzo vuoto: non fa nulla
       s.fat++; log(`Fatica! ${side === 'p' ? 'Il tuo mazzo è vuoto' : `Il mazzo di ${s.name} è vuoto`}.`, 'm');
+      banter(side === 'p' ? 'fat' : 'fatE', ghostCard('fat', { side, n: s.fat, who: side === 'p' ? 'Tu' : s.name }));
       hit({ k: 'h', side }, s.fat, 'Fatica');
       if (side === 'p' && !G.over) addFol(1, 'Fatica');                       // Fatica: danno crescente + 1 Follia (si azzera a fine scontro)
       continue;
     }
     const c = s.deck.pop();
-    if (s.hand.length >= MAX_HAND) { s.discard.push(c); if (side === 'p') log(`Mano piena: ${name(c)} bruciata.`, 'x'); }
+    if (s.hand.length >= MAX_HAND) { s.discard.push(c); if (side === 'p') { log(`Mano piena: ${name(c)} bruciata.`, 'x'); banter('burn', ghostCard('burn', { c })); } }
     else s.hand.push(c);
   }
 }
@@ -1626,12 +1774,12 @@ const necroArt = () => `<div class="necroart">${ART_ICONS.eye ? `<svg class="ico
 const spkPor = w => w === 'eroe' ? portraitHtml('eroe', 'bust') : w === 'narr' ? necroArt() : cultSVG(w, true);
 
 const ENEMY_LINES = {
-  cultista:     { start: ['Il Professore ha un\'anima che sa di inchiostro fresco.', 'Non si esce dal capitolo.', 'La Pagina ti vuole. Noi ti accompagniamo.'], turn: ['Un passo… poi un altro…', 'Il rosso è il colore del margine.', 'Ti ho già letto, Professore.'], hurt: ['Il sangue… è inchiostro?', 'Il Libro non si ferma!'], lose: ['Il capitolo… ricomincerà…', 'Un altro mi seguirà.'] },
-  copista:      { start: ['Copio tutto. Anche la tua morte.', 'Non vedo, ma ricordo ogni refuso.', 'Una copia di te sarebbe più docile.'], turn: ['Scrivo, riscrivo, cancello.', 'Il pennino ha fame.'], hurt: ['Il mio inchiostro! Sprecato!', 'Chi sporca la mia pagina?'], lose: ['Errata corrige…', 'Cancellato. Che ironia.'] },
-  rilegatore:   { start: ['(le cuciture si tendono con un lamento)', '…', '(chiude un tomo con un tonfo)'], turn: ['(stringe un filo)', '(un sussurro di colla)'], hurt: ['(le pagine tremano)', '(un filo si spezza)'], lose: ['(il dorso si apre)', '…'] },
-  pagina:       { start: ['Eccoti. L\'unico lettore che non ha mai smesso di leggere.', 'Scrivimi, Professore. O lascia che ti cancelli.', 'Sono la pagina che nessuno ha osato finire.'], turn: ['Ogni parola che dici è già scritta.', 'Il bianco non perdona.', 'Qui il margine sei tu.'], hurt: ['Il rosso! Stai macchiando il bianco!', 'No! Non si corregge il Libro!'], lose: ['Finalmente… un finale.', 'Scritta. Alla fine… scritta.'] },
-  cacciatore:   { start: ['Un refuso! Trovato!', 'Non scappi da chi ti sottolinea.', 'Rosso, rosso, rosso!'], turn: ['Un tratto di penna e sei fuori.', 'Ti correggo io.'], hurt: ['Mi hai tolto una lettera!', 'Ahi! Il mio refuso!'], lose: ['Corretto… io.', 'Errore di battitura…'] },
-  sacerdotessa: { start: ['Dormi, Professore. Il Libro ti canta.', 'Una candela per ogni pagina perduta.', 'Hypnos mi ha insegnato la pazienza.'], turn: ['Chiudi gli occhi. Solo un istante.', 'La cera non si spezza.'], hurt: ['La fiamma vacilla!', 'Non spegnere la mia luce!'], lose: ['La candela… si spegne…', 'Dormi tu, adesso.'] },
+  cultista:     { start: ['Il Professore ha un\'anima che sa di inchiostro fresco.', 'Non si esce dal capitolo.', 'La Pagina ti vuole. Noi ti accompagniamo.'], turn: ['Un passo… poi un altro…', 'Il rosso è il colore del margine.', 'Ti ho già letto, Professore.'], hurt: ['Il sangue… è inchiostro?', 'Il Libro non si ferma!'], lose: ['Il capitolo… ricomincerà…', 'Un altro mi seguirà.'] , burn: ['Il Libro accetta ogni pagina. Anche quelle che bruci.', 'Un\'offerta! Il Professore è generoso.'], fat: ['Senti? Le pagine finiscono. Poi tocca a te.', 'Il rosso ti sta bene, Professore.'], fatE: ['Il mio mazzo… ma il culto è eterno!', 'Un\'altra pagina… non ce n\'è più!'] },
+  copista:      { start: ['Copio tutto. Anche la tua morte.', 'Non vedo, ma ricordo ogni refuso.', 'Una copia di te sarebbe più docile.'], turn: ['Scrivo, riscrivo, cancello.', 'Il pennino ha fame.'], hurt: ['Il mio inchiostro! Sprecato!', 'Chi sporca la mia pagina?'], lose: ['Errata corrige…', 'Cancellato. Che ironia.'] , burn: ['Cancellata! Almeno non devo copiarla.', 'Buttare una pagina… sacrilegio!'], fat: ['Copio il tuo dolore: è il mio inchiostro preferito.', 'Non hai più pagine. Peccato, le avrei ricopiate.'], fatE: ['Nessuna pagina da copiare! Il pennino piange.', 'Ho finito la carta!'] },
+  rilegatore:   { start: ['(le cuciture si tendono con un lamento)', '…', '(chiude un tomo con un tonfo)'], turn: ['(stringe un filo)', '(un sussurro di colla)'], hurt: ['(le pagine tremano)', '(un filo si spezza)'], lose: ['(il dorso si apre)', '…'] , burn: ['(un filo si spezza con un sospiro)', '(guarda le ceneri con disapprovazione)'], fat: ['(stringe un nodo, lentamente)', '(la colla gocciola, soddisfatta)'], fatE: ['(il dorso scricchiola)', '(un tomo vuoto cade a terra)'] },
+  pagina:       { start: ['Eccoti. L\'unico lettore che non ha mai smesso di leggere.', 'Scrivimi, Professore. O lascia che ti cancelli.', 'Sono la pagina che nessuno ha osato finire.'], turn: ['Ogni parola che dici è già scritta.', 'Il bianco non perdona.', 'Qui il margine sei tu.'], hurt: ['Il rosso! Stai macchiando il bianco!', 'No! Non si corregge il Libro!'], lose: ['Finalmente… un finale.', 'Scritta. Alla fine… scritta.'] , burn: ['Il bianco ha fame: ti ringrazio per l\'offerta.', 'Anche il fuoco scrive. Poco, ma scrive.'], fat: ['Il bianco non perdona. Ti prende ciò che resta.', 'Nessuna pagina davanti a te: solo me.'], fatE: ['Io non finisco. Io mi riscrivo.', 'Un vuoto che si riempie di nulla. Che comodo.'] },
+  cacciatore:   { start: ['Un refuso! Trovato!', 'Non scappi da chi ti sottolinea.', 'Rosso, rosso, rosso!'], turn: ['Un tratto di penna e sei fuori.', 'Ti correggo io.'], hurt: ['Mi hai tolto una lettera!', 'Ahi! Il mio refuso!'], lose: ['Corretto… io.', 'Errore di battitura…'] , burn: ['Refuso! Bruciato! Che spreco.', 'Un\'altra carta cancellata, la sottolineo io.'], fat: ['Sottolineato in rosso, Professore!', 'Un errore di mazzo: rosso, rosso, rosso!'], fatE: ['Mi hai tolto l\'ultima riga!', 'Ahi! Niente più refusi da cacciare!'] },
+  sacerdotessa: { start: ['Dormi, Professore. Il Libro ti canta.', 'Una candela per ogni pagina perduta.', 'Hypnos mi ha insegnato la pazienza.'], turn: ['Chiudi gli occhi. Solo un istante.', 'La cera non si spezza.'], hurt: ['La fiamma vacilla!', 'Non spegnere la mia luce!'], lose: ['La candela… si spegne…', 'Dormi tu, adesso.'] , burn: ['La cera si consuma, come le tue carte.', 'Una fiamma in più. Grazie.'], fat: ['Dormi, Professore. Il mazzo si è già addormentato.', 'Le candele si spengono, una a una.'], fatE: ['La mia ultima candela…', 'Il mazzo dorme. Anche io, presto.'] },
 };
 const LINES = {
   hero: {
@@ -1639,13 +1787,19 @@ const LINES = {
     madCard: ['Questa pagina non dovrebbe muoversi così…', 'Un po\' di caos è buona ricerca!', 'Che decida il caso. Ha ottimi gusti.', 'Non l\'ho scelto io. Lo ha scelto il Libro.'],
     mad: [['Le righe… ondeggiano.', 'Un lieve ronzio nelle tempie. Interessante.'], ['La mia mano scrive da sola, ormai.', 'Le pagine ridono. Rido anch\'io.'], ['IO SONO L\'INCHIOSTRO!', 'Oltre il margine c\'è una porta, e mi sta aprendo.']],
     low: ['Ahia. Questa la segno a margine.', 'Ho ancora qualche nota a piè di pagina…', 'Non è ancora l\'ultimo capitolo.'],
+    burn: ['Sette pagine in mano e un ottavo capitolo che brucia. Colpa mia.', 'L\'archivio è pieno: quella pagina non ha trovato scaffale.', 'Sacrificata alla fiamma. Era una buona citazione.', 'Regola numero uno: non tenere troppe tesi in mano.'],
+    fat: ['Il mazzo è vuoto. Dovevo citare meno fonti.', 'Ahi. Quando l\'inchiostro finisce, si paga col sangue.', 'Niente più pagine da leggere: restano solo le mie.', 'Bibliografia esaurita. Che figura.'],
+    fatE: ['Bibliografia esaurita anche per te, vedo.', 'Un mazzo vuoto è una tesi senza fonti.', 'Succede ai migliori. Non a me, ovviamente.'],
     win: ['Annotazione: avversario confutato.', 'Peer review superata. Con lode.', 'Prossimo capitolo!', 'Tesi sostenuta. Avanti il prossimo relatore.'],
   },
   intro: [
     { w: 'narr', t: 'Il Castello degli Scrivani non ha porte. Ha soltanto pagine, e ogni pagina ha un appetito.' },
     { w: 'eroe', t: 'Un labirinto d\'inchiostro, un Necronomicon in prestito e nemmeno un ascensore. Perfetto.' },
     { w: 'eroe', t: 'Tre Rune, un mazzo di pergamene e una tesi da discutere. Che il Comitato mi sia lieve.' },
-    { w: 'cultista', t: 'Professore… la Pagina Bianca ti attende. Noi ti seguiamo. Sempre un passo dietro.' },
+    { w: 'cultista', t: 'Professore… sotto il Castello dorme Azathoth, il Dio Cieco. Sta per risvegliarsi, e noi siamo qui per aiutarlo.' },
+    { w: 'cultista', t: 'Ogni carta potente è un colpo di tamburo nel suo sonno. Chiamiamo Aza ciò che manca al risveglio: a 100, apre gli occhi.' },
+    { w: 'eroe', t: 'Quindi più barare con il potere, più si avvicina la sveglia. Una scadenza. Finalmente qualcosa che capisco.' },
+    { w: 'cultista', t: 'La Pagina Bianca ti attende. Noi ti seguiamo. Sempre un passo dietro.' },
     { w: 'eroe', t: '(sistemandosi gli occhiali) Un passo dietro è la distanza giusta per leggere. Andiamo.' },
   ],
   boss: [
@@ -1654,6 +1808,69 @@ const LINES = {
     { w: 'pagina', t: 'Scrivimi, Professore. O lascia che ti cancelli.' },
     { w: 'eroe', t: 'Preferisco la revisione. Cominciamo.' },
   ],
+  /* Un dialogo per ogni finale (chiave = nome del finale, come in endingsEval/endingName): Professore e Pagina Bianca. */
+  endings: {
+    'Pagina Lucida': [
+      { w: 'pagina', t: 'Nessuna crepa. Nessun refuso. Come fai a restare così… limpido?' },
+      { w: 'eroe', t: 'Ho riletto ogni riga prima di scriverla. Una vecchia abitudine da relatore.' },
+      { w: 'pagina', t: 'Una mente senza macchie non lascia nulla da cancellare. Sono rimasta bianca per niente.' },
+      { w: 'eroe', t: 'Non per niente. Ora hai un margine pulito da cui ricominciare. Scegli bene la prima parola.' },
+    ],
+    'Pagina Folle': [
+      { w: 'pagina', t: 'Hai le mani nere fino ai gomiti. Quante voci ti sono rimaste in testa?' },
+      { w: 'eroe', t: 'Tutte. Parlano insieme, ma a turno mi fanno anche i complimenti.' },
+      { w: 'pagina', t: 'Eri più leggibile da sano. Adesso sei un unico, magnifico refuso.' },
+      { w: 'eroe', t: '(ride, con le lenti storte) Il Comitato lo chiamerà «metodo originale». Io lo chiamo Tuesday.' },
+    ],
+    'Pagina Divorata': [
+      { w: 'pagina', t: 'Senti quel peso? Azathoth si è mosso nel sonno a ogni carta potente. Ormai scrivi anche per lui.' },
+      { w: 'eroe', t: 'Si è quasi svegliato. Mi ha mangiato le pagine migliori, ma ho vinto io, e ne sono rimaste abbastanza.' },
+      { w: 'pagina', t: 'Hai vinto con un dio addormentato sulla spalla. Chi lo porta così a lungo diventa un po\' Libro.' },
+      { w: 'eroe', t: 'Allora il Necronomicon avrà un lettore in più. E un autore che sa dire di no.' },
+    ],
+    'Pagina dei Poteri': [
+      { w: 'pagina', t: 'Le Rune ti hanno cantato fino in fondo. Ogni potere acceso, ogni scarica a segno.' },
+      { w: 'eroe', t: 'Un termometro che bolle è il miglior revisore: non lascia passare niente.' },
+      { w: 'pagina', t: 'Sei stato più strumento che lettore, Professore.' },
+      { w: 'eroe', t: 'Sempre meglio di un lettore che non strumentalizza mai niente. Anche gli dèi leggono con le mani.' },
+    ],
+    'Pagina Fusa': [
+      { w: 'pagina', t: 'Queste carte non hanno una Runa sola. Cuciono dèi diversi nello stesso inchiostro!' },
+      { w: 'eroe', t: 'Bibliografia interdisciplinare. Nessuno dei miei colleghi ci aveva mai pensato.' },
+      { w: 'pagina', t: 'Hai fuso ciò che non doveva toccarsi, e ha retto.' },
+      { w: 'eroe', t: 'Tutto regge, con la colla giusta. Chiedilo al Rilegatore Muto.' },
+    ],
+    'Pagina Scritta': [
+      { w: 'pagina', t: 'Hai riempito il mio bianco. Non ho più spazio… per aver paura.' },
+      { w: 'eroe', t: 'Non ti ho cancellata. Ti ho soltanto data una prima riga.' },
+      { w: 'pagina', t: 'E adesso, Professore? Cosa fa un autore quando ha finito il capitolo?' },
+      { w: 'eroe', t: 'Si siede, si sistema gli occhiali e comincia le note a piè di pagina.' },
+    ],
+    "Pagina Divorata dall'Aza": [
+      { w: 'pagina', t: 'Senti? Non sono io a svegliarlo. Io sono soltanto il tavolo apparecchiato.' },
+      { w: 'eroe', t: 'Ho giocato carte troppo grosse… e Azathoth ha aperto un occhio.' },
+      { w: 'pagina', t: 'Ogni potere ha un prezzo. Azathoth lo riscuote sempre in un\'unica rata: il risveglio.' },
+      { w: 'eroe', t: '(la voce si assottiglia) Allora annotatemi… a margine. Con la matita. Prima che il mondo si cancelli.' },
+    ],
+    'Pagina Strappata dalla Follia': [
+      { w: 'pagina', t: 'Eccola, la riga che si spezza. Hai retto più di tutti gli altri lettori.' },
+      { w: 'eroe', t: 'Le parole… non stanno più ferme. Scappano fuori dal rigo.' },
+      { w: 'pagina', t: 'Non scappano. Ti stanno scrivendo. Lascia andare gli occhiali, Professore.' },
+      { w: 'eroe', t: '(sorride, finalmente leggero) Aspetta… sono io il capitolo, adesso?' },
+    ],
+    'Pagina Fuori Tempo': [
+      { w: 'pagina', t: 'Il tempo è scaduto. Ogni lettore pensa di averne ancora una pagina.' },
+      { w: 'eroe', t: 'Ho riflettuto troppo sull\'ultima mossa. Il cronometro non accetta repliche.' },
+      { w: 'pagina', t: 'Gli scrivani veloci vivono nei margini. I lenti, nei refusi.' },
+      { w: 'eroe', t: 'Un\'ultima richiesta: la prossima volta, una proroga per il relatore.' },
+    ],
+    'Pagina Bianca': [
+      { w: 'pagina', t: 'Finalmente. Lo sapevo che avresti smesso di leggere, prima o poi.' },
+      { w: 'eroe', t: 'Un\'ultima nota… ho dimenticato di citare le fonti…' },
+      { w: 'pagina', t: 'Le fonti sono qui. Tutte bianche. Come te, adesso.' },
+      { w: 'eroe', t: '(le righe sfumano) Chissà… se qualcuno… la riscriverà meglio.' },
+    ],
+  },
   ambush: [
     { w: 'cultista', t: 'Non si esce dal capitolo, Professore.' },
     { w: 'eroe', t: 'Il capitolo è finito. Quello in ritardo sei tu.' },
@@ -1684,7 +1901,7 @@ function dlgShow() {
   const o = $('#overlay'); o.classList.add('on');
   o.innerHTML = `<div class="dlg" data-dlg><div class="dpor l${l.w === 'eroe' ? ' act' : ''}"><div class="dfr">${portraitHtml('eroe', 'bust')}</div></div>
     <div class="dbox"><div class="dname${l.w === 'eroe' ? ' hero' : ''}">${sp.n}</div><p id="dtxt"></p>
-      <div class="dhint"><span>${D.i + 1}/${D.lines.length}</span> Clic o Spazio per continuare · Esc salta</div><button class="dskip" data-dlgskip>Salta ▸▸</button></div>
+      <div class="dhint"><span>${D.i + 1}/${D.lines.length}</span> Clic o Spazio per continuare · Esc salta</div><button class="dskip" data-dlgskip>Salta ▸</button></div>
     <div class="dpor r${l.w !== 'eroe' ? ' act' : ''}"><div class="dfr">${spkPor(ow)}</div></div></div>`;
   const el = $('#dtxt'), txt = l.t; let n = 0; clearInterval(D.typ);
   D.full = txt; el.textContent = ''; D.typ = setInterval(() => { n += 2; el.textContent = txt.slice(0, n); if (n >= txt.length) { clearInterval(D.typ); D.typ = null; } }, 16);
@@ -2010,10 +2227,15 @@ const GL = {
   impeto:    { cat: 'kw', ic: '⚡', n: 'Impeto', t: 'Nessun turno di Pausa: la creatura può attaccare subito.' },
   egida:     { cat: 'kw', ic: '🔰', n: 'Egida', t: "Ignora il primo danno subito. L'icona resta finché l'Egida è attiva." },
   paralisi:  { cat: 'kw', ic: '🕸️', n: 'Paralisi', t: 'Paralizza chi la colpisce: niente Attacco per un turno.' },
-  ultimo:    { cat: 'kw', ic: '☠️', n: 'Ultimo Respiro', t: "Quando muore infligge 2 danni all'eroe nemico." },
-  eco:       { cat: 'kw', ic: '🃏', n: 'Eco', t: 'Alla giocata: pesca 1 carta.' },
+  ultimo:    { cat: 'kw', ic: '☠️', n: 'Ultimo Respiro', t: 'Quando la creatura muore scatta l\'effetto scritto sulla carta (danni, pescata, evocazione, bonus…).' },
+  eco:       { cat: 'kw', ic: '🃏', n: 'Eco', t: 'Alla giocata: pesca 1 carta. Con più Eco (fusioni) si pescano più carte.' },
   sanguisuga:{ cat: 'kw', ic: '🦇', n: 'Sanguisuga', t: 'Cura i tuoi PV pari ai danni che infligge.' },
-  twice:     { cat: 'kw', ic: '<span class="x2">⚔️</span>', n: 'Doppio attacco', t: 'Può attaccare due volte per turno.' },
+  twice:     { cat: 'kw', ic: '⏩', n: 'Doppio attacco', t: 'Può attaccare due volte per turno.' },
+  evoc:      { cat: 'kw', ic: '🪄', n: 'Evocazione', t: 'Effetto che scatta quando la carta entra in campo.' },
+  portale:   { cat: 'kw', ic: '🕳️', n: 'Portale', t: 'Effetto di campo: resta attivo finché non ne scende un altro Portale (uno solo alla volta) e cambia le regole per chi lo ha giocato.' },
+  dadof:     { cat: 'kw', ic: '🎲', n: 'Dado Folle', t: 'A inizio del tuo turno tira un dado: 1–2 niente; 3–4 colpisce un bersaglio nemico a caso (eroe incluso) per metà del suo ATK; 5–6 ottiene +2 ATK permanenti.' },
+  furia:     { cat: 'kw', ic: '🗡️', n: 'Furia Cieca', t: 'A inizio del tuo turno la creatura colpisce da sola un bersaglio nemico a caso (eroe incluso) con tutto il suo ATK, e tu subisci 1 danno.' },
+  rip:       { cat: 'kw', ic: '🔁', n: 'Ripetizione', t: "L'effetto della carta si ripete su bersagli a caso: 50% = si ripete una seconda volta con il 50% di probabilità; ×2 = sempre due volte (nuovo bersaglio a ogni ripetizione); ×2–3 = due o tre volte, a caso." },
   residuale: { cat: 'kw', ic: '♻️', n: 'Residuale X', t: 'Si paga prima con la Riserva (fino a X), poi con il Mana.' },
   sangue:    { cat: 'kw', ic: '🩸', n: 'Costo in Sangue', t: 'Per giocarla devi sacrificare creature tue.' },
   scarto:    { cat: 'kw', ic: '🗑️', n: 'Costo di Scarto', t: 'Per giocarla devi scartare carte dalla mano.' },
@@ -2033,13 +2255,12 @@ const GL = {
   ricercato: { cat: 'ru', ic: '🕵️', n: 'Ricercato (Occhi del Culto)', t: 'Da 0 a 5 occhi. Sale con élite abbattute, ogni 3° scontro e Cultisti respinti; scende alla Sorgente e allo Specchio. Più sei ricercato: più Cultisti ti inseguono (fino a 4), a 3 occhi avanzano di un passo in più, le imboscate sono più dure (e a 5 arriva l\'Inquisitore Cremisi) ma il loro bottino è più ricco, e dopo ogni stanza il Culto può sabotarti: murare un corridoio, rubarti valute, maledire una carta, consumarti con l\'Aza.' },
   labirinto: { cat: 'ru', ic: '🪞', n: 'Labirinto a due facce', t: 'Ogni stanza ha un fronte e un rovescio. Lo Specchio capovolge la mappa, la Leva apre un corridoio o rimescola i muri. Le stanze lontane sono nascoste finché non ti avvicini.' },
   follia:    { cat: 'ru', ic: '🌀', n: 'Follia', t: 'Riduce i PV massimi (100 − Follia) e, alle soglie 50/65/80, rende folli le carte. A 100 perdi la run.' },
-  aza:       { cat: 'ru', ic: '👁️', n: 'Aza', t: 'Sale con carte potenti e effetti nemici. A 100 perdi. Oltre 70: Nebbia sulla mappa e nella fuga.' },
+  aza:       { cat: 'ru', ic: '👁️', n: 'Aza', t: 'Il risveglio di Azathoth: sale con carte potenti e effetti nemici e misura quanto manca al suo risveglio. A 100 si sveglia e perdi. Oltre 70: Nebbia sulla mappa e nella fuga.' },
   mana:      { cat: 'ru', ic: '💧', n: 'Mana', t: '+1 massimo a ogni turno (max 10). Serve a giocare le carte.' },
   riserva:   { cat: 'ru', ic: '🏺', n: 'Riserva', t: 'Il Mana non speso finisce qui (max 5) e paga i costi Residuale.' },
   term:      { cat: 'ru', ic: '🌡️', n: 'Termometro / Potere Runa', t: 'Giocare carte di una Runa carica il suo medaglione. Quando è carico lo usi per il potere (livello in base alla carica).' },
-  riso:      { cat: 'ru', ic: '✨', n: 'Risonanza', t: 'Due carte dello stesso Dio di fila: +1 al termometro, o −1 Mana alla prossima carta se è già pieno.' },
+  riso:      { cat: 'ru', ic: '📳', n: 'Risonanza', t: 'Due carte dello stesso Dio di fila: +1 al termometro, o −1 Mana alla prossima carta se è già pieno.' },
   fatica:    { cat: 'ru', ic: '🥱', n: 'Fatica', t: 'A mazzo vuoto, ogni pescata di turno mancata fa 1, 2, 3… danni e +1 Follia. Non si pesca dagli scarti.' },
-  portale:   { cat: 'ru', ic: '💥', n: 'Portale', t: 'Effetto di campo finché non ne scende un altro: cambia le regole per chi lo ha giocato.' },
   editto:    { cat: 'ru', ic: '📜', n: 'Editto', t: 'Regola attiva sulla run, scelta al Santuario (uno alla volta).' },
   cultisti:  { cat: 'ru', ic: '🕯️', n: 'Cultisti e Imboscata', t: 'Inseguono sulla mappa. Se ti raggiungono: combatti in svantaggio o tenta la fuga (minigioco).' },
   nebbia:    { cat: 'ru', ic: '🌫️', n: 'Nebbia', t: 'Con Aza oltre 70 i nodi lontani della mappa sono nascosti.' },
@@ -2051,6 +2272,11 @@ function kwKeys(d, c, side) {
   if (d.glyph && GL[d.glyph]) k.push(d.glyph); else if (d.kwPar) k.push('paralisi');
   if (d.t === 'c' && d.glyph === 'egida' && c && !c.shield) k.splice(k.indexOf('egida'), 1);       // Egida già consumata
   if (d.drain) k.push('sanguisuga'); if (d.twice) k.push('twice');
+  if (d.ur && d.ur.length && !k.includes('ultimo')) k.push('ultimo');
+  if (d.eco && !k.includes('eco')) k.push('eco');
+  if (d.t === 'c' && /Evocazione:/.test(d.txt || '') && !k.includes('evoc')) k.push('evoc');
+  if (d.t === 'p' && !k.includes('portale')) k.push('portale');
+  if (d.t !== 'c' && /\bEgida\b/.test(d.txt || '') && !k.includes('egida')) k.push('egida');
   if (d.res) k.push('residuale'); if (d.blood) k.push('sangue'); if (d.disc) k.push('scarto');
   if (c) {
     if (c.shield && !k.includes('egida')) k.push('egida');
@@ -2065,7 +2291,7 @@ function showGlossary(key) {
   const g = $('#gloss'); if (!g) return;
   g.innerHTML = `<div class="gpanel"><div class="ghead"><h2>📖 Glossario</h2><input id="gq" type="search" placeholder="Cerca (es. Egida, Follia, Paralizzato)…" autocomplete="off"><button class="gx" data-gx>✕</button></div>
     <div class="gbody">${Object.keys(GL_CATS).map(cat => `<h3>${GL_CATS[cat]}</h3><div class="ggrid">${Object.entries(GL).filter(([, v]) => v.cat === cat).map(([k, v]) =>
-      `<div class="gi" id="gl-${k}" data-q="${(v.n + ' ' + v.t).toLowerCase()}"><span class="gic">${v.ic}</span><div><b>${v.n}</b><p>${v.t}</p></div></div>`).join('')}</div>`).join('')}</div>
+      `<div class="gfi" id="gl-${k}" data-q="${(v.n + ' ' + v.t).toLowerCase()}"><span class="gic">${v.ic}</span><div><b>${v.n}</b><p>${v.t}</p></div></div>`).join('')}</div>`).join('')}</div>
     <div class="gfoot">Passa il mouse sulle icone delle carte per i dettagli, clicca un'icona per aprire qui la sua voce. Tasto G o Esc per chiudere.</div></div>`;
   g.classList.add('on');
   const q = $('#gq'); q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); g.querySelectorAll('.gi').forEach(e => { e.style.display = !v || e.dataset.q.includes(v) ? '' : 'none'; }); g.querySelectorAll('.ggrid').forEach(gr => { const any = [...gr.children].some(e => e.style.display !== 'none'); gr.style.display = any ? '' : 'none'; gr.previousElementSibling.style.display = any ? '' : 'none'; }); });
@@ -2089,6 +2315,49 @@ function juice(kind, n) {
   clearTimeout(juice['t' + cls]); juice['t' + cls] = setTimeout(() => target.classList.remove(cls), 1200);
 }
 
+/** Carta «fantasma» sopra il tavolo: la carta che avresti pescato (e brucia perché la mano è piena) o la carta Fatica (danni da mazzo vuoto). Solo animazione. */
+/** Botta e risposta a fumetti tra il Professore e il cultista di turno dopo una carta bruciata o la Fatica.
+ *  kind: 'burn' | 'fat' (la subisce il Professore: parla prima lui) | 'fatE' (la subisce il nemico: parla prima lui).
+ *  after: ms di attesa (animazione della carta); le battute non si accavallano se arrivano in serie. */
+function banter(kind, after = 0) {
+  if (UI.fast || !G || G.over || typeof document === 'undefined') return;
+  const g0 = G, now = performance.now(); if (now < (UI.banterAt || 0)) return;
+  const cl = ENEMY_LINES[G.e.por] || ENEMY_LINES.cultista, hero = LINES.hero, enemyFirst = kind === 'fatE';
+  const a = enemyFirst ? ['e', cl.fatE] : ['p', hero[kind]], b = enemyFirst ? ['p', hero.fatE] : ['e', cl[kind]];
+  if (!a[1] || !b[1]) return;
+  UI.banterAt = now + after + 5200;
+  setTimeout(() => { if (G === g0 && !G.over) say(a[0], rpick(a[1]), 2500); }, after);
+  setTimeout(() => { if (G === g0 && !G.over) say(b[0], rpick(b[1]), 2700); }, after + 2600);
+}
+function ghostCard(kind, o) {
+  if (UI.fast || typeof document === 'undefined' || !document.body) return 0;
+  const now = performance.now(), wait = Math.max(0, (UI.gnext || 0) - now); UI.gnext = now + wait + 1900;     // più carte di fila: una dopo l'altra
+  setTimeout(() => {
+    const burn = kind === 'burn', z = Math.max(VIEW.z * 1.3, Math.min(2.2, innerHeight * .5 / 188));
+    const el = document.createElement('div'); el.className = 'ghost ' + kind;
+    el.innerHTML = burn
+      ? `${face(eff(o.c), { cls: 'fc', stars: o.c.tier, inf: o.c.inf, glyph: o.c.glyph, st: o.c.st, gr: o.c.gr })}<div class="gburn"></div><div class="glbl">Mano piena (${MAX_HAND}): la carta brucia</div>`
+      : `<div class="gcard fat"><div class="gft">Fatica</div><div class="gfi">${window.artHtml ? window.artHtml('skull') : '☠'}</div><div class="gfn">−${o.n} PV</div><div class="gfs">${o.side === 'p' ? '+1 Follia' : 'mazzo vuoto'}</div></div><div class="glbl">${o.who}: mazzo vuoto</div>`;
+    document.body.appendChild(el);
+    el.querySelectorAll('.gcard > div').forEach(t => {        // ogni riga dentro la carta: riduci il carattere finché ci sta
+      let fs = parseFloat(getComputedStyle(t).fontSize); for (let i = 0; i < 24 && t.scrollWidth > t.clientWidth + 0.5 && fs > 8; i++) { fs -= 1; t.style.fontSize = fs + 'px'; }
+    });
+    const nec = o.side === 'e' ? $('#arena .emana') : $('.necro'), r = nec ? nec.getBoundingClientRect() : null, ar = ($('#arena') || document.body).getBoundingClientRect();
+    const fx = r ? r.left + r.width / 2 : ar.left + ar.width * .85, fy = r ? r.top + r.height / 2 : ar.top + ar.height * .3, cx = ar.left + ar.width / 2, cy = ar.top + ar.height * .46;
+    const T = (x, y, sc, rot = 0) => `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${rot}deg) scale(${sc})`;
+    sfx(burn ? 'fol' : 'big');
+    const A = [{ transform: T(fx, fy, z * .35, -14), opacity: 0 }, { transform: T(cx, cy, z * 1.05, 0), opacity: 1, offset: .22 }, { transform: T(cx, cy, z * 1.1, 0), opacity: 1, offset: .6 }];
+    if (burn) A.push({ transform: T(cx, cy - 6, z * 1.1, 1), opacity: 1, offset: .86, filter: 'sepia(1) saturate(4) hue-rotate(-15deg) brightness(.6)' });
+    A.push(burn ? { transform: T(cx, cy - 26, z * 1.14, 3), opacity: 0, offset: 1, filter: 'sepia(1) saturate(5) hue-rotate(-20deg) brightness(.25) blur(3px)' }
+                : { transform: T(cx, cy, z * 1.0, -3), opacity: 0, offset: 1, filter: 'brightness(2.4) saturate(0)' });
+    const anim = el.animate(A, { duration: 1700, easing: 'ease-in-out', fill: 'forwards' });
+    if (burn) { const b = el.querySelector('.gburn'); b.animate([{ clipPath: 'inset(100% 0 0 0)', opacity: .9 }, { clipPath: 'inset(100% 0 0 0)', opacity: .9, offset: .5 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: .86 }, { clipPath: 'inset(0 0 0 0)', opacity: 0 }], { duration: 1700, fill: 'forwards' }); setTimeout(() => sfx('kill'), 1000); }
+    else setTimeout(() => juice('flash'), 1000);
+    anim.onfinish = () => el.remove(); setTimeout(() => el.remove(), 2600);
+  }, wait);
+  return wait + 1700;
+}
+
 /* ---- Danni, cure, Follia/Aza ---- */
 function hit(ref, n, src) {
   if (G.over) return;
@@ -2106,13 +2375,29 @@ function hit(ref, n, src) {
   }
   checkEnd();
 }
+/** Ultimo Respiro: effetti «quando muore». val = valore stimato (per il bilanciamento), d = descrizione nel testo della carta. */
+const URES = {
+  face2:   { d: "2 danni all'eroe nemico", fx: sd => hit({ k: 'h', side: foe(sd) }, 2, 'Ultimo Respiro') },
+  sweep1:  { d: '1 danno a tutte le creature nemiche', fx: sd => [...S(foe(sd)).board].forEach(c => hit({ k: 'c', uid: c.uid }, 1, 'Ultimo Respiro')) },
+  sweep2:  { d: '2 danni a tutte le creature nemiche', fx: sd => [...S(foe(sd)).board].forEach(c => hit({ k: 'c', uid: c.uid }, 2, 'Ultimo Respiro')) },
+  draw1:   { d: 'pesca 1 carta', fx: sd => draw(sd, 1) },
+  strong3: { d: '3 danni alla creatura nemica più forte', fx: sd => { const c = strongest(foe(sd))[0]; if (c) hit({ k: 'c', uid: c.uid }, 3, 'Ultimo Respiro'); } },
+  buff1:   { d: '+1 ATK permanente a una tua creatura', fx: sd => { const b = S(sd).board; if (b.length) { const c = rpick(b); c.buff = (c.buff || 0) + 1; log(`${name(c, sd)} +1 ATK (Ultimo Respiro).`, sd); } } },
+  whelp:   { d: 'evoca un Cucciolo Nero 1/1', fx: sd => summon(sd, 'cucciolo') },
+  heal4:   { d: 'curi 4 PV', fx: sd => { if (sd === 'p') heal(4, 'Ultimo Respiro'); else hit({ k: 'h', side: 'p' }, 2, 'Ultimo Respiro'); } },
+};
+const URE_ORDER = ['face2', 'sweep1', 'sweep2', 'draw1', 'strong3', 'buff1', 'whelp', 'heal4'];
+/** Effetto dell'Ultimo Respiro inciso su una carta senza: varia da carta a carta (in base al suo id). */
+const urDefault = id => [URE_ORDER[[...id].reduce((a, ch) => a + ch.charCodeAt(0), 0) % URE_ORDER.length]];
+const urClause = list => list && list.length ? `Ultimo Respiro: ${list.map(k => URES[k].d).join(' e ')}.` : '';
+const stripUr = t => (t || '').replace(/Ultimo Respiro:[^.]*\.\s*/g, '').trim();
 function kill(f, how) {
   if (!f) return; sfx('kill');
   const s = S(f.side);
   s.board = s.board.filter(c => c !== f.inst);
   if (!CARDS[f.inst.id].hidden || f.side === 'e') { Object.assign(f.inst, { dmg: 0, posture: 'rest', par: 0, vuln: 0, buff: 0 }); s.discard.push(f.inst); }
   log(`${name(f.inst, f.side)} ${how}.`, f.side === 'p' ? 'e' : 'p');
-  if (eff(f.inst, f.side).glyph === 'ultimo' && !G.over) hit({ k: 'h', side: foe(f.side) }, 2, 'Ultimo Respiro');
+  const ur = eff(f.inst, f.side).ur; if (ur && !G.over) for (const k of ur) { if (!G.over) URES[k].fx(f.side); }
 }
 function heal(n, src) { sfx('heal'); const b = G.p.hp; G.p.hp = Math.min(maxHp(), G.p.hp + n); log(`${src}: +${G.p.hp - b} PV.`, 'p'); }
 function addFol(n, src) { if (n > 0) sfx('fol');
@@ -2145,7 +2430,7 @@ function checkEnd() {
   if (G.over) return;
   if (G.e.hp <= 0) return finish(true);
   if (G.p.hp <= 0) return finish(false, 'I tuoi PV sono esauriti.');
-  if (G.p.aza >= 100) return finish(false, "L'Aza ti ha divorato.");
+  if (G.p.aza >= 100) return finish(false, "Azathoth si è risvegliato (Aza 100).");
 }
 
 /* ==========================================================================
@@ -2191,7 +2476,7 @@ const TIPS = {
   fol:     { h: 'Follia', t: 'Ogni punto di Follia riduce i tuoi PV massimi (max = 100 − Follia). Alle soglie 50, 65 e 80 le carte diventano folli.' },
   soglie:  { h: 'Soglia di Follia!', t: 'Le carte ora sono nello stato folle: più potenti, ma gli effetti sono a sorte. Sotto ogni carta i simboli Ⅰ Ⅱ Ⅲ indicano le soglie; passa il mouse su una carta per leggere in anticipo che cosa farà a ogni soglia.' },
   mx:      { h: 'Carte e Follia', t: 'Passa il mouse su una carta: vedi cosa fa da lucido (lo controlli tu) e cosa farà alle tre soglie di Follia (50, 65, 80). Niente sorprese: gli esiti casuali sono sempre scritti nella carta.' },
-  aza:     { h: 'Aza', t: 'L\'Aza sale con le carte più potenti e con certi effetti nemici. Se arriva a 100 perdi la partita.' },
+  aza:     { h: 'Aza', t: 'Aza è il risveglio di Azathoth, il dio cieco sotto il Castello: i cultisti vogliono svegliarlo. L\'Aza sale con le carte più potenti e con certi effetti nemici e indica quanto manca al risveglio. A 100 si sveglia e perdi la partita.' },
 };
 const tutOn = () => lsGet('tls_tut') !== 'off';
 function tutShow(id) {
@@ -2380,7 +2665,7 @@ function commitPlay(c, d, ctx) {
   else { d.fx('p', ctx.tgt); s.discard.push(c); }
   if (d.fol) addFol(d.fol, d.n);
   if (d.aza) addAza(d.aza, d.n);
-  if (d.glyph === 'eco') draw('p', 1);
+  if (d.eco) draw('p', d.eco);
   if (runes.length) tutShow('hero');
   runes.forEach(r => { s.therm[r] = Math.min(THERM_MAX, s.therm[r] + 1); });       // +1 al termometro di ogni Runa della carta
   const shared = runes.filter(r => (s.lastRunes || []).includes(r));                // Risonanza: due carte dello stesso Dio di fila
@@ -2523,10 +2808,14 @@ function endingsEval() {
     { n: 'Pagina Fusa', reqs: [rq('Almeno 3 carte multi-Runa nel mazzo', multi >= 3, multi, 3 - multi, 1)] },
   ];
 }
+/** Nome del finale raggiunto: vittoria → primo finale con tutti i requisiti (o «Pagina Scritta»); sconfitta → in base al motivo. */
+function endingName(win, msg) {
+  if (win) return (endingsEval().find(x => x.reqs.every(r => r.ok)) || { n: 'Pagina Scritta' }).n;
+  return /Aza/.test(msg || '') ? "Pagina Divorata dall'Aza" : /Follia/.test(msg || '') ? 'Pagina Strappata dalla Follia' : /Tempo/.test(msg || '') ? 'Pagina Fuori Tempo' : 'Pagina Bianca';
+}
 function summaryHtml(win, msg) {
   const st = RUN.st, ends = endingsEval();
-  const lossName = /Aza/.test(msg || '') ? "Pagina Divorata dall'Aza" : /Follia/.test(msg || '') ? 'Pagina Strappata dalla Follia' : /Tempo/.test(msg || '') ? 'Pagina Fuori Tempo' : 'Pagina Bianca';
-  const got = win ? (ends.find(x => x.reqs.every(r => r.ok)) || { n: 'Pagina Scritta' }).n : lossName;
+  const got = endingName(win, msg);
   const near = win ? ends.filter(x => x.n !== got && !x.reqs.every(r => r.ok) && x.reqs.filter(r => !r.ok).every(r => r.close)) : [];
   const dis = Object.entries(st.dis).map(([r, n]) => `${GOD[r].icon}×${n}`).join(' ') || '—';
   return `<h2>${win ? 'Run completata' : 'La pagina è bianca'}</h2><p>${win ? 'La Pagina Bianca è stata scritta.' : msg}</p>
@@ -2543,7 +2832,8 @@ function runOver(win, msg) {
   clearSave();
   const gain = fragGain(win, RUN);
   { const m = metaGet(); metaSet({ wins: (m.wins || 0) + (win ? 1 : 0), best: Math.max(m.best || 0, RUN ? RUN.stage : 0), frag: (m.frag || 0) + gain }); }
-  modal(summaryHtml(win, msg).replace('<button class="btn" id="again">', `<p class="tl-gain">+<b>${gain}</b> Frammenti per i Talenti (totale ${fragGet()})</p><div class="brow"><button class="btn" id="tbtn">Talenti</button><button class="btn" id="again">`).replace(/Nuova Run<\/button>$/, 'Nuova Run</button></div>'), true);
+  const showSummary = () => modal(summaryHtml(win, msg).replace('<button class="btn" id="again">', `<p class="tl-gain">+<b>${gain}</b> Frammenti per i Talenti (totale ${fragGet()})</p><div class="brow"><button class="btn" id="tbtn">Talenti</button><button class="btn" id="again">`).replace(/Nuova Run<\/button>$/, 'Nuova Run</button></div>'), true);
+  dialog(LINES.endings[endingName(win, msg)], showSummary);
 }
 
 /* ==========================================================================
@@ -2775,9 +3065,9 @@ function doEnter(j) {
 function nodeDone(after) {
   closeModal();
   RUN.stage++;
-  if (RUN.fol >= 100 || RUN.aza >= 100) return runOver(false, RUN.aza >= 100 ? "L'Aza ti ha divorato." : 'La Follia ha preso tutto.');
+  if (RUN.fol >= 100 || RUN.aza >= 100) return runOver(false, RUN.aza >= 100 ? "Azathoth si è risvegliato (Aza 100)." : 'La Follia ha preso tutto.');
   const sab = heatSabotage();
-  if (RUN.aza >= 100) return runOver(false, "L'Aza ti ha divorato.");
+  if (RUN.aza >= 100) return runOver(false, "Azathoth si è risvegliato (Aza 100).");
   save(); showMap();
   if (sab) setTimeout(() => { toast(sab); sfx('amb'); }, 400);
   if (typeof after === 'function') after();
@@ -2801,7 +3091,7 @@ function pickCard(title, recs, fn, back, costFn) {
 function draft(done, n = 3, title = 'Draft', rar) {
   const target = Math.min(5, rar || nodeR());                                          // profilo di rarità: filtro per Rune attive (poolFor) + pesi sul grado del nodo
   const ids = pickByRarity(poolFor(RUN.runes), n, target);
-  const o = modal(`<h2>${title}</h2><p>Aggiungi una carta al mazzo${n > 3 ? ` (scelta tra ${n})` : ''}. Rarità favorita: <b class="rchip" style="color:${RARITIES[target].c};border-color:${RARITIES[target].c}">${RARITIES[target].ic} ${RARITIES[target].n}</b>.</p><div class="deckgrid">${ids.map(id => `<div class="tile" data-id="${id}">${face(eff({ id }), { cls: 'fc', info: 'id:' + id })}</div>`).join('')}</div>
+  const o = modal(`<h2>${title}</h2><p>Aggiungi una carta al mazzo${n > 3 ? ` (scelta tra ${n})` : ''}. Rarità favorita: <b class="rchip" style="color:${RARITIES[target].c};border-color:${RARITIES[target].c}">${RARITIES[target].ic} ${RARITIES[target].n}</b>.</p><div class="deckgrid">${ids.map(id => `<div class="tile" data-id="${id}">${face(eff({ id }), { cls: 'fc', info: 'id:' + id })}${kwLegend(eff({ id }), 'under')}</div>`).join('')}</div>
     <button class="btn" id="skip">Salta</button>`, true);
   o.querySelectorAll('[data-id]').forEach(el => el.onclick = () => { RUN.deck.push({ id: el.dataset.id, tier: 0, inf: null, k: RUN.k++ }); done(); });
   $('#skip').onclick = done;
@@ -2831,12 +3121,13 @@ function rulesDiff() {
 }
 function showRules() {
   const TABS = [
-    ['Combattimento', [['Obiettivo', `Attraversa ${RUN && RUN.levels ? RUN.levels.length : 8} tappe e sconfiggi la Pagina Bianca. Perdi se i PV arrivano a 0 o se l'<b>Aza</b> arriva a 100. Ogni run sconfitta o vinta ti dà <b>Frammenti</b> per i Talenti permanenti.`],
-      ['Follia e Aza', `<b>Follia</b> (0-100): i tuoi PV massimi sono <b>100 − Follia</b>.<br><b>Aza</b> (0-100): sale con le carte potenti e con certi effetti nemici.`],
+    ['Combattimento', [['Obiettivo', `Attraversa ${RUN && RUN.levels ? RUN.levels.length : 8} tappe e sconfiggi la Pagina Bianca. Perdi se i PV arrivano a 0 o se l'<b>Aza</b> arriva a 100 (Azathoth si risveglia). Ogni run sconfitta o vinta ti dà <b>Frammenti</b> per i Talenti permanenti.`],
+      ['Follia e Aza', `<b>Follia</b> (0-100): i tuoi PV massimi sono <b>100 − Follia</b>.<br><b>Aza</b> (0-100): quanto manca al risveglio di <b>Azathoth</b>, il dio che i cultisti vogliono svegliare. Sale con le carte potenti e con certi effetti nemici; a 100 si sveglia.`],
       ['Le tre soglie della Follia', `Ogni pergamena ha tre sigilli: <b>Ⅰ Turbamento</b> (Follia ≥ 50), <b>Ⅱ Delirio</b> (≥ 65), <b>Ⅲ Abisso</b> (≥ 80). Sotto la prima soglia ogni carta è <b>lucida</b>: scegli tu bersagli e posture, e l'effetto è quello scritto. Oltre le soglie la carta impazzisce: è più potente ma entra il caso (bersagli e valori casuali, dadi, attacchi da sola). <b>Non c'è mai sorpresa sulle regole</b>: passa il mouse su una carta per leggere cosa fa da lucida e cosa farà a ogni soglia, con gli intervalli dei numeri casuali. Dopo ogni scontro vinto Follia −5 (−6 élite) e Aza −10: la pazzia è una scelta di ritmo.`],
       ['Mana, Riserva e costi', `Ogni turno hai 1 Mana in più (max 10). Il Mana non speso va in <b>Riserva</b> (max 5). <b>Residuale X</b>: paga prima con la Riserva (fino a X), poi con il Mana; non sostituisce le Rune. <b>Costo in Sangue</b>: sacrifichi creature tue. <b>Costo di Scarto</b>: scarti carte dalla mano.`],
+      ['La mano', `Puoi tenere al massimo <b>${MAX_HAND} carte</b> in mano. Una carta pescata (o rimandata in mano) quando la mano è piena viene <b>bruciata</b>: finisce nello scarto senza effetto. Gioca o scarta prima di pescare molto: Eco ed Evocazioni che pescano contano.`],
       ['Creature', `Appena evocata una creatura è in <b>pausa</b> per un turno. Poi scegli la postura: <b>Attacco</b> (⚔, può colpire) o <b>Difesa</b> (🛡). Finché l'avversario ha creature in Difesa, devi colpire solo quelle (Provocazione). Una creatura che ha attaccato non cambia più postura nel turno.`],
-      ['Parole-chiave', `<b>Impeto</b>: può attaccare subito (niente Pausa). <b>Egida</b>: ignora il primo danno. <b>Eco</b>: alla giocata pesca 1 carta. <b>Ultimo Respiro</b>: alla morte, 2 danni all'eroe nemico. <b>Paralisi</b>: paralizza chi colpisce. <b>Sanguisuga</b>: cura i tuoi PV pari ai danni inflitti. <b>Doppio attacco</b>: colpisce due volte per turno.`],
+      ['Parole-chiave', `<b>Impeto</b>: può attaccare subito (niente Pausa). <b>Egida</b>: ignora il primo danno. <b>Eco</b>: alla giocata pesca 1 carta (nelle fusioni gli Eco si sommano). <b>Ultimo Respiro</b>: quando la creatura muore scatta l'effetto scritto sulla carta (2 danni al volto, pescata, danni a tutte le creature nemiche, evocazione, bonus…). <b>Paralisi</b>: paralizza chi colpisce. <b>Sanguisuga</b>: cura i tuoi PV pari ai danni inflitti. <b>Doppio attacco</b>: colpisce due volte per turno.`],
       ['Stati', `<b>Paralizzato</b>: niente Attacco. <b>Vulnerabile</b>: niente Difesa e niente Provocazione. <b>Macchiata</b> (carta): costa +1 Mana finché non è purificata.`],
       ['Portali', `Un solo Portale attivo alla volta: uno nuovo sostituisce il vecchio e cambia lo sfondo.`],
       ['Il turno del nemico', `Il nemico non annuncia le mosse, ma accanto al suo ritratto leggi «Ha appena fatto»: le ultime azioni del suo turno (carte giocate, attacchi, danni). La musica si fa stonata man mano che la Follia sale.`],
@@ -3196,20 +3487,23 @@ function fuseKind(ra, rb) {
   if (A.t === 's' && B.t === 's') { const x = A.tg, y = B.tg, ok = !x || !y || x === y || (x === 'any' && y === 'enemyCreature') || (x === 'enemyCreature' && y === 'any'); return ok ? 'ss' : null; }
   return null;
 }
+/** Eco: toglie le clausole Eco dal testo (la fusione le ricompone sommandole) e le riscrive per N. */
+const stripEco = t => (t || '').replace(/\bEco(?::[^.]*)?\.\s*/g, '').trim();
+const ecoTxt = n => n ? (n === 1 ? 'Eco: alla giocata pesca 1 carta.' : `Eco: alla giocata pesca ${n} carte.`) : '';
 const impOk = (rc, rs) => CARDS[rc.id].t === 'c' && CARDS[rs.id].t === 's';
 /** Specifica numerica (salvabile) della carta fusa: le statistiche includono già potenziamenti e incisioni delle carte originali. */
 function fuseSpec(ra, rb, kind) {
   const a = baseEff(ra), b = baseEff(rb), sp = { kind, a: ra.id, b: rb.id };
   if (kind === 'cc') {
     const hi = (x, y) => Math.max(x, y) + Math.ceil(Math.min(x, y) / 2);
-    Object.assign(sp, { n: `${wordOf(a.n)}-${wordOf(b.n)}`.slice(0, 22), atk: hi(a.atk, b.atk), hp: hi(a.hp, b.hp), cost: Math.min(10, Math.max(a.cost, b.cost) + 1),
-      glyph: a.glyph || b.glyph || null, drain: !!(a.drain || b.drain), twice: !!(a.twice || b.twice), kwPar: !!(a.kwPar || b.kwPar), res: Math.max(a.res || 0, b.res || 0),
+    Object.assign(sp, { n: `${wordOf(a.n)}-${wordOf(b.n)}`.slice(0, 22), atk: hi(a.atk, b.atk), hp: hi(a.hp, b.hp), cost: Math.min(10, Math.max(a.cost, b.cost) + 1 + Math.floor(Math.min(a.cost, b.cost) / 3)),
+      glyph: a.glyph || b.glyph || null, eco: Math.min(3, (a.eco || 0) + (b.eco || 0)), ur: [...new Set([...(a.ur || []), ...(b.ur || [])])].slice(0, 2), drain: !!(a.drain || b.drain), twice: !!(a.twice || b.twice), kwPar: !!(a.kwPar || b.kwPar), res: Math.max(a.res || 0, b.res || 0),
       blood: Math.max(a.blood || 0, b.blood || 0), disc: Math.max(a.disc || 0, b.disc || 0), fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0) });
   } else if (kind === 'ss') {
-    Object.assign(sp, { n: `${wordOf(a.n)} & ${wordOf(b.n)}`.slice(0, 24), cost: Math.max(1, a.cost + b.cost - 1), fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0), res: Math.max(a.res || 0, b.res || 0), blood: Math.max(a.blood || 0, b.blood || 0), disc: Math.max(a.disc || 0, b.disc || 0) });
+    Object.assign(sp, { n: `${wordOf(a.n)} & ${wordOf(b.n)}`.slice(0, 24), cost: Math.max(2, a.cost + b.cost - (Math.min(a.cost, b.cost) >= 2 ? 1 : 0)), fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0), res: Math.max(a.res || 0, b.res || 0), blood: Math.max(a.blood || 0, b.blood || 0), disc: Math.max(a.disc || 0, b.disc || 0) });
   } else {
-    Object.assign(sp, { n: `${a.n} Impiantato`.slice(0, 26), atk: a.atk, hp: a.hp, cost: Math.min(10, a.cost + Math.ceil(b.cost / 2)),
-      glyph: a.glyph || null, drain: !!a.drain, twice: !!a.twice, kwPar: !!a.kwPar, res: a.res || 0, blood: a.blood || 0, disc: a.disc || 0, fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0) });
+    Object.assign(sp, { n: `${a.n} Impiantato`.slice(0, 26), atk: a.atk, hp: a.hp, cost: Math.min(10, a.cost + Math.max(1, Math.ceil(b.cost / 2))),
+      glyph: a.glyph || null, eco: a.eco || 0, ur: a.ur || [], drain: !!a.drain, twice: !!a.twice, kwPar: !!a.kwPar, res: a.res || 0, blood: a.blood || 0, disc: a.disc || 0, fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0) });
   }
   return sp;
 }
@@ -3222,7 +3516,7 @@ function autoTarget(tg) {
 function mergeMx(X, Y, kind, A0, B0) {
   const out = {};
   for (const k of [1, 2, 3]) {
-    const norm = (m, b) => { if (!m.into) return m; const g = CARDS[m.into], da = (g.atk || 0) - (b.atk || 0) + (m.atk || 0), dh = (g.hp || 0) - (b.hp || 0) + (m.hp || 0);
+    const norm = (m, b) => { if (!m.into) return (m.gen && b.t === 's' && b.txt) ? { ...m, t: `${b.txt} ${m.t}` } : m; const g = CARDS[m.into], da = (g.atk || 0) - (b.atk || 0) + (m.atk || 0), dh = (g.hp || 0) - (b.hp || 0) + (m.hp || 0);
       const { into, ...r } = m; return { ...r, atk: da, hp: dh, t: `Possessione: ${da >= 0 ? '+' : ''}${da}/${dh >= 0 ? '+' : ''}${dh}.${m.turn ? ' ' + m.t.split('. ').slice(1).join('. ') : ''}`, s: `+${da}/+${dh}` }; };
     const a = norm(X[k], A0), b = norm(Y[k], B0), m = { s: `${a.s} + ${b.s}`, t: `${a.t} ＋ ${b.t}` };
     ['atk', 'hp', 'fol', 'aza', 'cost'].forEach(f => { if (a[f] || b[f]) m[f] = (a[f] || 0) + (b[f] || 0); });
@@ -3244,14 +3538,17 @@ function buildFused(key, sp) {
   ['fol', 'aza', 'res', 'blood', 'disc'].forEach(f => { if (sp[f]) d[f] = sp[f]; });
   if (sp.kind === 'ss') {
     d.tg = (A.tg === 'enemyCreature' || B.tg === 'enemyCreature') ? 'enemyCreature' : (A.tg || B.tg); if (!d.tg) delete d.tg;
-    d.fx = (s, t) => { A.fx(s, t); B.fx(s, t); }; d.txt = `${A.txt} Poi: ${B.txt}`;
+    d.fx = (s, t) => { A.fx(s, t); B.fx(s, t); }; d.txt = shrinkTxt(`${kwTxt(A.txt)} Poi: ${kwTxt(B.txt)}`, 92);
     d.mx = mergeMx(A.mx, B.mx, 'ss', A, B);
   } else {
     Object.assign(d, { atk: sp.atk, hp: sp.hp });
-    ['glyph', 'drain', 'twice', 'kwPar'].forEach(f => { if (sp[f]) d[f] = sp[f]; });
-    if (sp.kind === 'cc') { d.on = chain2(A.on, B.on); d.txt = [A.txt, B.txt].filter(Boolean).join(' '); d.mx = mergeMx(A.mx, B.mx, 'cc', A, B); }
+    ['glyph', 'eco', 'drain', 'twice', 'kwPar'].forEach(f => { if (sp[f]) d[f] = sp[f]; });
+    if (sp.ur && sp.ur.length) d.ur = sp.ur;
+    if (d.glyph === 'ultimo') { d.ur = [...new Set([...(d.ur || []), 'face2'])]; delete d.glyph; }   // salvataggi vecchi: Ultimo Respiro era un glifo
+    if (d.glyph === 'eco') { d.eco = (d.eco || 0) + 1; delete d.glyph; }   // salvataggi vecchi: Eco era un glifo
+    if (sp.kind === 'cc') { d.on = chain2(A.on, B.on); d.txt = shrinkTxt([stripUr(stripEco(A.txt)), stripUr(stripEco(B.txt)), ecoTxt(d.eco), urClause(d.ur)].filter(Boolean).join(' '), 92); d.mx = mergeMx(A.mx, B.mx, 'cc', A, B); }
     else { d.on = (s, c) => { if (A.on) A.on(s, c); const t = B.tg ? autoTarget(B.tg) : null; if (B.tg && !t) return log('Impianto: nessun bersaglio.', 'x'); B.fx(s, t); };
-           d.txt = `${A.txt ? A.txt + ' ' : ''}Evocazione: ${B.txt.replace(/\.$/, '')} (bersaglio automatico).`; d.mx = A.mx; }
+           d.txt = shrinkTxt(`${A.txt ? A.txt + ' ' : ''}Evocazione: ${B.txt.replace(/\.$/, '')} (bersaglio automatico).`, 92); d.mx = A.mx; }
   }
   d.rarity = Math.min(RAR_MAX, Math.max(A.rarity || 1, B.rarity || 1) + 1);
   d.txt = d.txt.replace(/\s+/g, ' ').trim(); CARDS[key] = d; return d;
@@ -3261,7 +3558,7 @@ function fusePreview(ra, rb, kind, back, done) {
   const sp = fuseSpec(ra, rb, kind), cost = kind === 'imp' ? IMP_COST : FUSE_COST;
   const d = buildFused('fz_tmp', sp);
   const o = modal(`<h2>${kind === 'imp' ? 'Impianto' : 'Fusione'}</h2><p>${kind === 'imp' ? `${CARDS[ra.id].n} riceve l'effetto di ${CARDS[rb.id].n}.` : `${CARDS[ra.id].n} e ${CARDS[rb.id].n} diventano una carta sola.`}</p>
-    <div class="deckgrid"><div class="tile">${face(d, { cls: 'fc', info: 'id:fz_tmp' })}</div></div>
+    <div class="deckgrid"><div class="tile">${face(d, { cls: 'fc', info: 'id:fz_tmp' })}${kwLegend(d, 'under')}</div></div>
     <p class="wal">Costo: ${costHtml(cost)} · le due carte originali escono dal mazzo. Hai ${walHtml()}.</p>
     <div class="brow"><button class="btn" id="mback">Indietro</button><button class="btn" id="fzgo" ${canPay(cost) ? '' : 'disabled'}>Conferma</button></div>`, true);
   $('#mback').onclick = back;
@@ -3361,22 +3658,31 @@ function tags(d, side) {
   if (d.aza && side === 'p') t.push(`AZA ${d.aza > 0 ? '+' : ''}${d.aza}`);
   return t.join(' · ');
 }
+/** Colori di una carta in base ai suoi Dèi: 0 Dèi = bianco, 1 = colore del Dio, 2-3 = raggi e bordo che alternano i colori di tutti. */
+function godPaint(rs) {
+  if (!rs.length) return { c1: '#f4f1e8', c2: '#cfc9ba', c3: '#a9a292', burst: 'repeating-conic-gradient(from 0deg at 50% 62%,#ffffff 0 9deg,#cfcabd 9deg 18deg)' };
+  const cs = rs.map(r => GOD[r].color), c1 = cs[0], c2 = cs[1] || c1, c3 = cs[2] || c2;
+  if (cs.length < 2) return { c1, c2, c3, burst: '' };
+  const w = 36 / (2 * cs.length), stops = [];                    // un ciclo = 36°, 10 cicli = 360°, nessuna cucitura
+  cs.forEach((c, i) => [70, 30].forEach((m, j) => { const k = i * 2 + j; stops.push(`color-mix(in srgb,${c} ${m}%,#000) ${(k * w).toFixed(2)}deg ${((k + 1) * w).toFixed(2)}deg`); }));
+  return { c1, c2, c3, burst: `repeating-conic-gradient(from 0deg at 50% 62%,${stops.join(',')})` };
+}
 /** Faccia di carta (mano, deck building, draft, pannello mazzo). */
 function face(d, o = {}) {
-  const rs = d.runes || [], c1 = rs.length ? GOD[rs[0]].color : '#9a63e6', c2 = rs.length > 1 ? GOD[rs[1]].color : c1;
+  const rs = d.runes || [], { c1, c2, c3, burst } = godPaint(rs);
   const ty = (d.t === 'c' ? 'Creatura' : d.t === 'p' ? 'Portale' : 'Incantesimo') + (o.stars ? ' ' + '★'.repeat(o.stars) : '');
   const extra = [o.hint, tags(d, 'p'), o.inf ? `Incisione: ${INF[o.inf]}` : '', o.glyph ? `Glifo: ${GLYPHS[o.glyph].n}` : '', o.gr ? `Mutazione: ${GRAFTS[o.gr].n}` : '', o.st ? 'Macchiata' : ''].filter(Boolean).join(' · ');
   const shift = o.gr === 'seme' ? SEME_SHIFT : 0;
   const mxs = d.mx ? `<div class="mxs">${[1, 2, 3].map(k => `<i class="${d.mxl === k ? 'on' : ''}${curFol() + shift >= MAD_AT[k - 1] ? ' re' : ''}" title="${MAD_IC[k - 1]} ${MAD_N[k - 1]} (Follia ≥ ${MAD_AT[k - 1] - shift}): ${d.mx[k].s}">${MAD_IC[k - 1]}<small>${MAD_AT[k - 1] - shift}</small></i>`).join('')}</div>` : '';
-  const long = d.txt.length > 78 ? ' long' : d.txt.length > 52 ? ' mid' : '';
+  const ctx = kwTxt(d.txt || ''), long = ctx.length > 78 ? ' long' : ctx.length > 52 ? ' mid' : '';
   const rr = o.rar ?? d.rarity ?? 1, RI = RARITIES[rr], hl = (o.hl || []).map(x => ' hl-' + x).join('');
-  return `<div class="card rr${rr} ${o.cls || ''}${hl}" ${o.ref ? `data-ref="${o.ref}"` : ''} ${o.info ? `data-info="${o.info}"` : ''} title="${o.title || ''}" style="--rc:${c1};--rc2:${c2};--rar:${RI.c};${o.style || ''}">
+  return `<div class="card rr${rr} ${o.cls || ''}${hl}" ${o.ref ? `data-ref="${o.ref}"` : ''} ${o.info ? `data-info="${o.info}"` : ''} title="${o.title || ''}" style="--rc:${c1};--rc2:${c2};--rc3:${c3};${burst ? `--rb:${burst};` : ''}--rar:${RI.c};${o.style || ''}">
     <span class="rbadge" title="Rarità: ${RI.n} (${rr}/${RAR_MAX})">${RI.ic}<b>${rr}</b></span>
     <span class="gem cost">${d.cost}</span>
-    ${rs.length ? `<div class="rgems">${rs.map(r => `<span class="rgem" style="background:${GOD[r].color}" title="${GOD[r].god}">${GOD[r].icon}</span>`).join('')}</div>` : ''}
+    ${rs.length ? `<div class="rgems${rs.length > 2 ? ' g3' : ''}">${rs.map(r => `<span class="rgem" style="background:${GOD[r].color}" title="${GOD[r].god}">${GOD[r].icon}</span>`).join('')}</div>` : ''}
     <div class="win">${artHtml(d.art)}</div><div class="ribbon${d.n.length > 24 ? ' n3' : d.n.length > 19 ? ' n2' : d.n.length > 15 ? ' n1' : ''}">${d.n}</div><div class="ty">${ty}</div>
     ${kwChips([...kwKeys({ ...d, glyph: o.glyph || d.glyph }, null, null), ...(o.st ? ['macchia'] : [])])}
-    <div class="box${long}"><p>${d.txt}</p>${extra ? `<em>${extra}</em>` : ''}</div>${mxs}
+    <div class="box${long}"><p data-t="${ctx.replace(/"/g, '&quot;')}">${boldKw(ctx)}</p>${extra ? `<em>${extra}</em>` : ''}</div>${mxs}
     ${d.t === 'c' ? `<span class="gem atk">${o.atk ?? d.atk}</span><span class="gem hp">${o.hp ?? d.hp}</span>` : ''}</div>`;
 }
 const recFace = (r, extra = {}) => face(eff(r), { cls: 'fc', stars: r.tier, inf: r.inf, glyph: r.glyph, st: r.st, gr: r.gr, info: 'r:' + r.k, rar: cardRar(r), ...extra });
@@ -3412,7 +3718,7 @@ function renderSide() {
   const ed = rules().length ? rules().map(r => `<div class="rl">🧵 ${rulePhrase(r)}</div>`).join('') : '<div class="rl">🧵 Nessuna regola</div>';
   const ml = madLv(p.fol), nextAt = MAD_AT.find(a => a > p.fol);
   const folTip = `Follia: ogni punto riduce i tuoi PV massimi (100 − Follia). Soglie: ${MAD_AT.map((a, i) => `${MAD_IC[i]} ${MAD_N[i]} a ${a}`).join(' · ')}. Alle soglie le carte diventano folli: più potenti ma caotiche (passa il mouse sulle carte per leggere cosa faranno).`;
-  const folBar = `<div class="bar fbar" style="--c:var(--fol)"><i style="width:${p.fol}%"></i><u></u>${MAD_AT.map((a, i) => `<s class="${p.fol >= a ? 'hit' : ''}" style="left:${a}%" title="${MAD_N[i]}"></s>`).join('')}</div>`;
+  const folBar = `<div class="bar fbar" style="--c:var(--fol)"><i style="width:${p.fol}%"></i><u></u>${MAD_AT.map((a, i) => `<s class="${p.fol >= a ? 'reached' : ''}" style="left:${a}%" title="${MAD_N[i]}"></s>`).join('')}</div>`;
   $('#side').innerHTML = `
     <div class="myhero${ml ? ' mad' + ml : ''}"><div class="por">${portraitHtml('eroe')}<span class="gem hp">${p.hp}</span></div>
       <div class="mh"><b>${HERO_NAME}</b><small>PV ${p.hp}/${maxHp()} · ${heatHtml()}</small><div class="wal">${walHtml()}</div></div></div>
@@ -3516,7 +3822,7 @@ function renderPick() {
   const cnt = id => UI.picked.filter(x => x === id).length;
   $('#gods').innerHTML = GODS.map(g => { const n = cnt(g.id); return `<div class="god${n ? ' on' : ''}" data-god="${g.id}" style="--rc:${g.color}">
     ${n ? `<span class="gcount">×${n}</span><button class="gminus" data-gminus="${g.id}" title="Rimuovi una copia">−</button>` : ''}
-    <div class="ic">${g.icon}</div><b>${g.sin}</b><span class="gn">${g.god}</span><small>${g.col} · ${g.blurb}</small><i>${g.pw}</i></div>`; }).join('');
+    <div class="ic">${g.icon}</div><b>${g.sin}</b><span class="gfn">${g.god}</span><small>${g.col} · ${g.blurb}</small><i>${g.pw}</i></div>`; }).join('');
   $('#slots').innerHTML = [0, 1, 2].map(i => { const r = UI.picked[i];
     return `<div class="slot${r ? ' f' : ''}" ${r ? `style="--rc:${GOD[r].color}" title="${GOD[r].sin}"` : ''}>${r ? GOD[r].icon : i + 1}</div>`; }).join('');
   $('#clockrow').innerHTML = `<span>⏱ Orologio di turno (per scontro, stile scacchi):</span>${CLOCKS.map(c => `<button class="cchip${UI.clock === c.id ? ' on' : ''}" data-clock="${c.id}">${c.n}</button>`).join('')}`;
@@ -3638,31 +3944,43 @@ function curveHtml(ghostKey) {
 function fitPackCards() {
   const el = document.querySelector('#bprev .pcards'); if (!el) return;
   if (document.body.classList.contains('compact')) {                                   // telefono: carte il più grandi possibile, nei limiti di larghezza e altezza
-    const cs = [...el.children].filter(c => c.classList.contains('card')); if (!cs.length) return;
-    const top = document.querySelector('#bprev .pvtop'), cst = getComputedStyle(el);
-    cs.forEach(c => { c.style.zoom = ''; });
-    const wc = cs.reduce((t, c) => t + c.offsetWidth, 0), fixed = parseFloat(cst.paddingLeft) + parseFloat(cst.paddingRight) + (cs.length - 1) * (parseFloat(cst.columnGap) || 10);
-    let zm = clamp((el.clientWidth - fixed - 44) / wc, .5, 1.7);   // 44: margine per le gemme che sporgono dai bordi delle carte
-    const set = v => cs.forEach(c => { c.style.zoom = v.toFixed(3); });
+    const cs = [...el.children].filter(c => c.classList.contains('pcw')); if (!cs.length) return;
+    const top = document.querySelector('#bprev .pvtop'), cst = getComputedStyle(el), legs = [...el.querySelectorAll('.kwleg')];
     const bd = UI.build, keep = bd && bd.picks.length < PACKS_N;                      // riepilogo finale escluso: contenuto diverso
-    if (keep && bd.cz) zm = Math.min(zm, bd.cz);                                      // dimensione delle carte stabile fra un passo e l'altro: può solo scendere
-    set(zm); while (top && top.scrollHeight > top.clientHeight + 1 && zm > .5) { zm -= .04; set(zm); }
+    const set = v => cs.forEach(c => { c.style.zoom = v.toFixed(3); });
+    const pass = brief => {
+      legs.forEach(l => l.classList.toggle('brief', brief)); cs.forEach(c => { c.style.zoom = ''; });
+      const wc = cs.reduce((t, c) => t + c.offsetWidth, 0), fixed = parseFloat(cst.paddingLeft) + parseFloat(cst.paddingRight) + (cs.length - 1) * (parseFloat(cst.columnGap) || 10);
+      let zm = clamp((el.clientWidth - fixed - 44) / wc, .3, 1.7);                    // 44: margine per le gemme che sporgono dai bordi delle carte
+      if (keep && bd.cz && !brief) zm = Math.min(zm, bd.cz);                          // dimensione delle carte stabile fra un passo e l'altro: può solo scendere
+      set(zm); while (top && top.scrollHeight > top.clientHeight + 1 && zm > .3) { zm -= .04; set(zm); }
+      return zm;
+    };
+    const zm = pass(!!legs.length);                                                   // telefono: legenda a soli nomi (la spiegazione si legge toccando la carta), così le carte restano più grandi
     if (keep) bd.cz = bd.cz ? Math.min(bd.cz, zm) : zm * .97;                         // primo calcolo con un po' di margine
     return;
   }
-  const cs = [...el.children].filter(c => c.classList.contains('card')); el.classList.toggle('fit4', cs.length === 4);
+  const cs = [...el.children].filter(c => c.classList.contains('pcw')); el.classList.toggle('fit4', cs.length === 4);
   cs.forEach(c => { c.style.zoom = ''; });
-  if (cs.length !== 4) return;
-  const cst = getComputedStyle(el), wc = cs.reduce((t, c) => t + c.offsetWidth, 0);
-  const fixed = parseFloat(cst.paddingLeft) + parseFloat(cst.paddingRight) + 3 * (parseFloat(cst.columnGap) || 12);   // padding + spazi: non scalano con lo zoom (scrollWidth non va bene: con il centraggio l'overflow a sinistra non si conta)
-  if (wc + fixed > el.clientWidth - 10) cs.forEach(c => { c.style.zoom = Math.max(.3, (el.clientWidth - fixed - 14) / wc).toFixed(3); });
+  if (!cs.length) return;
+  const top = document.querySelector('#bprev .pvtop'), cst = getComputedStyle(el), wc = cs.reduce((t, c) => t + c.offsetWidth, 0);
+  const fixed = parseFloat(cst.paddingLeft) + parseFloat(cst.paddingRight) + (cs.length - 1) * (parseFloat(cst.columnGap) || 12);   // padding + spazi: non scalano con lo zoom
+  const set = v => cs.forEach(c => { c.style.zoom = v.toFixed(3); });
+  const legs = [...el.querySelectorAll('.kwleg')], pass = brief => {
+    legs.forEach(l => l.classList.toggle('brief', brief)); cs.forEach(c => { c.style.zoom = ''; });
+    const w = cs.reduce((t, c) => t + c.offsetWidth, 0); let z = Math.min(1, (el.clientWidth - fixed - 14) / w);
+    if (z < 1) set(Math.max(.3, z));
+    while (top && top.scrollHeight > top.clientHeight + 1 && z > .3) { z -= .04; set(z); }   // anche in altezza: carte e legenda stanno nell'anteprima senza scorrere
+    return z;
+  };
+  if (pass(false) < .6 && legs.length) pass(true);                                 // schermo piccolo: la legenda passa a soli nomi, così le carte restano leggibili (spiegazione nel papiro al tocco)
 }
 document.addEventListener('DOMContentLoaded', () => { const b = document.getElementById('bprev'); if (b) new MutationObserver(() => requestAnimationFrame(fitPackCards)).observe(b, { childList: true, subtree: true }); window.addEventListener('resize', fitPackCards); });
 function packPreview(key) {
   const p = packOf(key);
   const b = UI.build, tag = b.picks.includes(key) ? '✔ nel mazzo' : b.cur === key ? '✔ selezionato' : 'anteprima';
   return `<div class="pvtop"><h3 style="color:${p.color}">${p.icon} ${p.n} <small class="ptag">${tag}</small></h3><p class="strat">${p.s}</p>
-    <div class="pcards">${p.c.map(id => face(eff({ id }), { cls: 'fc', info: 'id:' + id })).join('')}</div></div><div class="pvcurve">${curveHtml(key)}</div>`;   // la curva sta fuori dall'area che scorre
+    <div class="pcards">${p.c.map(id => `<div class="pcw">${face(eff({ id }), { cls: 'fc', info: 'id:' + id })}${kwLegend(eff({ id }), 'under')}</div>`).join('')}</div></div><div class="pvcurve">${curveHtml(key)}</div>`;   // la curva sta fuori dall'area che scorre
 }
 const bprevEmpty = () => '<div class="pvtop"><p class="strat">Passa il mouse su un pacchetto per leggere la sua strategia e vedere le carte.</p></div><div class="pvcurve">' + curveHtml(null) + '</div>';
 function renderBuild() {
@@ -3684,13 +4002,14 @@ function renderBuild() {
         return `<div class="pack${b.cur === k ? ' sel' : ''}${b.prev === k && b.cur !== k ? ' pv' : ''}${taken ? ' taken' : ''}" data-pack="${k}" data-prev="${k}"><b>${p.n}${taken ? ' ✔ già scelto' : ''}</b>${fus ? `<small class="plabel">${p.label}</small>` : ''}
           <ul>${[...new Set(p.c)].map(id => li(id, p.c.filter(x => x === id).length)).join('')}</ul></div>`; }).join('')}</div>`;
   }
-  if (!b.prev && !done) { const ks = fus ? b.fopts : PACKS[r].map((_, i) => r + ':' + i); b.prev = b.cur && ks.includes(b.cur) ? b.cur : ks[0]; const pe = $('#bgrid [data-pack="' + b.prev + '"]'); if (pe && b.cur !== b.prev) pe.classList.add('pv'); }   // anteprima sempre piena (niente hover sui telefoni)
+  if (!b.prev && !done) { const ks = fus ? b.fopts : PACKS[r].map((_, i) => r + ':' + i); b.prev = b.cur && ks.includes(b.cur) ? b.cur : (ks.find(k => !b.picks.includes(k)) || ks[0]);   const pe = $('#bgrid [data-pack="' + b.prev + '"]'); if (pe && b.cur !== b.prev) pe.classList.add('pv'); }   // anteprima sempre piena, sulla prima carta SELEZIONABILE (con la stessa Runa ripetuta i pacchetti già scelti non contano) (niente hover sui telefoni)
   $('#bprev').innerHTML = b.prev ? packPreview(b.prev) : bprevEmpty();
   requestAnimationFrame(fit); requestAnimationFrame(fitPackCards);
   $('#bcount').textContent = `Scelte ${step} / ${PACKS_N}`;
   $('#bNext').textContent = done ? 'Conferma mazzo' : b.cur ? `Scegli «${packOf(b.cur).n}»` : 'Seleziona un pacchetto';
   $('#bNext').disabled = !done && !b.cur;
   $('#bBack').textContent = step || done ? 'Annulla ultima scelta' : 'Indietro';
+  fit();                                                  // a contenuto disegnato: setScreen() misura prima che il draft esista, e la scala usciva troppo grande (anteprima che scorre)
 }
 function buildNext() {
   const b = UI.build;
@@ -3748,11 +4067,12 @@ const PACTS = {
   ossa:       { n: 'Patto d\'Ossa', d: '+4 <span class="bn">🦴</span> Ossa e +1 <span class="bn">🔯</span> Sigillo. Aza +10.', run: () => { RUN.wal.bone += 4; RUN.wal.sigil += 1; RUN.aza += 10; } },
   cultista:   { n: 'Patto del Cultista', d: '+2 <span class="bn">🔯</span> Sigilli e un blocco del Tessuto. Il Culto ti cerca già: Ricercato 2.', run: () => { RUN.wal.sigil += 2; unlockRandom(1); RUN.heat = 2; while (RUN.cult.length < 2) RUN.cult.push({ r: RUN.stage - 6, c: Math.random() * 3 | 0 }); } },
   quiete:     { n: 'Patto della Quiete', d: 'Follia −10. I nemici hanno +10% PV per tutta la run.', run: () => { RUN.fol = Math.max(0, RUN.fol - 10); } },
-  tessuto:    { n: 'Patto del Tessuto', d: 'Inizi con una regola già scritta. Aza +8. (Si sblocca con la prima vittoria)', need: 1, run: () => { RUN.aza += 8; const k = rpick(Object.keys(EDICTS)); rules().push({ ...EDICTS[k].rule, id: k }); } },
+  tessuto:    { n: 'Patto del Tessuto', d: 'Inizi con una regola già scritta. Aza +8.', need: 1, run: () => { RUN.aza += 8; const k = rpick(Object.keys(EDICTS)); rules().push({ ...EDICTS[k].rule, id: k }); } },
 };
 function choosePact(done) {
   const m = metaGet(), pool = Object.keys(PACTS).filter(k => !PACTS[k].need || (m.wins || 0) >= PACTS[k].need), offer = pickN(pool, 3);
-  options('Un Patto con il Necronomicon', `Ogni patto dà un vantaggio e chiede qualcosa in cambio, per tutta la run.${m.wins ? ` Vittorie: ${m.wins}.` : ''}`, [
+  const locked = Object.keys(PACTS).filter(k => PACTS[k].need && (m.wins || 0) < PACTS[k].need).map(k => `${PACTS[k].n} (${PACTS[k].need > 1 ? 'servono ' + PACTS[k].need + ' vittorie' : 'serve 1 vittoria'})`);
+  options('Un Patto con il Necronomicon', `Ogni patto dà un vantaggio e chiede qualcosa in cambio, per tutta la run.${m.wins ? ` Vittorie: ${m.wins}.` : ''}${locked.length ? ` Ancora bloccati: ${locked.join(', ')}.` : ''}`, [
     ...offer.map(k => ({ t: PACTS[k].n, d: PACTS[k].d, fn: () => { RUN.pact = k; PACTS[k].run(); RUN.hp = Math.min(RUN.hp, 100 - RUN.fol); save(); showMap(); closeModal(); done(); } })),
     { t: 'Nessun patto', d: 'Parti com\'eri.', fn: () => { closeModal(); done(); } }]);
 }
@@ -3775,21 +4095,27 @@ function hidePv() { const pv = $('#cardpv'); if (pv) pv.style.display = 'none'; 
    EVENTI GLOBALI
    ========================================================================== */
 /* ---- Pannello "cosa farà questa carta": stato lucido + le tre soglie della Follia, sempre leggibili ---- */
-function infoOf(key) {
+function infoOf(key, force) {
   const i = key.indexOf(':'), t = key.slice(0, i), v = key.slice(i + 1);
   let c = null;
   if (t === 'k') c = G && [...G.p.hand, ...G.p.board].find(x => x.uid === +v);
   else if (t === 'r') c = RUN && RUN.deck.find(x => x.k === +v);
   else c = { id: v };
-  return c && CARDS[c.id] && CARDS[c.id].mx ? { c, d: eff(c), base: CARDS[c.id] } : null;
+  if (!c || !CARDS[c.id]) return null;
+  const d = eff(c);
+  return CARDS[c.id].mx || force || kwLegendKeys(d).length ? { c, d, base: CARDS[c.id], big: !!force } : null;
 }
-function cinfoHtml({ c, d, base }) {
+function cinfoHtml({ c, d, base, big }) {
+  const bigCard = big ? `<div class="cibig">${face(d, { cls: 'fc', stars: c.tier, inf: c.inf, glyph: c.glyph, st: c.st, gr: c.gr })}</div>` : '';
+  if (big) { const inner = cinfoHtml({ c, d, base, big: false }); return `<div class="cibox">${bigCard}<div class="cibody">${inner}</div></div>`; }   // telefono: la carta del draft/anteprima si legge ingrandita nel papiro
+  if (!base.mx) return `<h4>${d.n}</h4>${kwLegend(d, 'in')}`;
   const lv = d.mxl || 0, f = curFol(), shift = c.gr === 'seme' ? SEME_SHIFT : 0, d0 = eff(c, 'p', 0);
   const ctrl = base.t === 's' ? (d0.tg ? 'Scegli tu il bersaglio.' : 'Nessun bersaglio da scegliere.') : base.t === 'p' ? 'Effetto fisso e controllato.' : 'Tu decidi postura, attacchi e bersagli.';
-  const rows = [1, 2, 3].map(k => { const at = MAD_AT[k - 1] - shift; return `<div class="mxr${lv === k ? ' on' : ''}${f >= at ? ' reach' : ''}"><b>${MAD_IC[k - 1]} ${MAD_N[k - 1]} · Follia ≥ ${at}${lv === k ? ' · ATTIVA' : ''}</b><p>${base.mx[k].t}</p></div>`; }).join('');
+  const compactInfo = document.body.classList.contains('compact'), keep = k => !compactInfo || k === lv || k === lv + 1 || (lv === 0 && k === 1);   // telefono: solo livello attivo e prossimo, per poter ingrandire il papiro
+  const rows = [1, 2, 3].filter(keep).map(k => { const at = MAD_AT[k - 1] - shift; return `<div class="mxr${lv === k ? ' on' : ''}${f >= at ? ' reach' : ''}"><b>${MAD_IC[k - 1]} ${MAD_N[k - 1]} · Follia ≥ ${at}${lv === k ? ' · ATTIVA' : ''}</b><p>${boldKw(applyMx(base, base.mx[k], k).txtFull)}</p></div>`; }).join('');
   const nxt = MAD_AT.map(a => a - shift).find(a => a > f);
-  return `<h4>${d0.n}</h4><div class="mxr base${lv ? '' : ' on'}"><b>🛡 Lucida${lv ? '' : ' · ATTIVA'} · controllo tuo</b><p>${d0.txt}</p><small>${ctrl}</small></div>${rows}
-    <div class="mxf">Follia ora <b>${f}</b>${nxt ? ` · prossima soglia a ${nxt} (mancano ${nxt - f})` : ' · oltre l\'ultima soglia'}</div>`;
+  return `<h4>${d0.n}</h4>${compactInfo && lv ? '' : `<div class="mxr base${lv ? '' : ' on'}"><b>🛡 Lucida${lv ? '' : ' · ATTIVA'} · controllo tuo</b><p>${boldKw(kwTxt(d0.txt))}</p><small>${ctrl}</small></div>`}${rows}
+    ${kwLegend(d, 'in')}<div class="mxf">Follia ora <b>${f}</b>${nxt ? ` · prossima soglia a ${nxt} (mancano ${nxt - f})` : ' · oltre l\'ultima soglia'}</div>`;
 }
 /** Rettangolo FINALE (a ingrandimento concluso) di una carta in mano, in px di schermo: calcolato dal layout, non dalla transizione in corso. */
 function cardFinalRect(el, s) {
@@ -3804,15 +4130,15 @@ function cardFinalRect(el, s) {
 let infoT = 0;
 function showInfo(el) {
   clearTimeout(infoT);
-  const box = $('#cinfo'), inf = infoOf(el.dataset.info); if (!inf) return hideInfo();
-  const hand = el.classList.contains('hc');
+  const box = $('#cinfo'), hand = el.classList.contains('hc'), inf = infoOf(el.dataset.info, document.body.classList.contains('compact') && !hand && el.classList.contains('card') && !el.closest('#cinfo')); if (!inf) return hideInfo();
   if (hand && IS_TOUCH && !el.classList.contains('peek')) return hideInfo();  // touch: il papiro compare solo per la carta aperta col primo tap, accanto a lei
-  box.innerHTML = cinfoHtml(inf); box.style.display = 'block'; box.style.visibility = 'hidden';
+  box.classList.toggle('big', !!inf.big); box.innerHTML = cinfoHtml(inf); box.style.display = 'block'; box.style.visibility = 'hidden';
   const z = VIEW.z;                                                          // z: scala del layout (per posizionare); zt: scala del papiro, ridotta se non ci sta in altezza
   box.style.transform = '';
-  const zt = z * Math.min(1, (innerHeight - 12) / (box.offsetHeight * z));
+  const zt = z * Math.min(inf.big ? 2.6 : document.body.classList.contains('compact') ? 1.7 : 1, (innerHeight - 12) / (box.offsetHeight * z), (innerWidth - 12) / (box.offsetWidth * z));   // telefono: il papiro (dove si legge la spiegazione) si ingrandisce quanto entra in altezza
   box.style.transform = `scale(${zt})`;
-  const w = 300 * zt, h = box.offsetHeight * zt;
+  const w = box.offsetWidth * zt, h = box.offsetHeight * zt;
+  if (inf.big) { box.style.left = Math.max(6, (innerWidth - w) / 2) + 'px'; box.style.top = Math.max(6, (innerHeight - h) / 2) + 'px'; box.style.visibility = 'visible'; return; }   // telefono: carta del draft/anteprima ingrandita al centro, con la spiegazione accanto
   if (!hand) {                                                               // creatura sul campo: accanto
     const r = el.getBoundingClientRect(), x = r.right + 14 + w > innerWidth ? r.left - w - 14 : r.right + 14;
     box.style.left = clamp(x, 6, innerWidth - w - 6) + 'px'; box.style.top = clamp(r.top, 6, innerHeight - h - 6) + 'px'; box.style.visibility = 'visible'; return;
@@ -3907,12 +4233,12 @@ function goLandscape() {
 }
 /** Adatta l'interfaccia alla finestra: l'app è progettata per 1280×800 e scala (transform) per entrare sempre intera. */
 function fit() {
+  const compact = innerHeight < 520 && innerWidth > innerHeight;              // telefono in orizzontale: spazio verticale scarso
   const scr = (document.getElementById('app') || {}).dataset ? $('#app').dataset.screen : 'map', root = document.documentElement, s = root.style;
   const apply = z => { VIEW.z = z; VIEW.w = innerWidth / z; VIEW.h = innerHeight / z;
-    s.setProperty('--z', z.toFixed(4)); { const tz = clamp(.85 / z, 1, 1.4); s.setProperty('--tz', tz.toFixed(3)); s.setProperty('--pd', clamp(1.7 / z, 1.6, 2).toFixed(3)); s.setProperty('--ps', clamp(1.05 / z, 1.4, 2).toFixed(3)); s.setProperty('--tzm', (1 + (tz - 1) * .35).toFixed(3)); }   // --tz: ingrandisce il testo quando la scala è piccola (telefono, finestre strette)
+    s.setProperty('--z', z.toFixed(4)); { const tz = compact ? clamp(1 / z, 1, 1.9) : clamp(.85 / z, 1, 1.4); s.setProperty('--tz', tz.toFixed(3)); s.setProperty('--pd', clamp(1.7 / z, 1.6, 2).toFixed(3)); s.setProperty('--ps', clamp(1.05 / z, 1.4, 2).toFixed(3)); s.setProperty('--tzm', (1 + (tz - 1) * (compact ? .6 : .35)).toFixed(3)); }   // --tz: ingrandisce il testo quando la scala è piccola (telefono, finestre strette)
      s.setProperty('--W', VIEW.w.toFixed(2) + 'px'); s.setProperty('--H', VIEW.h.toFixed(2) + 'px');
     document.body.classList.toggle('narrow', VIEW.w < 860); };       // finestre strette: il draft impila lista e anteprima
-  const compact = innerHeight < 520 && innerWidth > innerHeight;              // telefono in orizzontale: spazio verticale scarso
   document.body.classList.toggle('compact', compact);
   const base = clamp(compact ? Math.min(innerWidth / 1100, innerHeight / (scr === 'map' ? 610 : 730)) : Math.min(innerWidth / 1280, innerHeight / 800), .4, 1.3);
   apply(base);
@@ -3938,6 +4264,7 @@ function fit() {
   if (scr === 'build' && typeof fitPackCards === 'function') fitPackCards();                     // le 4 carte dell'anteprima si ricalcolano con la nuova scala   // il dialogo ha una scala sua: riempie la finestra, anche in orizzontale su telefono
 }
 addEventListener('resize', () => { if (UI.build) UI.build.zCap = 0; fit(); if ($('#app').dataset.screen === 'talents') renderTalents(); hidePv(); if (G && !UI.fast) render(); else if (!G && RUN && $('#app').dataset.screen === 'map') renderMap(); });
+if (document.fonts) { const refit = () => { if (UI.build) UI.build.zCap = 0; fit(); }; document.fonts.ready.then(refit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit); }   // i font web arrivano a ritmo variabile: a font cambiato le misure cambiano e la scala va ricalcolata
 fit(); addEventListener('load', () => { fit(); if (G) render(); });
 /** Cerchio rituale (settagramma {7/2}: una punta per Dio) come sfondo del tavolo. */
 function ritualSVG() {
@@ -3951,19 +4278,36 @@ document.documentElement.style.setProperty('--ritual', `url("data:image/svg+xml,
 try { const pc = document.getElementById('pickcult'); if (pc) pc.innerHTML = cultSVG('cultista'); } catch (e) { /* decorazione */ }
 audBar(); renderPick();
 
+/** Nome della carta nella targhetta: parte dal livello deciso dalla lunghezza (n1–n3) e scende (fino a n4) finché il testo ci sta davvero, anche con lettere larghe (W, M, &). */
+function fitRibbon(c) {
+  const rb = c.querySelector('.ribbon'); if (!rb || !c.clientHeight) return;
+  const L = ['n1', 'n2', 'n3', 'n4'];
+  if (rb.dataset.l0 === undefined) rb.dataset.l0 = String(L.findIndex(x => rb.classList.contains(x)));
+  L.forEach(x => rb.classList.remove(x));
+  let k = +rb.dataset.l0;
+  if (k >= 0) rb.classList.add(L[k]);
+  while (rb.scrollWidth > rb.clientWidth + 1 && k < L.length - 1) { if (k >= 0) rb.classList.remove(L[k]); rb.classList.add(L[++k]); }
+}
 /** Adatta il testo di una carta in modo che le soglie di Follia (o il testo) restino dentro la carta: riduce il testo, poi l'ovale, infine tronca con «…». */
 function fitCard(c) {
+  fitRibbon(c);
   const b = c.querySelector('.box'), p = b && b.querySelector('p');
   if (!p || !c.clientHeight) return;                                              // nascosta: si riprova al prossimo render
   const m = c.querySelector('.mxs'), end = () => { const e = m || b; return e.offsetTop + e.offsetHeight; }, lim = c.clientHeight - 13;     // 13px: come le carte con poco testo, le soglie restano sopra il rullo in basso
-  c.classList.remove('fitw'); c.style.removeProperty('--wh'); b.removeAttribute('data-fit'); b.style.removeProperty('--bf'); p.classList.remove('clamp'); p.style.removeProperty('--lc');
+  c.classList.remove('fitw', 'tight'); c.style.removeProperty('--wh'); b.removeAttribute('data-fit'); b.style.removeProperty('--bf'); p.classList.remove('clamp'); p.style.removeProperty('--lc');
+  if (p.dataset.ab) { p.innerHTML = boldKw(p.dataset.t); delete p.dataset.ab; }       // un rifit riparte dal testo non abbreviato
   if (end() <= lim) return;
-  const f0 = parseFloat(getComputedStyle(p).fontSize) || 10;
-  for (const [f, wh] of [[9, 72], [8.5, 64], [8, 56], [7.5, 50]]) {              // [px del testo, px dell'ovale]
-    b.dataset.fit = '1'; b.style.setProperty('--bf', Math.min(f, f0) + 'px');
-    if (wh < 72) { c.classList.add('fitw'); c.style.setProperty('--wh', wh + 'px'); }
-    if (end() <= lim) return;
+  const f0 = parseFloat(getComputedStyle(p).fontSize) || 10, raw = p.dataset.t, sizes = [[9, 72], [8.5, 64], [8, 56]];
+  // 1) riduce il carattere e l'ovale; 2) se non basta, abbrevia il testo a livelli (parole-chiave già ridotte al nome); 3) ultima spiaggia: carattere minuscolo. Niente «…» finché c'è un'altra strada.
+  const tryFit = (f, wh) => { b.dataset.fit = '1'; b.style.setProperty('--bf', Math.min(f, f0) + 'px'); if (wh < 72) { c.classList.add('fitw'); c.style.setProperty('--wh', wh + 'px'); } else { c.classList.remove('fitw'); c.style.removeProperty('--wh'); } return end() <= lim; };
+  const maxLv = raw ? MAD_SHORT.length : 0;
+  for (let lv = 0; lv <= maxLv; lv++) {
+    if (lv) { p.innerHTML = boldKw(abbrTxt(raw, lv)); p.dataset.ab = '1'; }
+    for (const [f, wh] of sizes) if (tryFit(f, wh)) return;
   }
+  for (const [f, wh] of [[7.5, 50], [7, 44]]) if (tryFit(f, wh)) return;
+  c.classList.add('tight');                                                     // ultima risorsa: via la riga «CREATURA/INCANTESIMO» (il tipo si legge dalle gemme e dall'icona)
+  for (const [f, wh] of [[8, 56], [7.5, 50], [7, 44]]) if (tryFit(f, wh)) return;
   const lh = parseFloat(getComputedStyle(p).lineHeight) || 8, room = lim - (end() - p.offsetHeight);
   p.classList.add('clamp'); p.style.setProperty('--lc', Math.max(1, Math.floor(room / lh)));
 }
@@ -3971,7 +4315,7 @@ function fitCard(c) {
   const q = new Set(); let tm = 0;
   const run = () => { tm = 0; q.forEach(c => { if (c.isConnected) fitCard(c); }); q.clear(); };
   const add = n => { if (n.nodeType !== 1 || n.closest('#cinfo')) return; if (n.matches('.card')) q.add(n); n.querySelectorAll('.card').forEach(c => q.add(c)); };
-  new MutationObserver(ms => { ms.forEach(mu => mu.addedNodes.forEach(add)); if (q.size && !tm) tm = setTimeout(run, 0); }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(ms => { ms.forEach(mu => mu.addedNodes.forEach(add)); if (q.size) run(); }).observe(document.body, { childList: true, subtree: true });   // sincrono (microtask, prima del paint): niente frame «non adattato» che poi salta
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { document.querySelectorAll('.card').forEach(c => q.add(c)); if (!tm) tm = setTimeout(run, 0); });
   window.fitAllCards = () => document.querySelectorAll('.card').forEach(fitCard);
 }

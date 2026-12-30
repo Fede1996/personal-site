@@ -64,6 +64,7 @@
     seal: `<path class="r" d="M32 4 L38 10 L46 8 L48 16 L56 20 L52 28 L58 34 L52 40 L54 48 L46 50 L42 58 L34 54 L28 58 L22 52 L14 52 L14 44 L6 38 L12 30 L8 22 L16 18 L16 10 L24 10Z"/><circle class="n" style="stroke:#7a1424" cx="32" cy="32" r="15"/><path class="n" style="stroke:#7a1424" d="M32 20 V44 M20 32 H44"/>`,
     axe: rot(35, 32, 32, `<rect class="br" x="30" y="6" width="5" height="54" rx="2"/><path class="m" d="M35 10 C54 6 58 26 50 36 C48 30 42 28 35 28Z"/><path class="n" d="M39 14 C48 14 52 22 48 30"/>`),
     swords: `${rot(45, 32, 32, `<path class="w" d="M32 0 L40 40 H24Z"/><rect class="y" x="19" y="40" width="26" height="6" rx="2"/><rect class="br" x="29.5" y="45" width="5" height="11" rx="1"/>`)}${rot(-45, 32, 32, `<path class="w" d="M32 0 L40 40 H24Z"/><rect class="y" x="19" y="40" width="26" height="6" rx="2"/><rect class="br" x="29.5" y="45" width="5" height="11" rx="1"/>`)}`,
+    twice: `<g transform="translate(-9 4)"><path class="m" d="M32 2 L39 38 H25Z"/><rect class="d" x="19" y="38" width="26" height="5" rx="2"/><rect class="br" x="29.5" y="42" width="5" height="11" rx="1"/></g><g transform="translate(9 -2)"><path class="w" d="M32 2 L39 38 H25Z"/><rect class="y" x="19" y="38" width="26" height="5" rx="2"/><rect class="br" x="29.5" y="42" width="5" height="11" rx="1"/></g>`,
     horn: `<path class="y" d="M6 28 H20 L50 12 V52 L20 36 H6Z"/><path class="n" d="M20 28 V36"/><path class="r" d="M50 12 L58 8 V56 L50 52Z"/><path class="n" style="stroke:#f4e7c8" d="M30 24 V40"/>`,
     scepter: rot(40, 32, 32, `<rect class="k" x="29" y="16" width="6" height="44" rx="2"/><rect class="y" x="27" y="26" width="10" height="4"/><rect class="y" x="27" y="46" width="10" height="4"/><circle class="v" cx="32" cy="12" r="9"/><path class="n" style="stroke:#fff;opacity:.7" d="M27 10 a6 6 0 0 1 4 -4"/>`),
     map: `<path d="M6 14 L22 8 L42 14 L58 8 V50 L42 56 L22 50 L6 56Z"/><path class="n" d="M22 8 V50 M42 14 V56"/><path class="n" style="stroke-dasharray:3 4" d="M12 44 C20 30 30 40 36 28 C40 22 48 26 52 20"/><path class="r" d="M46 36 l8 8 M54 36 l-8 8" style="stroke:#d6334a;stroke-width:3.5"/>`,
@@ -128,6 +129,29 @@
     warn: `<path class="y" d="M32 5 L60 56 H4Z"/><path class="n" style="stroke-width:5" d="M32 22 V40"/><circle class="k" cx="32" cy="48" r="3"/>`,
     phone: `<rect class="k" x="16" y="4" width="32" height="56" rx="6"/><rect class="b" x="20" y="12" width="24" height="36" rx="2"/><circle class="m" cx="32" cy="54" r="2.5"/>`,
     chain: rot(-35, 32, 32, `<rect class="n" style="stroke:#180c22;stroke-width:10.4" x="5" y="25" width="32" height="14" rx="7"/><rect class="n" style="stroke:#b8c2d6;stroke-width:6" x="5" y="25" width="32" height="14" rx="7"/><rect class="n" style="stroke:#180c22;stroke-width:10.4" x="27" y="25" width="32" height="14" rx="7"/><rect class="n" style="stroke:#b8c2d6;stroke-width:6" x="27" y="25" width="32" height="14" rx="7"/>`),
+    summon: `<ellipse class="v" cx="32" cy="48" rx="27" ry="12"/><ellipse class="k" cx="32" cy="48" rx="19" ry="6.5"/><path class="y" d="M32 4 L37 20 L53 22 L40 31 L44 44 L32 36 L20 44 L24 31 L11 22 L27 20Z"/>`,
+    wave: `<circle class="p" cx="32" cy="32" r="7"/>${T('M20 18 A20 20 0 0 0 20 46', '#9b6bd6', 5)}${T('M44 18 A20 20 0 0 1 44 46', '#9b6bd6', 5)}${T('M11 8 A32 32 0 0 0 11 56', '#e58ab0', 4)}${T('M53 8 A32 32 0 0 1 53 56', '#e58ab0', 4)}`,
+    dice: `<rect class="w" x="8" y="8" width="48" height="48" rx="10"/><circle class="r" cx="22" cy="22" r="5"/><circle class="r" cx="42" cy="22" r="5"/><circle class="r" cx="32" cy="32" r="5"/><circle class="r" cx="22" cy="42" r="5"/><circle class="r" cx="42" cy="42" r="5"/>`,
+    recycle: [0, 120, 240].map(a => rot(a, 32, 32, `${T('M32 11 A21 21 0 0 1 52 37', '#5bbf7a', 6)}<path class="g" d="M46 33 L59 38 L50 49Z"/>`)).join(''),
+    chat: `<path class="w" d="M8 10 H56 V42 H30 L16 56 V42 H8Z"/><circle class="k" cx="22" cy="26" r="3.2"/><circle class="k" cx="32" cy="26" r="3.2"/><circle class="k" cx="42" cy="26" r="3.2"/>`,
+    check: `${T('M10 34 L26 50 L54 14', '#5bbf7a', 9)}`,
+    close: `${T('M14 14 L50 50', '#d6334a', 9)}${T('M50 14 L14 50', '#d6334a', 9)}`,
+    star4: `<path class="v" d="M32 3 C35 22 42 29 61 32 C42 35 35 42 32 61 C29 42 22 35 3 32 C22 29 29 22 32 3Z"/>`,
+    star: `<path class="y" d="M32 4 L40 24 L61 25 L45 38 L50 59 L32 47 L14 59 L19 38 L3 25 L24 24Z"/>`,
+    hexgem: `<path class="b" d="M32 4 L56 18 V46 L32 60 L8 46 V18Z"/><path class="w" style="opacity:.45" d="M32 4 L56 18 L32 30 L8 18Z"/>`,
+    diamond: `<path class="g" d="M32 3 L58 32 L32 61 L6 32Z"/><path class="w" style="opacity:.4" d="M32 3 L58 32 L32 32 L6 32Z"/>`,
+    dotc: `<circle class="m" cx="32" cy="32" r="22"/><circle class="w" style="opacity:.5" cx="25" cy="25" r="6"/>`,
+    crownr: `<path class="r" d="M8 48 L6 18 L21 31 L32 10 L43 31 L58 18 L56 48Z"/><rect class="r" x="8" y="44" width="48" height="10" rx="2"/><circle class="y" cx="20" cy="49" r="2.6"/><circle class="y" cx="32" cy="49" r="2.6"/><circle class="y" cx="44" cy="49" r="2.6"/><circle class="y" cx="32" cy="8" r="3"/>`,
+    arrowr: `<path class="y" d="M6 24 H34 V10 L60 32 L34 54 V40 H6Z"/>`,
+    sun: `<circle class="y" cx="32" cy="32" r="13"/>${Array.from({ length: 8 }, (_, i) => rot(i * 45, 32, 32, '<path class="o" d="M32 3 L36 14 H28Z"/>')).join('')}`,
+    trident: `<g transform="translate(0 6.8)">${T('M32 52 V16', '#8e8a99', 5)}<path class="b" d="M12 8 V26 C12 38 32 38 32 38 C32 38 52 38 52 26 V8 L44 14 V26 C44 30 38 30 32 30 C26 30 20 30 20 26 V14Z"/><path class="b" d="M32 4 L38 16 H26Z"/></g>`,
+    globe: `<circle class="b" cx="32" cy="32" r="24"/><path class="g" d="M14 24 C22 14 30 22 28 30 C26 38 16 38 18 46 C12 40 10 32 14 24Z M38 14 C48 16 54 26 52 34 C46 30 42 36 40 28 C38 22 34 18 38 14Z"/>`,
+    scales: `${T('M32 8 V54', '#8e8a99', 5)}${T('M10 18 H54', '#f0c24a', 4)}<path class="y" d="M4 36 L12 18 L20 36 C16 42 8 42 4 36Z"/><path class="y" d="M44 36 L52 18 L60 36 C56 42 48 42 44 36Z"/><rect class="d" x="20" y="54" width="24" height="6" rx="2"/>`,
+    tril: `<path class="r" d="M6 58 V8 L58 58Z"/>`,
+    trir: `<path class="v" d="M58 58 V8 L6 58Z"/>`,
+    play: `<path class="y" d="M14 6 L56 32 L14 58Z"/>`,
+    down: `<path class="y" d="M6 14 L58 14 L32 56Z"/>`,
+    chev: `${T('M14 10 L34 32 L14 54', '#f0c24a', 8)}${T('M34 10 L54 32 L34 54', '#f0c24a', 8)}`,
     hole: `<ellipse class="br" cx="32" cy="38" rx="27" ry="15"/><ellipse class="k" cx="32" cy="38" rx="20" ry="9.5"/>`,
     hammer: rot(45, 32, 32, `<rect class="br" x="29.5" y="14" width="6" height="46" rx="2"/><rect class="m" x="16" y="4" width="32" height="16" rx="3"/>`),
     gem: `<path class="b" d="M16 8 H48 L60 24 L32 58 L4 24Z"/><path class="n" d="M4 24 H60 M16 8 L24 24 L32 58 L40 24 L48 8 M24 24 L32 8 L40 24"/>`,
@@ -157,17 +181,60 @@
   const ALIAS = { masksG: 'masks' };
   window.ART_ICONS = ICONS;
   const body = k => ICONS[ALIAS[k] || k] || ICONS.page;
+  /* Centratura: l'ingombro reale (bounding box) di ogni icona si misura una volta in un <svg> nascosto e si memorizza.
+     Così le icone singole decentrate/tagliate vengono ricentrate e le carte fuse ('a+b') ricevono due metà ben centrate,
+     senza sovrapposizioni e senza uscire dal riquadro. Se la misura non è disponibile si usa il disegno originale. */
+  const BB = {}; let probe = null;
+  const bboxOf = (ck, inner) => {
+    if (BB[ck]) return BB[ck];
+    try {
+      if (!document.body) return null;
+      if (!probe) {
+        probe = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        probe.setAttribute('viewBox', '0 0 64 64'); probe.setAttribute('width', '64'); probe.setAttribute('height', '64');
+        probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
+      }
+      probe.innerHTML = '<g>' + inner + '</g>';
+      const b = probe.firstChild.getBBox();
+      if (b.width > 0 && b.height > 0) return (BB[ck] = { x: b.x, y: b.y, w: b.width, h: b.height });
+    } catch (e) { /* misura non disponibile: layout originale */ }
+    return null;
+  };
+  const r2 = n => Math.round(n * 100) / 100, EDGE = 1.5;
+  /** Ricentra (e, se esce dal riquadro, rimpicciolisce) un disegno già composto; se è già a posto lo restituisce invariato. */
+  const centered = (ck, inner) => {
+    const b = bboxOf(ck, inner); if (!b) return inner;
+    const ox = b.x + b.w / 2 - 32, oy = b.y + b.h / 2 - 32;
+    const out = b.x < EDGE || b.y < EDGE || b.x + b.w > 64 - EDGE || b.y + b.h > 64 - EDGE;
+    if (Math.abs(ox) <= 1.5 && Math.abs(oy) <= 1.5 && !out) return inner;
+    const s = Math.min(1, (64 - 2 * EDGE) / b.w, (64 - 2 * EDGE) / b.h);
+    return `<g transform="translate(${r2(32 - s * (b.x + b.w / 2))} ${r2(32 - s * (b.y + b.h / 2))}) scale(${r2(s)})">${inner}</g>`;
+  };
+  /** Mette l'icona `k` con il centro del suo ingombro in (cx, cy), alla scala massima `smax` che entra in una cella w×h. */
+  const placed = (k, cx, cy, w, h, smax) => {
+    const inner = body(k), b = bboxOf('b:' + k, inner); if (!b) return null;
+    const s = Math.min(smax, w / b.w, h / b.h);
+    return `<g transform="translate(${r2(cx - s * (b.x + b.w / 2))} ${r2(cy - s * (b.y + b.h / 2))}) scale(${r2(s)})">${inner}</g>`;
+  };
   window.artHtml = function (key) {
     key = String(key || '');
     if (key.includes('+')) {
       const [a, b] = key.split('+');
-      return `<svg class="ico" viewBox="0 0 64 64">${sc(.64, -2, 14, body(a))}${b === 'spark' ? sc(.5, 30, 2, body('spark')) : sc(.64, 34, 12, body(b))}</svg>`;
+      let inner;
+      if (b === 'spark') {                                        // impianto: creatura grande + scintilla piccola in alto a destra
+        const A = placed(a, 26, 36, 40, 44, .7), S = placed('spark', 49, 15, 18, 18, .5);
+        inner = A && S ? A + S : `${sc(.64, -2, 14, body(a))}${sc(.5, 30, 2, body('spark'))}`;
+      } else {                                                    // fusione: due metà in due celle affiancate, simmetriche attorno al centro
+        const A = placed(a, 17, 32, 29, 40, .66), B = placed(b, 47, 32, 29, 40, .66);
+        inner = A && B ? A + B : `${sc(.64, -2, 14, body(a))}${sc(.64, 34, 12, body(b))}`;
+      }
+      return `<svg class="ico" viewBox="0 0 64 64">${centered(key, inner)}</svg>`;
     }
-    return `<svg class="ico" viewBox="0 0 64 64">${body(key)}</svg>`;
+    return `<svg class="ico" viewBox="0 0 64 64">${centered(key, body(key))}</svg>`;
   };
-  window.godIcon = id => `<svg class="ico gic" viewBox="0 0 64 64">${ICONS[{ ira: 'octopus', superbia: 'crown', avarizia: 'eye', invidia: 'masks', lussuria: 'sprig', gola: 'frog', accidia: 'zzz' }[id]]}</svg>`;
+  window.godIcon = id => { const k = { ira: 'octopus', superbia: 'crown', avarizia: 'eye', invidia: 'masks', lussuria: 'sprig', gola: 'frog', accidia: 'zzz' }[id]; return `<svg class="ico gic" viewBox="0 0 64 64">${centered('god:' + k, ICONS[k])}</svg>`; };
   // ---- conversione automatica delle emoji nel testo dell'interfaccia ----
-  const EMAP = { '🖋': 'quill', '🌀': 'spiral', '🩸': 'blood', '🔯': 'hexagram', '🦴': 'bone', '📜': 'scroll', '🧵': 'thread', '⚗': 'flask', '👁': 'eye', '💤': 'zzz', '🔥': 'flame', '❓': 'question', '📖': 'openbook', '⚡': 'bolt', '🕯': 'candle', '🪞': 'mirror', '🌫': 'fog', '🎭': 'masks', '🗝': 'key', '🏃': 'runner', '😵': 'dizzy', '🎯': 'target', '☣': 'hazard', '💀': 'skull', '☠': 'skull', '⚠': 'warn', '📱': 'phone', '🐙': 'octopus', '👑': 'crown', '🌿': 'sprig', '🐸': 'frog', '📚': 'books', '🦂': 'scorpion', '⛓': 'chain', '🕳': 'hole', '⚒': 'hammer', '💎': 'gem', '💠': 'gem', '🪬': 'amulet', '⛲': 'fountain', '🏰': 'castle', '🥩': 'steak', '🪽': 'wing', '🦷': 'tooth', '👅': 'tongue', '🎵': 'notes', '🔇': 'spkoff', '🔊': 'spk', '🔈': 'spklow', '🔰': 'badge', '🕸': 'web', '🔁': 'swap', '♻': 'swap', '🦇': 'bat', '🗑': 'bin', '🛡': 'shield', '📣': 'horn', '💧': 'drop', '🏺': 'amphora', '🌡': 'thermo', '🧱': 'wall', '🗡': 'dagger', '🔔': 'bell', '🎓': 'cap', '🔒': 'lock', '💡': 'bulb', '🃏': 'joker', '🗺': 'map', '⚔': 'swords', '⏱': 'clock', '⚙': 'gear', '⬆': 'up', '🌙': 'moon', '✨': 'spark', '🕵': 'thief', '💥': 'burst', '🥱': 'yawn' };
+  const EMAP = { '🖋': 'quill', '🌀': 'spiral', '🩸': 'blood', '🔯': 'hexagram', '🦴': 'bone', '📜': 'scroll', '🧵': 'thread', '⚗': 'flask', '👁': 'eye', '💤': 'zzz', '🔥': 'flame', '❓': 'question', '📖': 'openbook', '⚡': 'bolt', '🕯': 'candle', '🪞': 'mirror', '🌫': 'fog', '🎭': 'masks', '🗝': 'key', '🏃': 'runner', '😵': 'dizzy', '🎯': 'target', '☣': 'hazard', '💀': 'skull', '☠': 'skull', '⚠': 'warn', '📱': 'phone', '🐙': 'octopus', '👑': 'crown', '🌿': 'sprig', '🐸': 'frog', '📚': 'books', '🦂': 'scorpion', '⛓': 'chain', '🕳': 'hole', '⚒': 'hammer', '💎': 'gem', '💠': 'gem', '🪬': 'amulet', '⛲': 'fountain', '🏰': 'castle', '🥩': 'steak', '🪽': 'wing', '🦷': 'tooth', '👅': 'tongue', '🎵': 'notes', '🔇': 'spkoff', '🔊': 'spk', '🔈': 'spklow', '🔰': 'badge', '🕸': 'web', '🔁': 'swap', '♻': 'recycle', '💬': 'chat', '✔': 'check', '✕': 'close', '✦': 'star4', '★': 'star', '⬢': 'hexgem', '◆': 'diamond', '●': 'dotc', '♛': 'crownr', '➜': 'arrowr', '◉': 'eye', '⛧': 'hexagram', '☉': 'sun', '☽': 'moon', '♆': 'trident', '♁': 'globe', '⚖': 'scales', '◣': 'tril', '◢': 'trir', '▶': 'play', '▼': 'down', '▸': 'chev', '🪄': 'summon', '📳': 'wave', '🎲': 'dice', '🦇': 'bat', '🗑': 'bin', '🛡': 'shield', '📣': 'horn', '💧': 'drop', '🏺': 'amphora', '🌡': 'thermo', '🧱': 'wall', '🗡': 'dagger', '🔔': 'bell', '🎓': 'cap', '🔒': 'lock', '💡': 'bulb', '🃏': 'joker', '🗺': 'map', '⚔': 'swords', '⏩': 'twice', '⏱': 'clock', '⚙': 'gear', '⬆': 'up', '🌙': 'moon', '✨': 'spark', '🕵': 'thief', '💥': 'burst', '🥱': 'yawn' };
   const EMO = new RegExp('(' + Object.keys(EMAP).join('|') + ')\\uFE0F?', 'g'), EMO1 = new RegExp(EMO.source);
   const SKIP = /^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE|svg|text|tspan)$/;
   const convText = n => {
