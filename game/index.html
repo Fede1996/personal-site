@@ -41,6 +41,8 @@ h1,h2{font-family:var(--serif);font-weight:normal;margin:0;letter-spacing:.02em}
   box-shadow:0 3px 0 #2a1250,0 6px 14px #0008,inset 0 1px 0 #fff4;transition:.12s}
 .btn:hover:not(:disabled){filter:brightness(1.2);transform:translateY(-1px)}
 .btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #2a1250}
+a.btn{display:inline-block;text-decoration:none;text-align:center}
+#fbkTop{position:absolute;top:8px;right:8px;z-index:5}
 .btn:disabled{filter:grayscale(.9) brightness(.55);cursor:not-allowed}
 .btn.end{font-size:calc(15px*var(--tz,1));padding:12px 10px;width:100%}
 .btn.end.go{animation:glow 1.4s infinite alternate}
@@ -823,6 +825,7 @@ body[data-tip] .hand .card.hc.peek{outline:none!important}
     <div class="brow clockrow" id="clockrow"></div>
     <div class="brow"><button class="btn" id="startBtn" disabled>Scegli i pacchetti</button></div>
     <div class="brow"><button class="btn" id="contBtn" style="display:none"></button><button class="btn" data-act="talents" id="talBtn">Talenti</button><button class="btn" data-act="rules">Regolamento</button></div>
+    <a class="btn sm fbk" id="fbkTop" target="_blank" rel="noopener" style="display:none">💬 Feedback</a>
   </section>
 
   <section id="talents" class="screen"></section>
@@ -859,6 +862,9 @@ const MAX_BOARD = 5, MAX_HAND = 8, MAX_RES = 5, MAX_MANA = 10;
 const THERM_MAX = 4, THERM_LV = [0, 1, 2, 4];            // soglie per livello 1..3 (per ogni Runa)
 const START = { fol: 40, aza: 10, hand: 4, deck: 16, copies: 2, minDeck: 8 };
 const SAVE_KEY = 'tls_run_v2', SAVE_V = 4;
+/** Link del Google Form di feedback (stampato da game-feedback/crea_form_feedback.gs). Vuoto = bottoni nascosti. */
+const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeHJg6FX6k4DNOA9zxIGaFQvKqg5Vfyi1NEKLnGEhesm2Z7yA/viewform';
+document.querySelectorAll('#pick a.fbk').forEach(a => { if (FEEDBACK_URL) { a.href = FEEDBACK_URL; a.style.display = ''; } });
 const HERO_NAME = 'Il Professore';          // nome del protagonista (cambialo qui)
 const CLOCKS = [{ id: 'off', n: 'Nessuno', base: 0, inc: 0 }, { id: '3+2', n: 'Blitz · 2 min +2 s', base: 120, inc: 2 }, { id: '5+3', n: 'Rapido · 4 min +3 s', base: 240, inc: 3 }, { id: '10+5', n: 'Classico · 8 min +5 s', base: 480, inc: 5 }];
 const CLOCK_CAP = 1.25;               // il tempo accumulato non supera il 125% del tempo iniziale (niente tesoretti infiniti)
@@ -2530,7 +2536,8 @@ function summaryHtml(win, msg) {
       <div><small>Scariche termometro</small><b>${dis}</b></div><div><small>Risonanze</small><b>${st.res}</b></div><div><small>Respinti · Fughe riuscite</small><b>${st.rep} · ${st.esc || 0}</b></div>
     </div>
     ${near.length ? `<div class="near"><b>Quasi-finali mancati</b><br>${near.map(x => `• ${x.n}: ${x.reqs.filter(r => !r.ok).map(r => `${r.t} (eri a ${r.now})`).join(', ')}`).join('<br>')}</div>` : ''}
-    <button class="btn" id="again">Nuova Run</button>`;
+    <button class="btn" id="again">Nuova Run</button>
+    ${FEEDBACK_URL ? `<p style="margin-top:10px">Com'è andata? <a class="btn sm fbk" href="${FEEDBACK_URL}" target="_blank" rel="noopener">💬 Lascia un feedback</a></p>` : ''}`;
 }
 function runOver(win, msg) {
   clearSave();
