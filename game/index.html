@@ -542,21 +542,27 @@ body.jportal::after{animation:jportal 1.1s}
 .kws{position:absolute;display:flex;gap:2px;z-index:6}
 .mn .kws{left:-8px;top:10px;flex-direction:column}
 .card .kws{left:-7px;top:30px;flex-direction:column}
-.kws i{font-style:normal;min-width:20px;height:20px;padding:0 2px;border-radius:10px;background:#12091f;border:1.5px solid var(--viola-l);font-size:12.5px;line-height:17px;text-align:center;cursor:help;box-shadow:0 1px 4px #000a;color:var(--crema)}
+.kws i{font-style:normal;min-width:26px;height:26px;padding:0 2px;border-radius:13px;background:#12091f;border:1.5px solid var(--viola-l);font-size:15px;line-height:23px;text-align:center;cursor:help;box-shadow:0 1px 4px #000a;color:var(--crema)}
 .kws i:hover{border-color:#ffe27a;transform:scale(1.2)}
-#gloss{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:#05020dcc;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+/* icone su fondo scuro: il contorno scuro delle SVG sparisce, quindi alone chiaro + dimensione adeguata */
+.kws i{overflow:hidden}.kws i .ei{width:1.15em;height:1.15em;vertical-align:middle}
+.kws i .ei>.ico,.gic .ei>.ico{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fffa)}
+.gic .ei{width:1.3em;height:1.3em}
+#gloss{position:fixed;inset:0;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box;z-index:80;display:none;align-items:center;justify-content:center;background:#05020dcc;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #gloss.on{display:flex}
-.gpanel{width:min(820px,94vw);max-height:90vh;display:flex;flex-direction:column;border-radius:18px;background:var(--crema);color:#2a1a4a;border:4px solid #6b4aa8;box-shadow:0 20px 60px #000}
-.ghead{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:2px solid #d8c9f0}
-.ghead h2{margin:0;font-family:var(--serif);font-weight:normal;font-size:24px;color:#4a2d86;flex:none}
-.ghead input{flex:1;min-width:0;padding:6px 12px;border-radius:12px;border:2px solid #b9a4e0;font-size:calc(14px*var(--tz,1));background:#fff;color:#2a1a4a}
-.gx{border:0;background:#4a2d86;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:calc(15px*var(--tz,1))}
-.gbody{overflow:auto;padding:6px 16px 10px}.gbody h3{margin:12px 0 6px;font-family:var(--serif);font-weight:normal;color:#4a2d86;font-size:19px;border-bottom:1px solid #d8c9f0}
-.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 12px}
+.gpanel{width:min(820px,100%);max-height:100%;min-height:0;display:flex;flex-direction:column;border-radius:18px;background:var(--crema);color:#2a1a4a;border:4px solid #6b4aa8;box-shadow:0 20px 60px #000}
+.ghead{display:flex;gap:10px;align-items:center;padding:10px clamp(8px,2.5vw,16px);border-bottom:2px solid #d8c9f0}
+.ghead h2{margin:0;font-family:var(--serif);font-weight:normal;font-size:clamp(17px,4.5vw,24px);white-space:nowrap;color:#4a2d86;flex:none}
+.ghead input{flex:1;min-width:0;padding:6px 12px;border-radius:12px;border:2px solid #b9a4e0;font-size:max(16px,calc(14px*var(--tz,1)));background:#fff;color:#2a1a4a}
+.gx{flex:none;border:0;background:#4a2d86;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:calc(15px*var(--tz,1))}
+.gbody{overflow:auto;overscroll-behavior:contain;padding:6px clamp(8px,2.5vw,16px) 10px}.gbody h3{margin:12px 0 6px;font-family:var(--serif);font-weight:normal;color:#4a2d86;font-size:19px;border-bottom:1px solid #d8c9f0}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:6px 12px}
 .gi{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:10px;border:2px solid transparent}.gi.hl{border-color:#ffb020;background:#fff6dc;animation:pul .6s 3 alternate}
-.gic{flex:none;width:34px;height:34px;border-radius:50%;background:#1a102c;display:grid;place-items:center;font-size:calc(17px*var(--tz,1));border:2px solid #6b4aa8}
+.gic{flex:none;width:clamp(30px,8vw,34px);height:clamp(30px,8vw,34px);border-radius:50%;background:#1a102c;display:grid;place-items:center;font-size:calc(17px*var(--tz,1));line-height:1;color:#f3e8ff;border:2px solid #6b4aa8;overflow:hidden;position:relative}
+.x2{position:relative;display:inline-block}.x2{width:1.05em}.x2::after{content:"×2";position:absolute;right:-.45em;bottom:-.35em;font:700 .5em/1 sans-serif;color:#1a102c;background:#ffd45a;border-radius:6px;padding:1px 2px}
 .gi b{font-size:calc(14px*var(--tz,1))}.gi p{margin:1px 0 0;font-size:calc(13px*var(--tz,1));line-height:1.3;color:#4a3a6a}
-.gfoot{padding:6px 16px 10px;font-size:calc(12.5px*var(--tz,1));color:#6a5a8a;border-top:2px solid #d8c9f0}
+@media (max-height:480px){.gfoot{display:none}.ghead{padding-block:6px}}
+.gfoot{padding:6px clamp(8px,2.5vw,16px) 10px;font-size:calc(12.5px*var(--tz,1));color:#6a5a8a;border-top:2px solid #d8c9f0}
 
 /* =====================================================================================================
    v3 — TEMA RITUALE: carte = pergamene, mazzo = Necronomicon, campo = tavolo rituale; Follia a soglie;
@@ -1999,9 +2005,9 @@ const GL = {
   egida:     { cat: 'kw', ic: '🔰', n: 'Egida', t: "Ignora il primo danno subito. L'icona resta finché l'Egida è attiva." },
   paralisi:  { cat: 'kw', ic: '🕸️', n: 'Paralisi', t: 'Paralizza chi la colpisce: niente Attacco per un turno.' },
   ultimo:    { cat: 'kw', ic: '☠️', n: 'Ultimo Respiro', t: "Quando muore infligge 2 danni all'eroe nemico." },
-  eco:       { cat: 'kw', ic: '🔁', n: 'Eco', t: 'Alla giocata: pesca 1 carta.' },
+  eco:       { cat: 'kw', ic: '🃏', n: 'Eco', t: 'Alla giocata: pesca 1 carta.' },
   sanguisuga:{ cat: 'kw', ic: '🦇', n: 'Sanguisuga', t: 'Cura i tuoi PV pari ai danni che infligge.' },
-  twice:     { cat: 'kw', ic: '⚔️²', n: 'Doppio attacco', t: 'Può attaccare due volte per turno.' },
+  twice:     { cat: 'kw', ic: '<span class="x2">⚔️</span>', n: 'Doppio attacco', t: 'Può attaccare due volte per turno.' },
   residuale: { cat: 'kw', ic: '♻️', n: 'Residuale X', t: 'Si paga prima con la Riserva (fino a X), poi con il Mana.' },
   sangue:    { cat: 'kw', ic: '🩸', n: 'Costo in Sangue', t: 'Per giocarla devi sacrificare creature tue.' },
   scarto:    { cat: 'kw', ic: '🗑️', n: 'Costo di Scarto', t: 'Per giocarla devi scartare carte dalla mano.' },
@@ -2012,24 +2018,24 @@ const GL = {
   def:       { cat: 'st', ic: '🛡️', n: 'Difesa', t: 'Non attacca ma fa da bersaglio (Provocazione).' },
   prov:      { cat: 'st', ic: '📣', n: 'Provocazione', t: "Creatura in Difesa: chi attacca deve colpire prima le creature con Provocazione." },
   macchia:   { cat: 'st', ic: '☣️', n: 'Macchiata', t: 'Stato di una carta: costa +1 Mana. Si toglie alla Sorgente della Purificazione.' },
-  buff:      { cat: 'st', ic: '▲', n: 'Potenziata', t: 'ATK aumentato da Portale, Editto o Furia del Boss.' },
-  mad:       { cat: 'st', ic: '🌀', n: 'Stato folle', t: 'Carta influenzata dalla Follia: la soglia raggiunta (Ⅰ Ⅱ Ⅲ) cambia la carta. Passa il mouse sulla carta per leggere tutte e tre le soglie in anticipo.' },
-  soglie:    { cat: 'ru', ic: 'Ⅲ', n: 'Soglie della Follia', t: 'Turbamento (Ⅰ) a 50, Delirio (Ⅱ) a 65, Abisso (Ⅲ) a 80. Ogni carta ha un effetto per soglia, sempre scritto: senza Follia sei tu a scegliere bersagli e quantità, con la Follia l\'effetto è più forte ma a sorte (e il testo dice quali sono gli esiti possibili).' },
+  buff:      { cat: 'st', ic: '⬆', n: 'Potenziata', t: 'ATK aumentato da Portale, Editto o Furia del Boss.' },
+  mad:       { cat: 'st', ic: '🎭', n: 'Stato folle', t: 'Carta influenzata dalla Follia: la soglia raggiunta (Ⅰ Ⅱ Ⅲ) cambia la carta. Passa il mouse sulla carta per leggere tutte e tre le soglie in anticipo.' },
+  soglie:    { cat: 'ru', ic: '🌙', n: 'Soglie della Follia', t: 'Turbamento (Ⅰ) a 50, Delirio (Ⅱ) a 65, Abisso (Ⅲ) a 80. Ogni carta ha un effetto per soglia, sempre scritto: senza Follia sei tu a scegliere bersagli e quantità, con la Follia l\'effetto è più forte ma a sorte (e il testo dice quali sono gli esiti possibili).' },
   valute:    { cat: 'ru', ic: '<span class="bn">🖋️</span>', n: 'Inchiostro, Ossa, Sigilli', t: 'Le valute della run: si guadagnano vincendo scontri e si spendono per potenziare, fondere, impiantare e mutare le carte. Se non puoi permetterti nulla, il nodo ti offre comunque un\'offerta di consolazione.' },
   fusione:   { cat: 'ru', ic: '⚗️', n: 'Fusione, Impianto e Mutazione', t: 'Al Calderone: Fusione (due creature o due incantesimi diventano una carta sola), Impianto (un incantesimo diventa l\'Evocazione di una creatura) e Mutazione (un potere permanente scelto tra 3).' },
   tessuto:   { cat: 'ru', ic: '🧵', n: 'Tessuto della Realtà', t: 'Le regole attive (max 2) a blocchi [QUANDO]+[SOGGETTO]+[EFFETTO]: scattano una volta per turno. Si riscrivono al Santuario con i blocchi sbloccati nelle Prove del Sigillo; la frase risultante e la potenza sono sempre in anteprima.' },
-  ricercato: { cat: 'ru', ic: '👁', n: 'Ricercato (Occhi del Culto)', t: 'Da 0 a 5 occhi. Sale con élite abbattute, ogni 3° scontro e Cultisti respinti; scende alla Sorgente e allo Specchio. Più sei ricercato: più Cultisti ti inseguono (fino a 4), a 3 occhi avanzano di un passo in più, le imboscate sono più dure (e a 5 arriva l\'Inquisitore Cremisi) ma il loro bottino è più ricco, e dopo ogni stanza il Culto può sabotarti: murare un corridoio, rubarti valute, maledire una carta, consumarti con l\'Aza.' },
+  ricercato: { cat: 'ru', ic: '🕵️', n: 'Ricercato (Occhi del Culto)', t: 'Da 0 a 5 occhi. Sale con élite abbattute, ogni 3° scontro e Cultisti respinti; scende alla Sorgente e allo Specchio. Più sei ricercato: più Cultisti ti inseguono (fino a 4), a 3 occhi avanzano di un passo in più, le imboscate sono più dure (e a 5 arriva l\'Inquisitore Cremisi) ma il loro bottino è più ricco, e dopo ogni stanza il Culto può sabotarti: murare un corridoio, rubarti valute, maledire una carta, consumarti con l\'Aza.' },
   labirinto: { cat: 'ru', ic: '🪞', n: 'Labirinto a due facce', t: 'Ogni stanza ha un fronte e un rovescio. Lo Specchio capovolge la mappa, la Leva apre un corridoio o rimescola i muri. Le stanze lontane sono nascoste finché non ti avvicini.' },
   follia:    { cat: 'ru', ic: '🌀', n: 'Follia', t: 'Riduce i PV massimi (100 − Follia) e, alle soglie 50/65/80, rende folli le carte. A 100 perdi la run.' },
   aza:       { cat: 'ru', ic: '👁️', n: 'Aza', t: 'Sale con carte potenti e effetti nemici. A 100 perdi. Oltre 70: Nebbia sulla mappa e nella fuga.' },
   mana:      { cat: 'ru', ic: '💧', n: 'Mana', t: '+1 massimo a ogni turno (max 10). Serve a giocare le carte.' },
   riserva:   { cat: 'ru', ic: '🏺', n: 'Riserva', t: 'Il Mana non speso finisce qui (max 5) e paga i costi Residuale.' },
   term:      { cat: 'ru', ic: '🌡️', n: 'Termometro / Potere Runa', t: 'Giocare carte di una Runa carica il suo medaglione. Quando è carico lo usi per il potere (livello in base alla carica).' },
-  riso:      { cat: 'ru', ic: '✦', n: 'Risonanza', t: 'Due carte dello stesso Dio di fila: +1 al termometro, o −1 Mana alla prossima carta se è già pieno.' },
-  fatica:    { cat: 'ru', ic: '💀', n: 'Fatica', t: 'A mazzo vuoto, ogni pescata di turno mancata fa 1, 2, 3… danni e +1 Follia. Non si pesca dagli scarti.' },
-  portale:   { cat: 'ru', ic: '⛧', n: 'Portale', t: 'Effetto di campo finché non ne scende un altro: cambia le regole per chi lo ha giocato.' },
+  riso:      { cat: 'ru', ic: '✨', n: 'Risonanza', t: 'Due carte dello stesso Dio di fila: +1 al termometro, o −1 Mana alla prossima carta se è già pieno.' },
+  fatica:    { cat: 'ru', ic: '🥱', n: 'Fatica', t: 'A mazzo vuoto, ogni pescata di turno mancata fa 1, 2, 3… danni e +1 Follia. Non si pesca dagli scarti.' },
+  portale:   { cat: 'ru', ic: '💥', n: 'Portale', t: 'Effetto di campo finché non ne scende un altro: cambia le regole per chi lo ha giocato.' },
   editto:    { cat: 'ru', ic: '📜', n: 'Editto', t: 'Regola attiva sulla run, scelta al Santuario (uno alla volta).' },
-  cultisti:  { cat: 'ru', ic: '🩸', n: 'Cultisti e Imboscata', t: 'Inseguono sulla mappa. Se ti raggiungono: combatti in svantaggio o tenta la fuga (minigioco).' },
+  cultisti:  { cat: 'ru', ic: '🕯️', n: 'Cultisti e Imboscata', t: 'Inseguono sulla mappa. Se ti raggiungono: combatti in svantaggio o tenta la fuga (minigioco).' },
   nebbia:    { cat: 'ru', ic: '🌫️', n: 'Nebbia', t: 'Con Aza oltre 70 i nodi lontani della mappa sono nascosti.' },
 };
 const GL_CATS = { kw: 'Parole-chiave', st: 'Stati e posture', ru: 'Risorse e regole' };
@@ -2719,7 +2725,7 @@ function renderMap() {
       <button class="btn" data-act="deck">Necronomicon (${R.deck.length})</button><button class="btn" data-act="rules">Regolamento</button><button class="btn quit" data-act="quit">Concludi run</button></div>
     ${R.guided ? '<div class="guidebar">🎓 Prima run guidata: Ricercato e gradi alti sono spenti; dalla prossima run entrano in gioco, insieme ai Patti.</div>' : ''}
     <div class="mapgrid" style="width:${MAP_W}px;height:${N * ROW_H}px"><svg width="${MAP_W}" height="${N * ROW_H}">${edges.join('')}</svg>${nodes}${cultOn}</div>
-    <div class="behind">${behind.length ? `${behind.map(() => '<span class="cult">' + cultMini() + '</span>').join('')} Alle tue spalle: ${behind.map(c => `a ${R.stage - c.r} passi`).join(' e ')} (un passo in meno se riposi)` : onMap.length ? 'I Cultisti ti sono addosso: evita le stanze di riposo.' : 'Nessun Cultista ti insegue.'}</div>`;
+    <div class="behind">${behind.length ? `${behind.map(() => '<span class="cult">' + cultMini() + '</span>').join('')} Alle tue spalle: ${behind.map(c => `a ${R.stage - c.r} passi`).join(' e ')} (un passo in meno se riposi)` : onMap.length ? 'I Cultisti ti sono addosso: evita le stanze senza scontro (ti fermi e loro guadagnano un passo).' : 'Nessun Cultista ti insegue.'}</div>`;
 }
 /** Muove il giocatore sul nodo j della riga corrente: ritorna l'indice del Cultista che lo raggiunge (Imboscata) o -1. */
 function approach(i, j) {
