@@ -188,8 +188,8 @@ body:not(.touch) .hand .card.hc:hover .hbridge{display:block;position:absolute;l
 .touch .hand .card.hc.peek:first-child,.touch .hand .card.hc.peek:last-child{transform-origin:50% 130%}
 /* ===== Touch: tocca una carta per leggerla ingrandita, tocca di nuovo per giocarla ===== */
 .touch .hand .card.hc:hover{transform:translateY(var(--y,0)) rotate(var(--r,0))}
-.touch .hand .card.hc.peek{transform:translateY(calc(-64px*var(--ps,1.6))) rotate(0) scale(var(--ps,1.6));z-index:40;box-shadow:0 0 0 2px var(--ink-d),0 0 0 4px #ffe27a,0 12px 30px #000}
-.touch .hand .card.hc.peek::after{content:"Tocca ancora per giocare";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);white-space:nowrap;background:#ffe27a;color:#2a1a10;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}
+.touch .hand .card.hc.peek{transform:translateX(var(--px,0px)) translateY(calc(-64px*var(--ps,1.6))) rotate(0) scale(var(--ps,1.6));z-index:40;box-shadow:0 0 0 2px var(--ink-d),0 0 0 4px #ffe27a,0 12px 30px #000}
+.touch .hand .card.hc.peek::after{content:"Tocca ancora per giocare";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:max-content;box-sizing:border-box;white-space:nowrap;z-index:2;background:#ffe27a;color:#2a1a10;font-size:10px;font-weight:700;line-height:1.35;padding:3px 10px;border-radius:999px}
 .touch .hand .card.hc.peek.no::after{content:"Non giocabile ora";background:#d9d2e6}
 .touch .hand .card.hc.peek .box{font-size:11.5px}
 /* ===== Overlay / toast ===== */
@@ -308,6 +308,7 @@ body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact #bprev h3{f
 .pack.taken{opacity:.45;cursor:not-allowed}
 .summary{display:flex;flex-direction:column;gap:10px}
 .summary .pack small{color:var(--muted)}
+#build.sumtight2 .slotrow{display:none}#build.sumtight.sumtight2 .summary{gap:4px}#build.sumtight.sumtight2 .summary .pack{padding-top:3px;padding-bottom:3px}#build.sumtight2 .summary .pack small,#build.sumtight2 .summary .pack b{display:inline;margin-right:8px}#build.sumtight2 .summary .pack .strat{display:-webkit-box;font-size:calc(12.5px*var(--tz,1));line-height:1.2}#build.sumtight .summary{gap:6px}#build.sumtight .summary .pack{padding:6px 10px}#build.sumtight .summary .pack .strat{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:2px 0 0}
 /* curva di mana (deck building) */
 .ptag{font-family:var(--sans);font-size:calc(12.5px*var(--tz,1));color:var(--muted);border:1px solid var(--viola-m);border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:6px}
 .curve{margin-top:14px;border-top:2px solid var(--viola-m);padding-top:10px}
@@ -435,8 +436,18 @@ body.compact .rl-tab{font-size:calc(14px*var(--tz,1));padding:3px 11px}
 .btn.quit{background:linear-gradient(#a8443a,#7a1a14 60%,#5a120d);box-shadow:0 3px 0 #3a0b08,0 6px 14px #0008,inset 0 1px 0 #fff4}
 
 body.compact[data-screen="build"] #audbar{top:6px;bottom:auto}
-#audbar{position:fixed;right:8px;bottom:8px;z-index:60;display:flex;gap:6px;opacity:.55;transition:opacity .2s}#audbar:hover{opacity:1}
-#audbar button{width:30px;height:30px;border-radius:50%;border:2px solid var(--viola-m);background:#12091f;color:var(--crema);cursor:pointer;font-size:calc(14px*var(--tz,1));line-height:1;padding:0}#audbar button.on{border-color:var(--viola-l)}
+#audbar{position:fixed;right:10px;bottom:10px;z-index:60;display:flex;gap:8px;opacity:.92;transition:opacity .2s}#audbar:hover{opacity:1}
+#audbar button{width:40px;height:40px;border-radius:50%;border:2px solid var(--viola-m);background:#12091f;color:#b9a8d6;cursor:pointer;line-height:0;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #000a}
+#audbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#audbar button svg .fl{fill:currentColor;stroke:none}
+#audbar button:hover{border-color:var(--viola-l);color:#fff}
+#audbar button.on{border-color:var(--viola-l);background:#2a1650;color:#fff}
+#audbar button:not(.on):not([data-gloss]){color:#8d7fa6}
+body.compact #pick{padding-bottom:150px}  /* spazio per i pulsanti audio in basso a destra */
+body.compact[data-screen="game"] #audbar,body.compact[data-screen="map"] #audbar{flex-direction:column;gap:6px;right:6px;bottom:6px}
+body.compact[data-screen="game"] #audbar button,body.compact[data-screen="map"] #audbar button{width:38px;height:38px}
+body.compact[data-screen="game"] #logbox{padding-bottom:calc(150px/var(--z,.5))}  /* il registro scorre sopra i pulsanti audio */
+body.compact #audbar button{width:44px;height:44px}body.compact #audbar button svg{width:24px;height:24px}
 /* ===== Orologio di turno (stile scacchi) ===== */
 .clk{display:inline-flex;gap:6px;align-items:baseline;border:2px solid var(--viola-m);border-radius:999px;background:#12091f;padding:1px 11px;font-size:calc(13px*var(--tz,1));color:var(--muted);font-variant-numeric:tabular-nums;transition:.2s}
 .clk b{font-size:calc(15px*var(--tz,1));color:var(--crema);font-weight:700}
@@ -627,6 +638,11 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 .card .ty{color:#6b4a2a;font-size:9.5px}
 .card .box{background:none;color:#2a1a10;border-radius:0;border-top:1px solid #8a5a2a66;box-shadow:none;font-size:11.5px;padding:3px 3px 1px;margin-top:2px}
 .card .box.mid p{font-size:10.5px}.card .box.long p{font-size:9.5px;line-height:1.12}
+/* adattamento automatico (fitCard): testo lungo → il testo si rimpicciolisce, poi l'ovale, poi si tronca; le soglie restano dentro la carta */
+.card .box[data-fit] p{font-size:var(--bf)!important;line-height:1.1!important}
+.card .box[data-fit] em{font-size:calc(var(--bf)*1.05)!important}
+.card.fitw .win{height:var(--wh)!important}
+.card .box p.clamp{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:var(--lc)}
 .card .box em{color:#6a2a9c}
 .card .gem{border-color:#f0dfb8}
 .card:not(.no):not(.mad){box-shadow:0 0 0 1px #1d1020,0 0 14px -2px #7be07b88,0 7px 14px #000c,inset 0 0 22px #8a5a2a55}
@@ -660,7 +676,7 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 .bubble{position:absolute;z-index:30;max-width:230px;padding:9px 14px;border-radius:16px;background:#fff;color:#1d1020;font-family:var(--serif);font-size:calc(17px*var(--tz,1));line-height:1.2;border:2px solid #1d1020;box-shadow:0 5px 16px #000a;animation:bpop .3s cubic-bezier(.2,1.7,.4,1);pointer-events:none}
 .bubble::after{content:"";position:absolute;width:16px;height:16px;background:#fff;border:2px solid #1d1020;border-top:0;border-right:0;transform:rotate(-45deg)}
 .bubble.e{top:48px;left:calc(50% + 80px)}.bubble.e::after{left:-9px;top:20px;transform:rotate(45deg);border:2px solid #1d1020;border-top:0;border-right:0}
-.bubble.p{left:12px;bottom:262px}.bubble.p::after{left:22px;bottom:-9px;transform:rotate(-45deg)}
+.bubble.p{left:14px;top:22px;max-width:185px}.bubble.p::after{left:-9px;top:20px;transform:rotate(45deg);border:2px solid #1d1020;border-top:0;border-right:0}
 @keyframes bpop{from{transform:scale(.3);opacity:0}}
 .msay{position:absolute;left:26px;bottom:24px;z-index:20;display:flex;gap:12px;align-items:center;max-width:430px;background:#fff;color:#1d1020;border:2px solid #1d1020;border-radius:16px;padding:8px 18px 8px 10px;font-family:var(--serif);font-size:19px;box-shadow:0 5px 16px #000a;animation:bpop .3s cubic-bezier(.2,1.7,.4,1)}.msay p{margin:0;color:#1d1020}
 
@@ -737,7 +753,7 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 #pick{position:relative}
 /* Telefono in verticale: il gioco è pensato per lo schermo orizzontale */
 #rot{display:none;position:fixed;inset:0;z-index:200;background:radial-gradient(circle,#2a1450,#08040f);color:var(--crema);text-align:center;padding:30px;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:18px}
-#rot .ph{font-size:64px;animation:rotph 2.4s ease-in-out infinite}@keyframes rotph{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+#rot .ph{width:132px;height:132px;display:flex;align-items:center;justify-content:center;animation:rotph 2.4s ease-in-out infinite}#rot .ph svg{width:100%;height:100%;fill:none;stroke:#e8d9ff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px #a855f7aa)}#rot .ph svg .scr{fill:#3a1a66;stroke:none}@keyframes rotph{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #rot button{font:inherit;font-size:17px;background:#3a1a66;border:2px solid var(--viola-l);color:var(--crema);border-radius:999px;padding:12px 22px;cursor:pointer;min-height:48px}
 #rot b{font-family:var(--serif);font-weight:normal;font-size:34px}#rot span{font-size:19px;line-height:1.4;max-width:300px}#rot .btns{flex-direction:column;align-items:stretch;gap:12px;margin-top:8px}
 @media (orientation:portrait) and (max-width:700px){body:not(.rotok) #rot{display:flex}}
@@ -764,7 +780,7 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 </style>
 </head>
 <body data-portal="none">
-<div id="rot"><div class="ph">📱</div><b>Ruota il telefono</b><span>Il Necronomicon si legge meglio in orizzontale.</span><div class="btns"><button onclick="goLandscape()">Schermo intero in orizzontale</button><button onclick="document.body.classList.add('rotok')">Continua comunque</button></div></div>
+<div id="rot"><div class="ph"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="5" width="26" height="54" rx="5"/><rect class="scr" x="23" y="12" width="18" height="36" rx="1.5"/><path d="M29 54h6"/></svg></div><b>Ruota il telefono</b><span>Il Necronomicon si legge meglio in orizzontale.</span><div class="btns"><button onclick="goLandscape()">Schermo intero in orizzontale</button><button onclick="document.body.classList.add('rotok')">Continua comunque</button></div></div>
 <div id="app" data-screen="pick">
 
   <section id="pick" class="screen">
@@ -1697,7 +1713,11 @@ function audToggle(kind) {
 }
 function audBar() {
   const b = $('#audbar'); if (!b) return;
-  b.innerHTML = `<button data-gloss title="Glossario (G)">📖</button><button data-aud="music" class="${AUD.musicOn ? 'on' : ''}" title="Musica">${AUD.musicOn ? '🎵' : '🔇'}</button><button data-aud="sfx" class="${AUD.sfxOn ? 'on' : ''}" title="Effetti sonori">${AUD.sfxOn ? '🔊' : '🔈'}</button>`;
+  const X = '<path d="M3 3l18 18"/>', V = c => `<svg viewBox="0 0 24 24" aria-hidden="true">${c}</svg>`;
+  const book = V('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>');
+  const note = V('<path d="M9 18V6l10-2v12"/><circle class="fl" cx="6.5" cy="18" r="2.5"/><circle class="fl" cx="16.5" cy="16" r="2.5"/>' + (AUD.musicOn ? '' : X));
+  const spk = V('<path class="fl" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>' + (AUD.sfxOn ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : X));
+  b.innerHTML = `<button data-gloss title="Glossario (G)" aria-label="Glossario">${book}</button><button data-aud="music" class="${AUD.musicOn ? 'on' : ''}" title="Musica: ${AUD.musicOn ? 'attiva' : 'spenta'}" aria-label="Musica ${AUD.musicOn ? 'attiva' : 'spenta'}">${note}</button><button data-aud="sfx" class="${AUD.sfxOn ? 'on' : ''}" title="Effetti sonori: ${AUD.sfxOn ? 'attivi' : 'spenti'}" aria-label="Effetti sonori ${AUD.sfxOn ? 'attivi' : 'spenti'}">${spk}</button>`;
 }
 function audMood(m) { AUD.mood = m; }
 /** Nota con inviluppo; `bus` = destinazione (musica o effetti). */
@@ -3406,7 +3426,19 @@ function renderArena() {
     <div class="row mine">${p.board.map(c => boardCard(c, 'p')).join('') || '<span class="empty">il tuo campo è vuoto</span>'}</div>
     <div class="pstrip">${clkHtml('clkP', 'Tu')}${(() => { const cs = coachStep(); return cs ? `<b class="coach">${cs.t}</b>` : myTurn ? 'Clicca una creatura in Attacco per colpire · ⚔/🛡 cambiano postura' : 'Turno nemico…'; })()}${p.discount ? '<span class="rchip" title="Risonanza: la prossima carta costa 1 Mana in meno">✦ Risonanza −1 Mana</span>' : ''}</div>
     <div class="hand" style="--ml:${-handOverlap(p.hand.length)}px">${p.hand.map((c, i) => handCard(c, i, p.hand.length)).join('')}</div>${bubHtml()}`;
-  requestAnimationFrame(() => { const hd = document.querySelector('#arena .hand'); if (hd && G) hd.style.setProperty('--ml', -handOverlap(G.p.hand.length) + 'px'); });   // ricalcola a layout assestato (la larghezza dell'arena può cambiare dopo fit())
+  requestAnimationFrame(() => { const hd = document.querySelector('#arena .hand'); if (hd && G) hd.style.setProperty('--ml', -handOverlap(G.p.hand.length) + 'px'); 
+    if (IS_TOUCH) {                                                                          // touch: papiro accanto alla carta aperta (peek); si chiude con lei
+      const pk = document.querySelector('#arena .hand .card.peek'), bx = $('#cinfo');
+      if (pk) {
+        const ps = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ps')) || 1.6, ar = $('#arena').getBoundingClientRect();
+        pk.style.removeProperty('--px'); const f = cardFinalRect(pk, ps);
+        const mg = 16, dx = f.left < ar.left + mg ? ar.left + mg - f.left : f.right > ar.right - mg ? ar.right - mg - f.right : 0;     // carta ingrandita sempre dentro l'arena (16px: le gemme d'angolo sporgono)
+        if (dx) pk.style.setProperty('--px', (dx / VIEW.z) + 'px');
+        if (UI.peekInfo !== UI.peek || bx.style.display !== 'block') { UI.peekInfo = UI.peek; UI.infoEl = pk; showInfo(pk); }
+      }
+      else if (UI.peekInfo != null) { UI.peekInfo = null; UI.infoEl = null; hideInfo(); }
+    }
+  });
 }
 /** Primo scontro guidato: passo corrente (id = body[data-tip] per l'evidenziazione) e testo del banner. */
 function coachStep() {
@@ -3680,7 +3712,7 @@ const PACTS = {
 function choosePact(done) {
   const m = metaGet(), pool = Object.keys(PACTS).filter(k => !PACTS[k].need || (m.wins || 0) >= PACTS[k].need), offer = pickN(pool, 3);
   options('Un Patto con il Necronomicon', `Ogni patto dà un vantaggio e chiede qualcosa in cambio, per tutta la run.${m.wins ? ` Vittorie: ${m.wins}.` : ''}`, [
-    ...offer.map(k => ({ t: PACTS[k].n, d: PACTS[k].d, fn: () => { RUN.pact = k; PACTS[k].run(); RUN.hp = Math.min(RUN.hp, 100 - RUN.fol); save(); showMap(); closeModal(); toast(PACTS[k].n + ' stretto.'); done(); } })),
+    ...offer.map(k => ({ t: PACTS[k].n, d: PACTS[k].d, fn: () => { RUN.pact = k; PACTS[k].run(); RUN.hp = Math.min(RUN.hp, 100 - RUN.fol); save(); showMap(); closeModal(); done(); } })),
     { t: 'Nessun patto', d: 'Parti com\'eri.', fn: () => { closeModal(); done(); } }]);
 }
 
@@ -3718,16 +3750,42 @@ function cinfoHtml({ c, d, base }) {
   return `<h4>${d0.n}</h4><div class="mxr base${lv ? '' : ' on'}"><b>🛡 Lucida${lv ? '' : ' · ATTIVA'} · controllo tuo</b><p>${d0.txt}</p><small>${ctrl}</small></div>${rows}
     <div class="mxf">Follia ora <b>${f}</b>${nxt ? ` · prossima soglia a ${nxt} (mancano ${nxt - f})` : ' · oltre l\'ultima soglia'}</div>`;
 }
-function showInfo(el) {
-  const box = $('#cinfo'), inf = infoOf(el.dataset.info); if (!inf) return hideInfo();
-  box.innerHTML = cinfoHtml(inf); box.style.display = 'block'; box.style.visibility = 'hidden';
-  const r = el.getBoundingClientRect(), z = VIEW.z, w = 300 * z, h = box.offsetHeight * z, hand = el.classList.contains('hc');
-  let x = hand ? r.left + r.width / 2 - w / 2 : (r.right + 14 + w > innerWidth ? r.left - w - 14 : r.right + 14);
-  const pd = IS_TOUCH ? 1 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pd')) || 1.4;   // la carta in mano si ingrandisce: il box sta sopra il suo bordo ingrandito
-  let y = hand ? r.top - ((1.3 * 188 * (pd - 1) + 64 * pd) * z) - h - 8 : r.top;
-  box.style.left = clamp(x, 6, innerWidth - w - 6) + 'px'; box.style.top = clamp(y, 6, innerHeight - h - 6) + 'px'; box.style.visibility = 'visible';
+/** Rettangolo FINALE (a ingrandimento concluso) di una carta in mano, in px di schermo: calcolato dal layout, non dalla transizione in corso. */
+function cardFinalRect(el, s) {
+  const z = VIEW.z, app = $('#app').getBoundingClientRect();
+  let ox = 0, oy = 0;
+  for (let n = el; n && n.id !== 'app'; n = n.offsetParent) { ox += n.offsetLeft; oy += n.offsetTop; const pp = n.offsetParent; if (pp && pp.id !== 'app') { ox += pp.clientLeft; oy += pp.clientTop; } }   // clientLeft/Top: il bordo del contenitore non è in offsetLeft
+  const org = getComputedStyle(el).transformOrigin.split(' ').map(parseFloat);           // origine della scala, px non scalati
+  const px = parseFloat(el.style.getPropertyValue('--px')) || 0;                           // spostamento orizzontale (touch: tiene la carta dentro l'arena)
+  const left = app.left + ox * z + org[0] * z * (1 - s) + px * z;
+  return { left, right: left + el.offsetWidth * z * s, top: app.top + oy * z + org[1] * z * (1 - s) - 64 * s * z };
 }
-const hideInfo = () => { const b = $('#cinfo'); if (b) b.style.display = 'none'; };
+let infoT = 0;
+function showInfo(el) {
+  clearTimeout(infoT);
+  const box = $('#cinfo'), inf = infoOf(el.dataset.info); if (!inf) return hideInfo();
+  const hand = el.classList.contains('hc');
+  if (hand && IS_TOUCH && !el.classList.contains('peek')) return hideInfo();  // touch: il papiro compare solo per la carta aperta col primo tap, accanto a lei
+  box.innerHTML = cinfoHtml(inf); box.style.display = 'block'; box.style.visibility = 'hidden';
+  const z = VIEW.z;                                                          // z: scala del layout (per posizionare); zt: scala del papiro, ridotta se non ci sta in altezza
+  box.style.transform = '';
+  const zt = z * Math.min(1, (innerHeight - 12) / (box.offsetHeight * z));
+  box.style.transform = `scale(${zt})`;
+  const w = 300 * zt, h = box.offsetHeight * zt;
+  if (!hand) {                                                               // creatura sul campo: accanto
+    const r = el.getBoundingClientRect(), x = r.right + 14 + w > innerWidth ? r.left - w - 14 : r.right + 14;
+    box.style.left = clamp(x, 6, innerWidth - w - 6) + 'px'; box.style.top = clamp(r.top, 6, innerHeight - h - 6) + 'px'; box.style.visibility = 'visible'; return;
+  }
+  const place = () => {                                                      // carta in mano: rettangolo FINALE dell'ingrandimento, calcolato dal layout (non dalla transizione in corso)
+    if (UI.infoEl !== el || !el.isConnected) return;
+    const pd = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(IS_TOUCH ? '--ps' : '--pd')) || 1.6;   // scala finale della carta: --ps al tap, --pd all'hover
+    const f = cardFinalRect(el, pd), left = f.left, top = f.top, right = f.right;
+    let x = right + 12; if (x + w > innerWidth - 6) x = left - 12 - w;
+    box.style.left = clamp(x, 6, innerWidth - w - 6) + 'px'; box.style.top = clamp(top, 6, innerHeight - h - 6) + 'px'; box.style.visibility = 'visible';
+  };
+  infoT = setTimeout(place, 60);
+}
+const hideInfo = () => { clearTimeout(infoT); const b = $('#cinfo'); if (b) b.style.display = 'none'; };
 document.addEventListener('click', e => {
   const t = e.target;
   if (UI.dlg) { if (t.closest('[data-dlgskip]')) return dlgEnd(); if (t.closest('[data-dlg]')) return dlgNext(); }
@@ -3823,8 +3881,15 @@ function fit() {
     let ok = false;
     const sumView = scr === 'build' && UI.build && UI.build.picks.length === PACKS_N;   // riepilogo finale: contenuto diverso, scala propria
     const mk = scr === 'build' && compact ? .94 : 1;                                   // telefono: margine perché i passi con più testo non facciano scendere ancora la scala
-    const cap = scr === 'build' && UI.build && !sumView ? (UI.build.zCap || 1.3) : Infinity;   // draft: la scala parte da un tetto moderato e può solo scendere, così gli elementi non cambiano misura fra una scelta e l'altra
-    for (const k of [1.7, 1.55, 1.4, 1.28, 1.18, 1.1, 1.04, 1, .95, .9, .85, .8, .75, .7, .65, .6, .55, .5]) { if (base * k * mk > cap * 1.0001) continue; apply(clamp(base * k * mk, .34, 1.7)); if (fits()) { ok = true; break; } }
+    const cap = scr === 'build' && UI.build ? (sumView ? (UI.build.zCap || Infinity) : (UI.build.zCap || 1.3)) : Infinity;   // draft: la scala parte da un tetto moderato e può solo scendere, così gli elementi non cambiano misura fra una scelta e l'altra
+    const search = () => { for (const k of [1.7, 1.55, 1.4, 1.28, 1.18, 1.1, 1.04, 1, .95, .9, .85, .8, .75, .7, .65, .6, .55, .5]) { if (base * k * mk > cap * 1.0001) continue; apply(clamp(base * k * mk, .34, 1.7)); if (!compact && scr === 'build' && typeof fitPackCards === 'function') fitPackCards(); if (fits()) return true; } return false; };   // desktop: lo zoom delle carte si ricalcola a ogni scala provata, così la misura non dipende dal render precedente (su telefono le carte si adattano all'altezza e falserebbero il confronto)
+    const bEl = document.getElementById('build'), setLv = n => { if (bEl) { bEl.classList.toggle('sumtight', n >= 1); bEl.classList.toggle('sumtight2', n >= 2); } };
+    setLv(0); ok = search();
+    if (sumView && bEl && cap < Infinity && (!ok || VIEW.z < cap * .999)) {          // riepilogo: stessa scala delle scelte. Se non ci sta: 1) testi dei pacchetti a 2 righe, 2) via la riga dei chip (ripete i nomi); solo dopo si rimpicciolisce tutto
+      let bestN = 0, bestZ = ok ? VIEW.z : 0;
+      for (const n of [1, 2]) { setLv(n); if (search() && VIEW.z > bestZ * 1.0001) { bestN = n; bestZ = VIEW.z; if (bestZ >= cap * .999) break; } }
+      setLv(bestN); ok = search();
+    }
     if (ok && scr === 'build' && UI.build && !sumView) UI.build.zCap = VIEW.z;   // cerca la scala più grande che entra, anche più piccola della base
     if (!ok) apply(clamp(base * .5, .34, 1.7));                              // niente entra nemmeno al minimo: scroll solo come ultima risorsa
   }
@@ -3844,6 +3909,31 @@ function ritualSVG() {
 document.documentElement.style.setProperty('--ritual', `url("data:image/svg+xml,${encodeURIComponent(ritualSVG())}")`);
 try { const pc = document.getElementById('pickcult'); if (pc) pc.innerHTML = cultSVG('cultista'); } catch (e) { /* decorazione */ }
 audBar(); renderPick();
+
+/** Adatta il testo di una carta in modo che le soglie di Follia (o il testo) restino dentro la carta: riduce il testo, poi l'ovale, infine tronca con «…». */
+function fitCard(c) {
+  const b = c.querySelector('.box'), p = b && b.querySelector('p');
+  if (!p || !c.clientHeight) return;                                              // nascosta: si riprova al prossimo render
+  const m = c.querySelector('.mxs'), end = () => { const e = m || b; return e.offsetTop + e.offsetHeight; }, lim = c.clientHeight - 13;     // 13px: come le carte con poco testo, le soglie restano sopra il rullo in basso
+  c.classList.remove('fitw'); c.style.removeProperty('--wh'); b.removeAttribute('data-fit'); b.style.removeProperty('--bf'); p.classList.remove('clamp'); p.style.removeProperty('--lc');
+  if (end() <= lim) return;
+  const f0 = parseFloat(getComputedStyle(p).fontSize) || 10;
+  for (const [f, wh] of [[9, 72], [8.5, 64], [8, 56], [7.5, 50]]) {              // [px del testo, px dell'ovale]
+    b.dataset.fit = '1'; b.style.setProperty('--bf', Math.min(f, f0) + 'px');
+    if (wh < 72) { c.classList.add('fitw'); c.style.setProperty('--wh', wh + 'px'); }
+    if (end() <= lim) return;
+  }
+  const lh = parseFloat(getComputedStyle(p).lineHeight) || 8, room = lim - (end() - p.offsetHeight);
+  p.classList.add('clamp'); p.style.setProperty('--lc', Math.max(1, Math.floor(room / lh)));
+}
+{
+  const q = new Set(); let tm = 0;
+  const run = () => { tm = 0; q.forEach(c => { if (c.isConnected) fitCard(c); }); q.clear(); };
+  const add = n => { if (n.nodeType !== 1 || n.closest('#cinfo')) return; if (n.matches('.card')) q.add(n); n.querySelectorAll('.card').forEach(c => q.add(c)); };
+  new MutationObserver(ms => { ms.forEach(mu => mu.addedNodes.forEach(add)); if (q.size && !tm) tm = setTimeout(run, 0); }).observe(document.body, { childList: true, subtree: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { document.querySelectorAll('.card').forEach(c => q.add(c)); if (!tm) tm = setTimeout(run, 0); });
+  window.fitAllCards = () => document.querySelectorAll('.card').forEach(fitCard);
+}
 </script>
 </body>
 </html>
