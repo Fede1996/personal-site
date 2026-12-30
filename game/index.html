@@ -74,8 +74,9 @@ h1,h2{font-family:var(--serif);font-weight:normal;margin:0;letter-spacing:.02em}
 #arena{flex:1;display:flex;flex-direction:column;min-width:0;gap:0;position:relative;border:6px solid var(--viola-m);border-radius:18px;
   background:radial-gradient(ellipse at 50% 50%,#4a2c7a 0%,#2e1b4d 55%,#1c1030 100%);box-shadow:inset 0 0 60px #000c,0 0 0 2px var(--ink-d),0 8px 30px #000a;overflow:hidden}
 #arena::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 6px);mix-blend-mode:overlay}
-#logbox{width:calc(210px*var(--tz,1));flex:none;border:3px solid var(--viola-m);border-radius:14px;background:#150c24;padding:8px 10px;font-size:calc(12.5px*var(--tz,1));line-height:1.35;overflow:auto;box-shadow:inset 0 0 14px #000a}
-#logbox div{padding:3px 0;border-bottom:1px dotted #3a2a58;color:#c9bad9}
+#logbox{width:calc(210px*var(--tz,1));flex:none;border:3px solid var(--viola-m);border-radius:14px;background:#150c24;padding:8px 10px;font-size:calc(12.5px*var(--tz,1));line-height:1.35;overflow:hidden;display:flex;flex-direction:column;min-height:0;box-shadow:inset 0 0 14px #000a}
+#logbox .loglines{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+#logbox .loglines>div{padding:3px 0;border-bottom:1px dotted #3a2a58;color:#c9bad9}
 #logbox .p{color:var(--crema)}#logbox .e{color:#ff9f93}#logbox .m{color:#c9a2ff}#logbox .x{color:var(--mana)}
 .bar{height:13px;background:#12091f;border:2px solid var(--viola-m);border-radius:8px;position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 60%,#000));transition:width .35s}
@@ -118,7 +119,7 @@ h1,h2{font-family:var(--serif);font-weight:normal;margin:0;letter-spacing:.02em}
 .emana{min-width:120px;font-size:calc(13px*var(--tz,1));color:var(--muted)}
 .ribbon{display:inline-block;max-width:100%;background:linear-gradient(#3a1a66,#2a1250);border:1.5px solid var(--crema);border-radius:4px;padding:1px 10px;
   font-family:var(--serif);font-size:calc(15px*var(--tz,1));line-height:1.25;box-shadow:0 2px 4px #000a}
-.row{display:flex;gap:14px;justify-content:center;align-items:center;min-height:140px;flex:1;position:relative;z-index:1;padding:6px 12px 22px}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;min-height:0;flex:1 1 0;position:relative;z-index:1;padding:6px 12px 22px}
 .row.enemy{border-bottom:2px solid #ffffff18}
 .row.mine{border-top:2px solid #ffffff18}
 .row .empty{color:#ffffff22;font-family:var(--serif);font-size:22px;letter-spacing:.1em}
@@ -189,7 +190,7 @@ body:not(.touch) .hand .card.hc:hover .hbridge{display:block;position:absolute;l
 /* ===== Touch: tocca una carta per leggerla ingrandita, tocca di nuovo per giocarla ===== */
 .touch .hand .card.hc:hover{transform:translateY(var(--y,0)) rotate(var(--r,0))}
 .touch .hand .card.hc.peek{transform:translateX(var(--px,0px)) translateY(calc(-64px*var(--ps,1.6))) rotate(0) scale(var(--ps,1.6));z-index:40;box-shadow:0 0 0 2px var(--ink-d),0 0 0 4px #ffe27a,0 12px 30px #000}
-.touch .hand .card.hc.peek::after{content:"Tocca ancora per giocare";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:max-content;box-sizing:border-box;white-space:nowrap;z-index:2;background:#ffe27a;color:#2a1a10;font-size:10px;font-weight:700;line-height:1.35;padding:3px 10px;border-radius:999px}
+.touch .hand .card.hc.peek::after{content:"Tocca ancora per giocare";position:absolute;left:50%;right:auto;top:auto;bottom:-28px;height:auto;min-height:0;transform:translateX(-50%);width:max-content;box-sizing:border-box;white-space:nowrap;z-index:2;background:#ffe27a;color:#2a1a10;border:2px solid #7a4a10;box-shadow:0 2px 8px #000a;font-size:11px;font-weight:700;line-height:1.3;padding:3px 12px;border-radius:999px}   /* height:auto e bordo propri: il rullo ::after della carta ha height:14px e tagliava il testo */
 .touch .hand .card.hc.peek.no::after{content:"Non giocabile ora";background:#d9d2e6}
 .touch .hand .card.hc.peek .box{font-size:11.5px}
 /* ===== Overlay / toast ===== */
@@ -398,7 +399,9 @@ body.compact .mapgrid .node{flex-direction:row;flex-wrap:wrap;align-content:cent
 .pvtop h3{display:flex;align-items:center;gap:10px}.pvtop h3>.ico,.pvtop h3 .ico.gi{width:1.4em;height:1.4em}
 
 /* ---- primo scontro guidato ---- */
-.pstrip .coach{background:#ffe27a;color:#2a1a10;border:2px solid #7a4a10;border-radius:10px;padding:4px 12px;font-size:calc(13px*var(--tz,1));font-weight:600;box-shadow:0 2px 10px #000a;animation:tipglow .9s infinite alternate}
+#arena .pstrip{z-index:2;pointer-events:none;height:calc(19px*var(--tz,1));align-items:center;white-space:nowrap;overflow:visible}#arena .pstrip .clk{pointer-events:auto}   /* altezza FISSA: il suggerimento è sovrapposto (absolute), così mano e nemico non si spostano fra un turno e l'altro */
+#arena .pstrip.cdn{z-index:5}.pstrip.cdn .coach{bottom:auto;top:calc(100% - 4px)}   /* con creature in campo il suggerimento va SOTTO la striscia (sulla cima della mano), così non copre i pulsanti ⚔/🛡 sotto le creature */
+.pstrip .coach{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);width:max-content;white-space:normal;text-align:center;line-height:1.25;max-width:78%;background:#ffe27a;color:#2a1a10;border:2px solid #7a4a10;border-radius:12px;padding:6px 14px;font-size:calc(15px*var(--tz,1));font-weight:700;box-shadow:0 2px 10px #000a;animation:tipglow .9s infinite alternate}
 body[data-tip="end"] .btn.end,body[data-tip="strike"] .row.mine .mn.atk{outline:3px solid #ffe27a;outline-offset:3px;border-radius:12px;animation:tipglow .7s infinite alternate}
 
 /* ---- pannello sinistro semplificato ---- */
@@ -446,7 +449,7 @@ body.compact[data-screen="build"] #audbar{top:6px;bottom:auto}
 body.compact #pick{padding-bottom:150px}  /* spazio per i pulsanti audio in basso a destra */
 body.compact[data-screen="game"] #audbar,body.compact[data-screen="map"] #audbar{flex-direction:column;gap:6px;right:6px;bottom:6px}
 body.compact[data-screen="game"] #audbar button,body.compact[data-screen="map"] #audbar button{width:38px;height:38px}
-body.compact[data-screen="game"] #logbox{padding-bottom:calc(150px/var(--z,.5))}  /* il registro scorre sopra i pulsanti audio */
+body.compact[data-screen="game"] #logbox .loglines{padding-bottom:calc(150px/var(--z,.5))}  /* il registro scorre sopra i pulsanti audio */
 body.compact #audbar button{width:44px;height:44px}body.compact #audbar button svg{width:24px;height:24px}
 /* ===== Orologio di turno (stile scacchi) ===== */
 .clk{display:inline-flex;gap:6px;align-items:baseline;border:2px solid var(--viola-m);border-radius:999px;background:#12091f;padding:1px 11px;font-size:calc(13px*var(--tz,1));color:var(--muted);font-variant-numeric:tabular-nums;transition:.2s}
@@ -459,12 +462,12 @@ body.compact #audbar button{width:44px;height:44px}body.compact #audbar button s
 .cchip:hover{border-color:var(--viola-l)}.cchip.on{border-color:var(--crema);background:var(--viola)}
 .clockrow{align-items:center;gap:8px}.clockrow>span{color:var(--muted);font-size:calc(13px*var(--tz,1));margin-right:4px}
 /* suggerimenti del tutorial (in cima al log) */
-#logbox .tip{position:sticky;top:0;z-index:3;margin:-4px -4px 10px;padding:12px 13px;border:3px solid #ffe27a;border-radius:12px;background:var(--crema);color:var(--ink);box-shadow:0 0 0 2px var(--ink-d),0 0 26px 2px #ffe27a99;animation:glow2 1s infinite alternate}
+#logbox .tip{flex:none;max-height:calc(var(--H,800px) - 40px);overflow:auto;margin:0 0 8px;padding:12px 13px;border:3px solid #ffe27a;border-radius:12px;background:var(--crema);color:var(--ink);box-shadow:0 0 0 2px var(--ink-d),0 0 26px 2px #ffe27a99;animation:glow2 1s infinite alternate}
 @keyframes glow2{to{box-shadow:0 0 0 2px var(--ink-d),0 0 40px 6px #ffe27add}}
 #logbox .tip b{display:block;font-family:var(--serif);font-weight:normal;font-size:22px;color:var(--viola);margin-bottom:4px}
 #logbox .tip p{margin:0 0 8px;font-size:calc(14px*var(--tz,1));line-height:1.45;color:var(--ink)}
-#logbox .tip .btn{padding:3px 14px}
-#logbox .tip .tipoff{background:none;border:0;color:var(--grigio);font-size:calc(12.5px*var(--tz,1));text-decoration:underline;padding:0 0 0 8px}
+#logbox .tip .btn{padding:5px 18px;font-size:calc(14px*var(--tz,1))}
+#logbox .tip .tipoff{background:none;border:0;color:#5a4a68;font-size:calc(13.5px*var(--tz,1));text-decoration:underline;padding:6px 0 0}
 /* l'elemento di cui parla il suggerimento si illumina (body[data-tip]) */
 @keyframes tipglow{from{outline-color:#ffe27a00}to{outline-color:#ffe27a}}
 body[data-tip="start"] .hand .card.hc:not(.no),body[data-tip="clock"] .clk,body[data-tip="rest"] .row.mine .mn.rest .win,body[data-tip="attack"] .row.mine .pbtn,
@@ -3405,7 +3408,9 @@ function handOverlap(n) {
   if (n < 2) return 0;
   const ar = document.getElementById('arena'), tz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tz')) || 1;
   const avail = (ar && ar.clientWidth ? ar.clientWidth - 44 : VIEW.w - (document.body.classList.contains('compact') ? 200 + 150 : 236 + 210) * tz - 20 - 20 - 12 - 24);   // larghezza reale dell'arena (i pannelli crescono con --tz)
-  return Math.max(-4, Math.ceil((n * 134 - avail) / (n - 1)));   // distanza massima 4px: con rotazione e gemme la mano non tocca i bordi
+  const c0 = document.querySelector('#arena .hand .card'), lw = (c0 && c0.offsetWidth) || 134;   // larghezza di layout della carta
+  const vw = c0 ? c0.getBoundingClientRect().width / (VIEW.z || 1) : lw;                          // larghezza VISIVA (zoom/rotazione la allargano): con 6-8 carte la mano usciva dall'arena
+  return Math.max(-4, Math.ceil(lw - (avail - Math.max(vw, lw)) / (n - 1)));   // distanza massima 4px: con rotazione e gemme la mano non tocca i bordi
 }
 
 function renderArena() {
@@ -3424,7 +3429,7 @@ function renderArena() {
     </div>
     <div class="row enemy">${e.board.map(c => boardCard(c, 'e')).join('') || '<span class="empty">campo nemico vuoto</span>'}</div>
     <div class="row mine">${p.board.map(c => boardCard(c, 'p')).join('') || '<span class="empty">il tuo campo è vuoto</span>'}</div>
-    <div class="pstrip">${clkHtml('clkP', 'Tu')}${(() => { const cs = coachStep(); return cs ? `<b class="coach">${cs.t}</b>` : myTurn ? 'Clicca una creatura in Attacco per colpire · ⚔/🛡 cambiano postura' : 'Turno nemico…'; })()}${p.discount ? '<span class="rchip" title="Risonanza: la prossima carta costa 1 Mana in meno">✦ Risonanza −1 Mana</span>' : ''}</div>
+    <div class="pstrip${(() => { const cs = coachStep(); return cs && !(cs.id === 'start' && !p.board.length) ? ' cdn' : ''; })()}">${clkHtml('clkP', 'Tu')}${(() => { const cs = coachStep(); return cs ? `<b class="coach">${cs.t}</b>` : myTurn ? 'Clicca una creatura in Attacco per colpire · ⚔/🛡 cambiano postura' : 'Turno nemico…'; })()}${p.discount ? '<span class="rchip" title="Risonanza: la prossima carta costa 1 Mana in meno">✦ Risonanza −1 Mana</span>' : ''}</div>
     <div class="hand" style="--ml:${-handOverlap(p.hand.length)}px">${p.hand.map((c, i) => handCard(c, i, p.hand.length)).join('')}</div>${bubHtml()}`;
   requestAnimationFrame(() => { const hd = document.querySelector('#arena .hand'); if (hd && G) hd.style.setProperty('--ml', -handOverlap(G.p.hand.length) + 'px'); 
     if (IS_TOUCH) {                                                                          // touch: papiro accanto alla carta aperta (peek); si chiude con lei
@@ -3457,7 +3462,11 @@ function tipHtml() {
   const t = TIPS[UI.tip]; if (!t) return '';
   return `<div class="tip"><b>💡 ${t.h}</b><p>${t.t}</p><p><button class="btn sm" data-act="tipok">${UI.tipQ.length ? 'Avanti' : 'Ok'}</button><button class="tipoff" data-act="tipoff">Non mostrare più</button></p></div>`;
 }
-function renderLog() { const el = $('#logbox'); el.innerHTML = tipHtml() + G.log.map(l => `<div class="${l.cls}">${l.msg}</div>`).join(''); el.scrollTop = el.scrollHeight; }
+function renderLog() {
+  const el = $('#logbox');
+  el.innerHTML = tipHtml() + '<div class="loglines">' + G.log.map(l => `<div class="${l.cls}">${l.msg}</div>`).join('') + '</div>';   // il suggerimento sta FUORI dall'area che scorre: non può uscire dallo schermo
+  const ll = el.querySelector('.loglines'); ll.scrollTop = ll.scrollHeight;
+}
 function render() {
   if (!G || UI.fast) return;
   document.body.dataset.portal = G.portal ? G.portal.id : 'none';
