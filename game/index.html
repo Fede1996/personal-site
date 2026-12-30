@@ -1685,12 +1685,12 @@ function summon(side, id) {
 }
 
 /* ---- Mazzo ---- */
-/** Pesca n carte. La Fatica colpisce solo la pescata di inizio turno (turn = true): gli effetti delle carte non la causano. */
-function draw(side, n, turn = false) {
+/** Pesca n carte. A mazzo vuoto scatta la Fatica per ogni pescata mancata (turno, Eco, effetti di carte e rune); fatigue = false la disattiva (mano iniziale). A mano piena la carta pescata brucia. */
+function draw(side, n, fatigue = true) {
   const s = S(side);
   for (let i = 0; i < n && !G.over; i++) {
     if (!s.deck.length) {
-      if (!turn) break;                                     // pescata da carta a mazzo vuoto: non fa nulla
+      if (!fatigue) break;
       s.fat++; log(`Fatica! ${side === 'p' ? 'Il tuo mazzo è vuoto' : `Il mazzo di ${s.name} è vuoto`}.`, 'm');
       banter(side === 'p' ? 'fat' : 'fatE', ghostCard('fat', { side, n: s.fat, who: side === 'p' ? 'Tu' : s.name }));
       hit({ k: 'h', side }, s.fat, 'Fatica');
@@ -2260,7 +2260,7 @@ const GL = {
   riserva:   { cat: 'ru', ic: '🏺', n: 'Riserva', t: 'Il Mana non speso finisce qui (max 5) e paga i costi Residuale.' },
   term:      { cat: 'ru', ic: '🌡️', n: 'Termometro / Potere Runa', t: 'Giocare carte di una Runa carica il suo medaglione. Quando è carico lo usi per il potere (livello in base alla carica).' },
   riso:      { cat: 'ru', ic: '📳', n: 'Risonanza', t: 'Due carte dello stesso Dio di fila: +1 al termometro, o −1 Mana alla prossima carta se è già pieno.' },
-  fatica:    { cat: 'ru', ic: '🥱', n: 'Fatica', t: 'A mazzo vuoto, ogni pescata di turno mancata fa 1, 2, 3… danni e +1 Follia. Non si pesca dagli scarti.' },
+  fatica:    { cat: 'ru', ic: '🥱', n: 'Fatica', t: 'A mazzo vuoto, ogni pescata mancata (di turno o da carte/effetti) fa 1, 2, 3… danni e +1 Follia. Non si pesca dagli scarti.' },
   editto:    { cat: 'ru', ic: '📜', n: 'Editto', t: 'Regola attiva sulla run, scelta al Santuario (uno alla volta).' },
   cultisti:  { cat: 'ru', ic: '🕯️', n: 'Cultisti e Imboscata', t: 'Inseguono sulla mappa. Se ti raggiungono: combatti in svantaggio o tenta la fuga (minigioco).' },
   nebbia:    { cat: 'ru', ic: '🌫️', n: 'Nebbia', t: 'Con Aza oltre 70 i nodi lontani della mappa sono nascosti.' },
@@ -2572,7 +2572,7 @@ function startCombat(type, skipDlg) {
   const ck = !tut && RUN.clock && RUN.clock.base ? RUN.clock : null;
   G.clock = ck ? { p: ck.base * 1000, e: ck.base * 1000, inc: ck.inc * 1000, base: ck.base * 1000, run: 'p', last: performance.now() } : null;
   UI.tip = null; UI.tipQ = []; if (!tut) { tutShow('start'); tutShow('mx'); } if (G.clock) tutShow('clock');
-  draw('p', START.hand + tal('hand')); draw('e', en.hand + (H >= 3 && type !== 'boss' ? 1 : 0) + (tut ? 0 : Math.max(0, DIFF.draw - tal('nodraw'))));
+  draw('p', START.hand + tal('hand'), false); draw('e', en.hand + (H >= 3 && type !== 'boss' ? 1 : 0) + (tut ? 0 : Math.max(0, DIFF.draw - tal('nodraw'))), false);
   if (H >= 4 && type !== 'boss') { G.e.turns = 1; log('Il Culto ti aspettava: il nemico parte con 1 Mana in più.', 'm'); }
   fireRules('battle');                                                                       // Tessuto della Realtà: regole «A inizio scontro»
   log(`Scontro: ${en.name}.`, 'x');
@@ -2595,7 +2595,7 @@ function startTurn(side) {
     if (c.posture === 'rest' || c.stunned) c.posture = 'def';          // fine pausa / paralisi: niente Attacco
     if (c.vuln > 0 && c.posture === 'def' && !c.stunned) c.posture = 'atk';
   });
-  draw(side, 1, true);
+  draw(side, 1);
   if (G.portal && G.portal.id === 'biblioteca' && G.portal.owner === side) { s.mana += 1; if (side === 'p') hit(EH, 2, 'Biblioteca Sommersa'); }
   if (side === 'p') {
     s.lastRunes = []; s.discount = 0;
@@ -3131,7 +3131,7 @@ function showRules() {
       ['Stati', `<b>Paralizzato</b>: niente Attacco. <b>Vulnerabile</b>: niente Difesa e niente Provocazione. <b>Macchiata</b> (carta): costa +1 Mana finché non è purificata.`],
       ['Portali', `Un solo Portale attivo alla volta: uno nuovo sostituisce il vecchio e cambia lo sfondo.`],
       ['Il turno del nemico', `Il nemico non annuncia le mosse, ma accanto al suo ritratto leggi «Ha appena fatto»: le ultime azioni del suo turno (carte giocate, attacchi, danni). La musica si fa stonata man mano che la Follia sale.`],
-      ['Fatica', `A mazzo vuoto, ogni pescata di inizio turno che non puoi fare ti infligge danni crescenti (1, 2, 3…) e +1 Follia; il conteggio riparte a ogni scontro e non si pesca mai dagli scarti. Le carte che ti fanno pescare non causano Fatica: a mazzo vuoto semplicemente non pescano.`],
+      ['Fatica', `A mazzo vuoto, ogni pescata che non puoi fare (inizio turno, Eco, effetti di carte e rune) ti infligge danni crescenti (1, 2, 3…) e +1 Follia; il conteggio riparte a ogni scontro e non si pesca mai dagli scarti.`],
       ['Orologio', `Se scegli un controllo di tempo, ogni scontro ha un orologio stile scacchi: tu e il nemico avete lo stesso tempo, che scorre solo nel proprio turno. A fine turno guadagni l'incremento (massimo 125% del tempo iniziale); il nemico consuma tempo a ogni azione. Se il tuo tempo finisce, perdi lo scontro. Gli ultimi 10 secondi fanno tic. L'orologio si ferma mentre un popup (come questo) è aperto.`]]],
     ['Mazzo e Rune', [['Rune e mazzo', `Scegli 3 Rune (puoi ripeterle), poi un pacchetto da 4 carte per ognuna (più 4 carte base: 16 in tutto). Una carta si gioca solo se hai <b>tutte</b> le sue Rune (da 1 a 3). Dopo ogni scontro scegli 1 carta su 3 da aggiungere.`],
       ['Poteri delle Rune', `Ogni Runa ha un termometro: sale di 1 per ogni carta di quella Runa che giochi, parte da 0 a ogni scontro. Con il medaglione esegui il potere del livello raggiunto (1-3) e azzeri quel termometro. Una Runa scelta 2 volte sale più in fretta (soglie 1·2·3 invece di 1·2·4); scelta 3 volte parte anche dal livello 1.`],
