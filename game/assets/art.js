@@ -186,6 +186,26 @@
     silence: `<path class="p" d="M6 32 C16 14 48 14 58 32 C48 50 16 50 6 32Z"/><path class="n" d="M6 32 H58"/><path class="n" style="stroke-width:3" d="M13 26 L21 38 M21 26 L13 38 M28 24 L36 40 M36 24 L28 40 M43 26 L51 38 M51 26 L43 38"/>`,
     silenced: `<circle class="v" cx="32" cy="32" r="24"/><circle class="w" cx="32" cy="32" r="5"/><path class="n" style="stroke:#fff;stroke-width:4" d="M21 24 q-7 8 0 16 M43 24 q7 8 0 16"/><path class="n" style="stroke:#180c22;stroke-width:10" d="M12 52 L52 12"/><path class="n" style="stroke:#d6334a;stroke-width:5.5" d="M12 52 L52 12"/>`,
   });
+  // immagini uniche per le carte che condividevano lo stesso disegno
+  Object.assign(ICONS, {
+    tyrant: `<path class="y" d="M10 40 L8 14 L22 26 L32 8 L42 26 L56 14 L54 40Z"/><rect class="y" x="10" y="40" width="44" height="8" rx="2"/><circle class="r" cx="32" cy="32" r="4.5"/><path class="r" d="M32 50 C35 54 36 56 36 58 A4 4 0 0 1 28 58 C28 56 29 54 32 50Z"/>`,
+    hush: `<circle class="s" cx="32" cy="32" r="24"/><circle class="k" cx="23" cy="26" r="3"/><circle class="k" cx="41" cy="26" r="3"/><path class="n" d="M23 44 H41"/><rect class="s" x="28.5" y="30" width="8" height="28" rx="4"/>`,
+    usurper: `<g transform="rotate(-22 32 36)"><path class="v" d="M10 44 L8 18 L22 30 L32 12 L42 30 L56 18 L54 44Z"/><rect class="v" x="10" y="44" width="44" height="8" rx="2"/><circle class="r" cx="32" cy="38" r="4"/></g><path class="n" style="stroke:#180c22;stroke-width:7" d="M34 14 L30 28 L40 34 L32 52"/><path class="n" style="stroke:#f4e7c8;stroke-width:3" d="M34 14 L30 28 L40 34 L32 52"/>`,
+    maze: `<rect x="6" y="6" width="52" height="52" rx="4"/><path class="n" style="stroke-width:3" d="M13 52 V13 H51 V45 H21 V21 H43 V37 H29 V29"/>`,
+    vial: `<path d="M26 8 H38 V12 H36 V24 L48 46 C51 53 46 59 40 59 H24 C18 59 13 53 16 46 L28 24 V12 H26Z"/><path class="g" d="M19 40 H45 L48 46 C51 53 46 59 40 59 H24 C18 59 13 53 16 46Z"/><circle class="w" cx="28" cy="49" r="2.6"/><circle class="w" cx="37" cy="45" r="1.8"/><rect class="br" x="25" y="3" width="14" height="7" rx="2"/>`,
+    mortar: `<path class="d" d="M8 30 H56 C56 48 46 58 32 58 C18 58 8 48 8 30Z"/><rect class="br" x="30" y="4" width="9" height="32" rx="4" transform="rotate(25 34 30)"/><path class="g" d="M14 30 C14 18 24 14 30 22 C28 28 22 30 14 30Z"/><path class="g" d="M34 30 C34 20 42 16 48 22 C46 28 40 30 34 30Z"/>`,
+    cauldron: `<path class="n" d="M16 56 L12 62 M48 56 L52 62"/><path class="k" d="M10 26 H54 C58 40 52 56 40 58 H24 C12 56 6 40 10 26Z"/><ellipse class="g" cx="32" cy="26" rx="22" ry="7"/><circle class="g" cx="22" cy="14" r="4"/><circle class="g" cx="34" cy="9" r="5"/><circle class="g" cx="45" cy="15" r="3.5"/>`,
+    lantern: `<path class="n" d="M24 16 C24 3 40 3 40 16"/><rect class="y" x="20" y="16" width="24" height="34" rx="6"/><rect class="d" x="17" y="48" width="30" height="8" rx="2"/><path class="o" d="M32 24 C39 30 39 38 32 44 C25 38 25 30 32 24Z"/>`,
+    fist: `<path class="s" d="M14 28 C14 18 22 16 26 20 C28 14 36 14 38 20 C42 16 50 18 50 26 V44 C50 54 42 58 34 58 C22 58 14 52 14 42Z"/><path class="n" d="M26 22 V32 M38 22 V32 M20 32 H48"/><path class="r" d="M16 40 H48 L46 47 H18Z"/>`,
+    helm: `<path class="m" d="M14 58 V28 C14 14 22 8 32 8 C42 8 50 14 50 28 V58 H40 V46 H24 V58Z"/><rect class="k" x="18" y="26" width="28" height="7" rx="2"/><path class="n" d="M32 8 V26"/><path class="r" d="M32 8 C24 0 38 -2 44 4 C40 6 36 6 32 8Z"/>`,
+    medbook: `<rect class="b" x="10" y="6" width="44" height="52" rx="3"/><rect class="w" x="15" y="11" width="34" height="42" rx="2"/><path class="r" d="M28 18 H36 V27 H45 V35 H36 V44 H28 V35 H19 V27 H28Z"/>`,
+    sickle: `<path class="m" d="M16 10 C46 2 62 30 44 48 C52 30 42 16 16 20Z"/><path class="br" d="M42 46 L50 54 L32 62 L26 56Z"/>`,
+    hood: `<path class="r" d="M32 6 C16 6 8 22 10 40 L8 60 H56 L54 40 C56 22 48 6 32 6Z"/><ellipse class="k" cx="32" cy="32" rx="12" ry="14"/><circle class="y" cx="27" cy="30" r="2.4"/><circle class="y" cx="37" cy="30" r="2.4"/>`,
+    chasm: `<circle class="k" cx="32" cy="32" r="25"/><path class="n" style="stroke:#180c22;stroke-width:9" d="M33 9 L27 24 L39 32 L27 46 L35 57"/><path class="n" style="stroke:#d6334a;stroke-width:5" d="M33 9 L27 24 L39 32 L27 46 L35 57"/>`,
+    pillow: `<path class="b" d="M8 20 C20 14 44 14 56 20 C60 32 60 40 56 48 C44 54 20 54 8 48 C4 40 4 32 8 20Z"/><path class="n" d="M14 24 C20 34 20 36 14 44 M50 24 C44 34 44 36 50 44"/><path class="n" style="stroke:#fff;stroke-width:3.5" d="M26 28 h10 l-10 10 h10"/>`,
+    hourglass: `<path d="M16 6 H48 V12 H16Z M16 52 H48 V58 H16Z"/><path d="M19 12 H45 C45 26 37 29 34 32 C37 35 45 38 45 52 H19 C19 38 27 35 30 32 C27 29 19 26 19 12Z"/><path class="o" d="M23 50 C23 43 28 40 32 38 C36 40 41 43 41 50Z"/><path class="n" d="M32 30 V37"/>`,
+    cave: `<path class="d" d="M4 58 V36 C4 16 16 8 32 8 C48 8 60 16 60 36 V58Z"/><path class="k" d="M17 58 V42 C17 32 24 28 32 28 C40 28 47 32 47 58Z"/><circle class="y" cx="27" cy="44" r="2.2"/><circle class="y" cx="37" cy="44" r="2.2"/>`,
+  });
   window.ART_ICONS = ICONS;
   const body = k => ICONS[ALIAS[k] || k] || ICONS.page;
   /* Centratura: l'ingombro reale (bounding box) di ogni icona si misura una volta in un <svg> nascosto e si memorizza.

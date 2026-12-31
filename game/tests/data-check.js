@@ -20,6 +20,11 @@
       (seen[res] = seen[res] || []).push(k);
     });
     Object.entries(seen).forEach(([ic, ks]) => { if (ks.length > 1) err.push('icona ripetuta nel Glossario: ' + ic + ' in ' + ks.join(', ')); });
+    // 3b. nessuna immagine principale condivisa tra carte con nomi diversi (nemici e carte nascoste escluse)
+    const byArt = {};
+    Object.entries(CARDS).filter(([, d]) => !d.hidden && !d.foe).forEach(([id, d]) => { (byArt[d.art] = byArt[d.art] || []).push(id); });
+    Object.entries(byArt).forEach(([art, ids]) => { if (ids.length > 1) err.push('immagine condivisa "' + art + '": ' + ids.join(', ')); });
+    Object.entries(CARDS).filter(([, d]) => !d.hidden && !d.foe).forEach(([id, d]) => { const base = String(d.art).split('+')[0]; if (!ART_ICONS[base]) err.push(id + ': SVG inesistente ' + d.art); });
     // 4. pacchetti: 4 id esistenti
     const chk = (name, ids) => { if (!Array.isArray(ids) || ids.length !== 4) err.push(name + ': servono 4 carte'); (ids || []).forEach(id => { if (!CARDS[id]) err.push(name + ': carta inesistente ' + id); }); };
     Object.entries(PACKS).forEach(([r, a]) => a.forEach((p, i) => chk('PACKS.' + r + '[' + i + ']', p.c)));
