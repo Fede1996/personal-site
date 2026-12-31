@@ -228,11 +228,11 @@ body:not(.touch) .hand .card.hc:hover .hbridge{display:block;position:absolute;l
 .link{width:60px;height:4px;background:repeating-linear-gradient(90deg,var(--viola-m) 0 8px,transparent 8px 14px)}
 
 
-body.narrow .bwrap{flex-direction:column;gap:8px}body.narrow .bwrap .bgrid{flex:0 0 auto;max-height:42%;width:100%}body.narrow #bprev{flex:1 1 0;min-height:0;width:100%}
+body.narrow .bwrap{flex-direction:column;gap:8px}body.narrow .bwrap .bgrid{flex:0 0 auto;max-height:36%;width:100%}body.narrow:not(.compact) #bprev .pvtop .strat{min-height:3.1em}body.narrow:not(.compact) #bprev .pvcurve .cbars{height:40px}body.narrow:not(.compact) #bprev .pvcurve .cleg{display:none}body.narrow #bprev{flex:1 1 0;min-height:0;width:100%}
 /* telefono in orizzontale: pacchetti in fila sopra, anteprima sotto (niente scroll nelle liste) */
-body.compact .bwrap{flex-direction:row;gap:10px}body.compact .bwrap .bgrid{flex:0 0 40%;width:auto;max-height:none;overflow:visible;padding:0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;align-items:stretch;justify-content:flex-start}
+body.compact .bwrap{flex-direction:row;gap:10px}body.compact .bwrap .bgrid{flex:0 0 29%;width:auto;max-height:none;overflow:visible;padding:0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;align-items:stretch;justify-content:flex-start}
 body.compact .bgrid .slotrow{flex:none}body.compact .bgrid h2.rh{display:none}body.compact .bgrid .packlist{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0}body.compact .packlist .pack{flex:1 1 auto;margin:0;padding:5px 9px}body.compact .pack b{font-size:calc(18px*var(--tz,1))}body.compact .packlist .pack:not(.sel):not(.pv) ul{display:flex;flex-wrap:wrap;gap:1px 10px;font-size:calc(11px*var(--tz,1));opacity:.85}body.compact .packlist .pack:not(.sel):not(.pv) li small,body.compact .packlist .pack:not(.sel):not(.pv) li .c{display:none}body.compact .packlist .pack ul{columns:1}body.compact .pack ul{font-size:calc(12.5px*var(--tz,1));margin-top:3px}
-body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact #bprev h3{font-size:22px}body.compact #bprev .strat{margin-bottom:6px;font-size:calc(13px*var(--tz,1))}body.compact .pcards{flex-wrap:nowrap;gap:10px;overflow:visible;padding-top:2px}body.compact #bprev .pvcurve .cbars{height:38px}body.compact #bprev .pvcurve .cleg,body.compact #bprev .pvcurve .cx{display:none}
+body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact .bgrid .slotrow{display:none}body.compact #bprev .pcw .kwleg{display:none}body.compact #bprev h3{font-size:22px}body.compact #bprev .strat{margin-bottom:6px;font-size:calc(13px*var(--tz,1))}body.compact .pcards{flex-wrap:nowrap;gap:10px;overflow:visible;padding-top:2px}body.compact #bprev{max-width:none}body.compact #bprev .pcards{padding-left:12px;padding-right:12px}body.compact #bprev .pvcurve .cbars{height:28px}body.compact #bprev .pvtop .strat{line-height:1.3;min-height:3.9em;margin-bottom:0}body.compact #bprev .pvcurve .curve h4{font-size:calc(12px*var(--tz,1));margin:0}body.compact #bprev .pvtop h3{min-height:1.7em}body.compact #bprev .pcards{padding-top:0;padding-bottom:4px}body.compact #bprev .pvcurve .cleg,body.compact #bprev .pvcurve .cx{display:none}
 /* ---- Schermata iniziale: ritratti incorniciati ai lati del titolo ---- */
 #pick{position:relative;gap:10px}
 .pickhead{display:flex;align-items:flex-end;justify-content:center;gap:28px;width:min(1180px,100%)}
@@ -306,9 +306,9 @@ body.compact #bprev{flex:1 1 0;min-height:0;padding:8px}body.compact #bprev h3{f
 
 /* ===== v2.2: deck building a passi + anteprime ===== */
 .bwrap{display:flex;gap:22px;width:100%;flex:1;min-height:0;justify-content:center;align-items:stretch}
-.bwrap .bgrid{flex:0 1 420px;display:block;overflow:auto;padding:4px}
-#bprev{display:flex;flex-direction:column;gap:8px;flex:0 1 640px;border:3px solid var(--viola-m);border-radius:14px;background:linear-gradient(#2a1a45,#190f2c);padding:14px;overflow:hidden;box-shadow:inset 0 0 20px #0008}
-#bprev .pvtop{flex:1 1 auto;min-height:0;overflow:auto}#bprev .pvcurve{flex:none;border-top:1px solid var(--viola-m);padding-top:6px}#bprev .pvcurve .cbase{display:none}#bprev .pvcurve .curve{margin:0;border:0;padding:0}#bprev .pvcurve .cbars{height:64px}#bprev .pvcurve .curve h4{font-size:calc(16px*var(--tz,1));margin-bottom:2px}#bprev .pvcurve .cleg{font-size:calc(11.5px*var(--tz,1))}
+.bwrap .bgrid{flex:0 1 380px;display:block;overflow:auto;padding:4px}
+#bprev{display:flex;flex-direction:column;gap:8px;flex:1 1 640px;max-width:860px;border:3px solid var(--viola-m);border-radius:14px;background:linear-gradient(#2a1a45,#190f2c);padding:14px;overflow:hidden;box-shadow:inset 0 0 20px #0008}
+#bprev .pvtop{flex:1 1 auto;min-height:0;overflow:auto;position:relative}#bprev .pvtop .strat{min-height:4.5em}.pcw .kwleg.brief{min-height:2.6em}#bprev .pvcurve{flex:none;border-top:1px solid var(--viola-m);padding-top:6px}#bprev .pvcurve .cbase{display:none}#bprev .pvcurve .curve{margin:0;border:0;padding:0}#bprev .pvcurve .cbars{height:64px}#bprev .pvcurve .curve h4{font-size:calc(16px*var(--tz,1));margin-bottom:2px}#bprev .pvcurve .cleg{font-size:calc(11.5px*var(--tz,1))}
 #bprev h3{font-family:var(--serif);font-weight:normal;font-size:30px;margin:0 0 4px}
 .strat{margin:0 0 14px;color:var(--crema);line-height:1.5;font-size:calc(14px*var(--tz,1))}
 .pcards{display:flex;flex-wrap:wrap;gap:20px 12px;justify-content:center;padding:16px 30px}.pcards.fit4{flex-wrap:nowrap}
@@ -407,7 +407,7 @@ body.compact .mapgrid .node{flex-direction:row;flex-wrap:wrap;align-content:cent
 .pack.pv:not(.sel){border-color:var(--rc);border-style:dashed}
 .pack{border-left-width:6px;border-left-color:var(--rc,var(--viola-m))}
 #bNext:not(:disabled){animation:pul .8s infinite alternate}
-.pvtop h3{display:flex;align-items:center;gap:10px}.pvtop h3>.ico,.pvtop h3 .ico.gi{width:1.4em;height:1.4em}
+.pvtop h3{display:flex;align-items:center;gap:10px;min-height:2.1em;box-sizing:border-box}.pvtop h3>.ico,.pvtop h3 .ico.gi{width:1.4em;height:1.4em}
 
 /* ---- primo scontro guidato ---- */
 #arena .pstrip{z-index:2;pointer-events:none;height:calc(19px*var(--tz,1));align-items:center;white-space:nowrap;overflow:visible}#arena .pstrip .clk{pointer-events:auto}   /* altezza FISSA: il suggerimento è sovrapposto (absolute), così mano e nemico non si spostano fra un turno e l'altro */
@@ -434,15 +434,15 @@ body[data-tip="end"] .btn.end,body[data-tip="strike"] .row.mine .mn.atk{outline:
 .rl-modal .rules{width:100%;height:calc(var(--H)*.56);max-height:none;overscroll-behavior:contain;columns:auto;overflow-x:hidden}.rl-in{columns:2 420px;column-gap:32px}
 .rl-modal .brow{flex:none;flex-wrap:wrap;justify-content:center}
 .rl-modal .brow .btn,.rl-modal .brow .btn.sm{width:220px;min-height:46px;box-sizing:border-box;padding:0 12px;font-size:calc(15px*var(--tz,1));letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;text-align:center}
-body.compact .rl-modal .brow .btn,body.compact .rl-modal .brow .btn.sm{width:170px;min-height:34px;font-size:calc(13px*var(--tz,1))}
+body.compact .rl-modal .brow .btn,body.compact .rl-modal .brow .btn.sm{width:calc(200px*var(--tz,1));min-height:34px;font-size:calc(12px*var(--tz,1));white-space:nowrap}
 body.narrow .rl-modal .rules{font-size:calc(14px*var(--tz,1))}body.narrow .rl-in{columns:1}
 body.narrow .rl-modal{padding:16px 18px}
 body.narrow .rl-modal h2{font-size:32px}
 body.narrow .rl-tab{font-size:calc(16px*var(--tz,1));padding:5px 12px}
 body.compact .rl-modal{padding:10px 16px;gap:6px}
-body.compact .rl-modal h2{font-size:24px;line-height:1}
+body.compact .rl-modal h2{font-size:calc(22px*var(--tz,1));line-height:1}
 body.compact .rl-modal .rules{height:calc(var(--H)*.5);font-size:calc(13px*var(--tz,1));line-height:1.4}
-body.compact .rl-modal .rules h3{font-size:18px;margin:8px 0 1px}
+body.compact .rl-modal .rules h3{font-size:calc(17px*var(--tz,1));margin:8px 0 1px}
 body.compact .rl-tab{font-size:calc(14px*var(--tz,1));padding:3px 11px}
 @media (orientation:portrait){body.narrow .rl-modal .rules{font-size:20px;line-height:1.45}body.narrow .rl-modal .rules h3{font-size:28px}body.narrow .rl-tab{font-size:22px;padding:8px 16px}body.narrow .rl-modal h2{font-size:44px}body.narrow .rl-modal .rules{height:calc(var(--H)*.62)}body.narrow .rl-modal .btn{font-size:18px;padding:10px 18px}}
 .btn.sm{padding:5px 14px;font-size:calc(13px*var(--tz,1))}
@@ -560,7 +560,7 @@ body.jportal::after{animation:jportal 1.1s}
 .gic .ei{width:1.3em;height:1.3em}
 #gloss{position:fixed;inset:0;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box;z-index:80;display:none;align-items:center;justify-content:center;background:#05020dcc;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #gloss.on{display:flex}
-.gpanel{width:min(820px,100%);max-height:100%;min-height:0;display:flex;flex-direction:column;border-radius:18px;background:var(--crema);color:#2a1a4a;border:4px solid #6b4aa8;box-shadow:0 20px 60px #000}
+.gpanel{width:min(900px,100%);max-height:100%;min-height:0;display:flex;flex-direction:column;border-radius:18px;background:var(--crema);color:#2a1a4a;border:4px solid #6b4aa8;box-shadow:0 20px 60px #000}
 .ghead{display:flex;gap:10px;align-items:center;padding:10px clamp(8px,2.5vw,16px);border-bottom:2px solid #d8c9f0}
 .ghead h2{margin:0;font-family:var(--serif);font-weight:normal;font-size:clamp(17px,4.5vw,24px);white-space:nowrap;color:#4a2d86;flex:none}
 .ghead input{flex:1;min-width:0;padding:6px 12px;border-radius:12px;border:2px solid #b9a4e0;font-size:max(16px,calc(14px*var(--tz,1)));background:#fff;color:#2a1a4a}
@@ -570,7 +570,7 @@ body.jportal::after{animation:jportal 1.1s}
 .gi{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:10px;border:2px solid transparent}.gi.hl{border-color:#ffb020;background:#fff6dc;animation:pul .6s 3 alternate}
 .gic{flex:none;width:clamp(30px,8vw,34px);height:clamp(30px,8vw,34px);border-radius:50%;background:#1a102c;display:grid;place-items:center;font-size:calc(17px*var(--tz,1));line-height:1;color:#f3e8ff;border:2px solid #6b4aa8;overflow:hidden;position:relative}
 /* Doppio attacco: icona vettoriale dedicata (twice in art.js), niente più badge ×2 */
-.gi b{font-size:calc(14px*var(--tz,1))}.gi p{margin:1px 0 0;font-size:calc(13px*var(--tz,1));line-height:1.3;color:#4a3a6a}
+.gi b{font-size:16px}.gi p{margin:1px 0 0;font-size:14.5px;line-height:1.35;color:#4a3a6a}
 @media (max-height:480px){.gfoot{display:none}.ghead{padding-block:6px}}
 .gfoot{padding:6px clamp(8px,2.5vw,16px) 10px;font-size:calc(12.5px*var(--tz,1));color:#6a5a8a;border-top:2px solid #d8c9f0}
 
@@ -823,7 +823,7 @@ body.compact #cinfo:not(.big) .kwleg{font-size:13px}
 #cinfo.big{width:560px;font-size:12.5px}#cinfo.big h4{font-size:17px}#cinfo.big .mxr>b{font-size:14px}#cinfo.big .mxf{font-size:12px}#cinfo .cibox{display:flex;gap:14px;align-items:flex-start}#cinfo .cibig{flex:none}#cinfo .cibig .card{transform:none;margin:0}#cinfo .cibody{flex:1;min-width:0}#cinfo.big .kwleg{font-size:12px}
 body.compact .kwleg.brief{font-size:calc(11px*var(--tz,1))}
 body.compact .pickmid p{font-size:calc(14px*var(--tz,1))}body.compact .pickmid p.sub{font-size:calc(13px*var(--tz,1))}
-body.compact #build>p{font-size:calc(13px*var(--tz,1))}
+body.compact #build>p{font-size:calc(13px*var(--tz,1))}#bcount{font-size:calc(15px*var(--tzm,1))}body.compact #bcount{font-size:calc(15px*var(--tz,1))}body.compact .pack li small{font-size:calc(12px*var(--tz,1))}body.compact .slotchip>small em{font-size:calc(12px*var(--tz,1))}
 body.compact #bprev .card .ty,body.compact .modal .card .ty{display:none}           /* la riga «CREATURA» è ridondante (gemme e icone dicono il tipo) e libera altezza per ingrandire le carte */
 
 /* ---- carta fantasma: pescata bruciata e Fatica ---- */
@@ -2291,7 +2291,7 @@ function showGlossary(key) {
   const g = $('#gloss'); if (!g) return;
   g.innerHTML = `<div class="gpanel"><div class="ghead"><h2>📖 Glossario</h2><input id="gq" type="search" placeholder="Cerca (es. Egida, Follia, Paralizzato)…" autocomplete="off"><button class="gx" data-gx>✕</button></div>
     <div class="gbody">${Object.keys(GL_CATS).map(cat => `<h3>${GL_CATS[cat]}</h3><div class="ggrid">${Object.entries(GL).filter(([, v]) => v.cat === cat).map(([k, v]) =>
-      `<div class="gfi" id="gl-${k}" data-q="${(v.n + ' ' + v.t).toLowerCase()}"><span class="gic">${v.ic}</span><div><b>${v.n}</b><p>${v.t}</p></div></div>`).join('')}</div>`).join('')}</div>
+      `<div class="gi" id="gl-${k}" data-q="${(v.n + ' ' + v.t).toLowerCase()}"><span class="gic">${v.ic}</span><div><b>${v.n}</b><p>${v.t}</p></div></div>`).join('')}</div>`).join('')}</div>
     <div class="gfoot">Passa il mouse sulle icone delle carte per i dettagli, clicca un'icona per aprire qui la sua voce. Tasto G o Esc per chiudere.</div></div>`;
   g.classList.add('on');
   const q = $('#gq'); q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); g.querySelectorAll('.gi').forEach(e => { e.style.display = !v || e.dataset.q.includes(v) ? '' : 'none'; }); g.querySelectorAll('.ggrid').forEach(gr => { const any = [...gr.children].some(e => e.style.display !== 'none'); gr.style.display = any ? '' : 'none'; gr.previousElementSibling.style.display = any ? '' : 'none'; }); });
@@ -3092,7 +3092,7 @@ function pickCard(title, recs, fn, back, costFn) {
 function draft(done, n = 3, title = 'Draft', rar) {
   const target = Math.min(5, rar || nodeR());                                          // profilo di rarità: filtro per Rune attive (poolFor) + pesi sul grado del nodo
   const ids = pickByRarity(poolFor(RUN.runes), n, target);
-  const o = modal(`<h2>${title}</h2><p>Aggiungi una carta al mazzo${n > 3 ? ` (scelta tra ${n})` : ''}. Rarità favorita: <b class="rchip" style="color:${RARITIES[target].c};border-color:${RARITIES[target].c}">${RARITIES[target].ic} ${RARITIES[target].n}</b>.</p><div class="deckgrid">${ids.map(id => `<div class="tile" data-id="${id}">${face(eff({ id }), { cls: 'fc', info: 'id:' + id })}${kwLegend(eff({ id }), 'under')}</div>`).join('')}</div>
+  const o = modal(`<h2>${title}</h2><p>Aggiungi una carta al mazzo${n > 3 ? ` (scelta tra ${n})` : ''}. Rarità favorita: <b class="rchip" style="color:${RARITIES[target].c};border-color:${RARITIES[target].c}">${RARITIES[target].ic} ${RARITIES[target].n}</b>.</p><div class="deckgrid">${ids.map(id => `<div class="tile" data-id="${id}">${face(eff({ id }), { cls: 'fc', info: 'id:' + id })}</div>`).join('')}</div>
     <button class="btn" id="skip">Salta</button>`, true);
   o.querySelectorAll('[data-id]').forEach(el => el.onclick = () => { RUN.deck.push({ id: el.dataset.id, tier: 0, inf: null, k: RUN.k++ }); done(); });
   $('#skip').onclick = done;
@@ -3123,17 +3123,23 @@ function rulesDiff() {
 function showRules() {
   const TABS = [
     ['Combattimento', [['Obiettivo', `Attraversa ${RUN && RUN.levels ? RUN.levels.length : 8} tappe e sconfiggi la Pagina Bianca. Perdi se i PV arrivano a 0 o se l'<b>Aza</b> arriva a 100 (Azathoth si risveglia). Ogni run sconfitta o vinta ti dà <b>Frammenti</b> per i Talenti permanenti.`],
-      ['Follia e Aza', `<b>Follia</b> (0-100): i tuoi PV massimi sono <b>100 − Follia</b>.<br><b>Aza</b> (0-100): quanto manca al risveglio di <b>Azathoth</b>, il dio che i cultisti vogliono svegliare. Sale con le carte potenti e con certi effetti nemici; a 100 si sveglia.`],
-      ['Le tre soglie della Follia', `Ogni pergamena ha tre sigilli: <b>Ⅰ Turbamento</b> (Follia ≥ 50), <b>Ⅱ Delirio</b> (≥ 65), <b>Ⅲ Abisso</b> (≥ 80). Sotto la prima soglia ogni carta è <b>lucida</b>: scegli tu bersagli e posture, e l'effetto è quello scritto. Oltre le soglie la carta impazzisce: è più potente ma entra il caso (bersagli e valori casuali, dadi, attacchi da sola). <b>Non c'è mai sorpresa sulle regole</b>: passa il mouse su una carta per leggere cosa fa da lucida e cosa farà a ogni soglia, con gli intervalli dei numeri casuali. Dopo ogni scontro vinto Follia −5 (−6 élite) e Aza −10: la pazzia è una scelta di ritmo.`],
+      ['Follia e Aza in breve', `<b>Follia</b>: i tuoi PV massimi sono <b>100 − Follia</b> e a 50/65/80 le carte impazziscono. <b>Aza</b>: quanto manca al risveglio di Azathoth; a 100 perdi. Tutti i dettagli (cosa le fa salire e scendere, le soglie, la Nebbia) sono nella scheda <b>Follia, Aza e Nebbia</b>.`],
       ['Mana, Riserva e costi', `Ogni turno hai 1 Mana in più (max 10). Il Mana non speso va in <b>Riserva</b> (max 5). <b>Residuale X</b>: paga prima con la Riserva (fino a X), poi con il Mana; non sostituisce le Rune. <b>Costo in Sangue</b>: sacrifichi creature tue. <b>Costo di Scarto</b>: scarti carte dalla mano.`],
       ['La mano', `Puoi tenere al massimo <b>${MAX_HAND} carte</b> in mano. Una carta pescata (o rimandata in mano) quando la mano è piena viene <b>bruciata</b>: finisce nello scarto senza effetto. Gioca o scarta prima di pescare molto: Eco ed Evocazioni che pescano contano.`],
       ['Creature', `Appena evocata una creatura è in <b>pausa</b> per un turno. Poi scegli la postura: <b>Attacco</b> (⚔, può colpire) o <b>Difesa</b> (🛡). Finché l'avversario ha creature in Difesa, devi colpire solo quelle (Provocazione). Una creatura che ha attaccato non cambia più postura nel turno.`],
-      ['Parole-chiave', `<b>Impeto</b>: può attaccare subito (niente Pausa). <b>Egida</b>: ignora il primo danno. <b>Eco</b>: alla giocata pesca 1 carta (nelle fusioni gli Eco si sommano). <b>Ultimo Respiro</b>: quando la creatura muore scatta l'effetto scritto sulla carta (2 danni al volto, pescata, danni a tutte le creature nemiche, evocazione, bonus…). <b>Paralisi</b>: paralizza chi colpisce. <b>Sanguisuga</b>: cura i tuoi PV pari ai danni inflitti. <b>Doppio attacco</b>: colpisce due volte per turno.`],
-      ['Stati', `<b>Paralizzato</b>: niente Attacco. <b>Vulnerabile</b>: niente Difesa e niente Provocazione. <b>Macchiata</b> (carta): costa +1 Mana finché non è purificata.`],
+      ['Parole-chiave', `<b>Impeto</b>: niente Pausa, attacca subito. <b>Egida</b>: ignora il primo danno subito (poi scompare). <b>Eco</b>: alla giocata pesca 1 carta (nelle fusioni gli Eco si sommano). <b>Evocazione</b>: l'effetto scritto scatta quando la carta entra in campo. <b>Ultimo Respiro</b>: scatta quando la creatura muore (danni, pescata, evocazione, bonus…). <b>Paralisi</b>: chi la colpisce è paralizzato (niente Attacco per un turno). <b>Sanguisuga</b>: cura i tuoi PV pari ai danni che infligge. <b>Doppio attacco</b>: due attacchi per turno. <b>Portale</b>: effetto di campo (vedi sotto).<br><b>Dado Folle</b> (carte folli): a inizio turno tiri un dado: 1–2 niente; 3–4 colpisce un bersaglio nemico a caso (eroe incluso) per metà del suo ATK; 5–6 ottiene +2 ATK permanenti.<br><b>Furia Cieca</b> (carte folli): a inizio turno la creatura colpisce da sola un bersaglio nemico a caso (eroe incluso) con tutto il suo ATK, e tu subisci 1 danno.<br><b>Ripetizione</b> (carte folli): l'effetto si ripete su bersagli a caso. «50%» = una seconda volta con il 50% di probabilità; «×2» = sempre due volte, con un nuovo bersaglio a ogni ripetizione; «×2–3» = due o tre volte, a caso.<br><b>Residuale X</b>, <b>Costo in Sangue</b> e <b>Costo di Scarto</b> riguardano il costo (sezione «Mana, Riserva e costi»). Il pulsante con il libro (tasto <b>G</b>) apre il glossario con ricerca; passando sulle icone delle carte leggi la voce.`],
+      ['Stati, posture e Provocazione', `<b>Pausa</b>: creatura appena evocata, non attacca per un turno (salvo Impeto). <b>Attacco</b> ⚔: può colpire. <b>Difesa</b> 🛡: non attacca ma fa da bersaglio. <b>Provocazione</b>: finché hai creature in Difesa, il nemico deve colpire prima quelle. <b>Paralizzato</b>: niente Attacco, la creatura passa in Difesa; passa da solo dopo i turni indicati. <b>Vulnerabile</b>: niente Difesa e niente Provocazione, finisce in Attacco. <b>Potenziata</b> ⬆: ATK aumentato da Portale, Editto o potenziamenti. <b>Macchiata</b> (carta): costa +1 Mana finché non la purifichi alla Sorgente. <b>Stato folle</b>: la carta è sotto l'effetto di una soglia di Follia (Ⅰ Ⅱ Ⅲ).`],
       ['Portali', `Un solo Portale attivo alla volta: uno nuovo sostituisce il vecchio e cambia lo sfondo.`],
       ['Il turno del nemico', `Il nemico non annuncia le mosse, ma accanto al suo ritratto leggi «Ha appena fatto»: le ultime azioni del suo turno (carte giocate, attacchi, danni). La musica si fa stonata man mano che la Follia sale.`],
       ['Fatica', `A mazzo vuoto, ogni pescata che non puoi fare (inizio turno, Eco, effetti di carte e rune) ti infligge danni crescenti (1, 2, 3…) e +1 Follia; il conteggio riparte a ogni scontro e non si pesca mai dagli scarti.`],
       ['Orologio', `Se scegli un controllo di tempo, ogni scontro ha un orologio stile scacchi: tu e il nemico avete lo stesso tempo, che scorre solo nel proprio turno. A fine turno guadagni l'incremento (massimo 125% del tempo iniziale); il nemico consuma tempo a ogni azione. Se il tuo tempo finisce, perdi lo scontro. Gli ultimi 10 secondi fanno tic. L'orologio si ferma mentre un popup (come questo) è aperto.`]]],
+    ['Follia, Aza e Nebbia', [['Follia', `<b>Follia</b> (0-100): i tuoi PV massimi sono <b>100 − Follia</b>. Si parte da 40. Sale con le carte potenti e con certi effetti nemici, scende dopo gli scontri vinti (−5, −6 contro le élite), con certi eventi e alla Sorgente. A 100 perdi la run (Pagina Strappata dalla Follia).`],
+      ['Le tre soglie della Follia', `Ogni pergamena ha tre sigilli: <b>Ⅰ Turbamento</b> (Follia ≥ 50), <b>Ⅱ Delirio</b> (≥ 65), <b>Ⅲ Abisso</b> (≥ 80). Sotto la prima soglia ogni carta è <b>lucida</b>: scegli tu bersagli e posture, e l'effetto è quello scritto. Oltre le soglie la carta impazzisce: è più potente ma entra il caso (bersagli e valori casuali, dadi, attacchi da sola). <b>Non c'è mai sorpresa sulle regole</b>: passa il mouse (o tocca) una carta per leggere cosa fa da lucida e cosa farà a ogni soglia, con gli intervalli dei numeri casuali. Anche gli ingranaggi della fuga (Follia ≥ 50) e la rarità delle stanze dipendono dalla Follia.`],
+      ['Aza: cos\'è', `<b>Aza</b> (0-100) è il <b>risveglio di Azathoth</b>, il dio cieco che i Cultisti vogliono svegliare. È una barra che cresce: a <b>100 Azathoth si sveglia e perdi la run subito</b> (finale «Pagina Divorata dall'Aza»), anche a metà scontro. Si parte da 10 (meno con il talento Mente Fredda). Le carte che fanno salire l'Aza lo dicono sulla carta: cerca il badge <b>AZA +N</b>.`],
+      ['Cosa fa salire l\'Aza', `<b>Carte potenti</b> con il badge AZA e certi attacchi nemici. <b>Mappa</b>: Tesoro Maledetto (+4), le scelte rischiose di Eventi e Bivi (Fonte di inchiostro +6, Leggere +5, Sussurro Proibito +12, Banchetto Oscuro +10, Scommessa persa +10), il Lavacro della Sorgente (+6), aprire corridoi con la Leva (+2) e sbirciare il rovescio con lo Specchio (+3), Ascensioni rischiose allo Scriptorium, Prove del Sigillo fallite (+4), Imboscata accettata con penalità (+8). <b>Il Culto</b>: con Ricercato 4 o più un rito ti consuma (+5). <b>Patti</b>: il Patto d'Ossa (+10) e quello del Tessuto (+8) iniziano la run con più Aza.`],
+      ['Cosa fa scendere l\'Aza', `Dopo ogni scontro vinto l'Aza scende di <b>10</b> (ma <b>non dopo un boss</b>, e non c'è recupero di PV). Poi: <b>Bere alla Sorgente della Purificazione</b> (Aza −10, Follia −5), l'evento <b>Rinuncia</b> (−15, ma perdi una carta a caso), il talento <b>Mente Fredda</b> (−3 di partenza per grado). L'Aza è quindi una risorsa da gestire a ritmo: salirà con le carte forti, ma i combattimenti la ripuliscono.`],
+      ['Le soglie dell\'Aza', `<b>Aza ≥ 50</b>: le stanze della mappa diventano più rare (nemici più duri, bottino migliore). <b>Aza oltre 70</b>: scende la <b>Nebbia</b> (sotto). <b>Aza 100</b>: Azathoth si sveglia, la run finisce. A fine run, un'Aza finale ≥ 60 vale il finale «Pagina Divorata» in caso di vittoria.`],
+      ['La Nebbia', `Quando l'Aza supera 70 la <b>Nebbia</b> avvolge il labirinto: nelle statistiche della mappa compare «🌫 Nebbia».<br><b>Sulla mappa</b>: non vedi più il tipo delle stanze della tappa successiva (vedi solo dove ti trovi); le stanze lontane restano «Ignoto» finché non ci arrivi. Le tessere dello Specchio e della Leva lontane sono nascoste. La Nebbia nasconde i nodi, <b>non i Cultisti</b>: li vedi sempre alle tue spalle.<br><b>Nella fuga</b> (minigioco dell'Imboscata): le tessere lontane dalla tua strada sono nascoste, vedi solo quelle vicine.<br>La Nebbia sparisce appena l'Aza torna a 70 o meno: vinci uno scontro (−10), bevi alla Sorgente o rinunci a una carta.`]]],
     ['Mazzo e Rune', [['Rune e mazzo', `Scegli 3 Rune (puoi ripeterle), poi un pacchetto da 4 carte per ognuna (più 4 carte base: 16 in tutto). Una carta si gioca solo se hai <b>tutte</b> le sue Rune (da 1 a 3). Dopo ogni scontro scegli 1 carta su 3 da aggiungere.`],
       ['Poteri delle Rune', `Ogni Runa ha un termometro: sale di 1 per ogni carta di quella Runa che giochi, parte da 0 a ogni scontro. Con il medaglione esegui il potere del livello raggiunto (1-3) e azzeri quel termometro. Una Runa scelta 2 volte sale più in fretta (soglie 1·2·3 invece di 1·2·4); scelta 3 volte parte anche dal livello 1.`],
       ['Risonanza', `Se giochi due carte dello stesso Dio di fila nello stesso turno, il termometro di quel Dio sale di 1 in più. Se è già al massimo, la carta successiva costa 1 Mana in meno.`],
@@ -3141,11 +3147,13 @@ function showRules() {
       ['Rarità: 6 gradi', `Carte e stanze condividono la stessa scala: ${RARITIES.slice(1).map((x, i) => `<b class="rchip" style="color:${x.c};border-color:${x.c}">${x.ic} ${i + 1} ${x.n}</b>`).join(' ')}. Il grado di una carta è colorato sul bordo e nel badge in alto a destra. Allo Scriptorium l'<b>Ascensione</b> alza una carta di un grado (fino al 6°) migliorando stat o costo, senza chiedere Rune aggiuntive; prima di confermare vedi la carta Prima e Dopo affiancate. Il grado delle stanze cresce con la riga della mappa (e con Follia, Aza e ricerca): una stanza più rara ha nemici più duri (PV +7% per grado, ATK +1 dal 4°), bottino e draft più ricchi e più rari, e negli eventi, santuari, tavole e fucine ricompense migliori ma più rischio su Follia/Aza. Cliccando una stanza vedi un'anteprima di cosa cambia prima di entrare.`]]],
     ['Labirinto', [['Mappa', `A ogni tappa scegli un nodo: <b>Combattimento</b>, <b>Scriptorium</b> (potenzia o copia), <b>Fossa dei Sacrifici</b> (rimuovi), <b>Tavola delle Incisioni</b> (Sangue, Scarto, Residuale), <b>Fucina dei Glifi</b> (parole-chiave), <b>Sorgente della Purificazione</b> (togli gli stati), <b>Santuario</b> (un Editto), <b>Bivio del Cultista</b> (rischio e ricompensa). La run si salva da sola.`],
       ['Il labirinto a due facce', `Ogni stanza ha un fronte e un retro. Le <b>Leve</b> aprono un passaggio e rimescolano i corridoi; lo <b>Specchio</b> capovolge l'intera mappa mostrando le stanze del retro, o ti lascia sbirciare avanti. Le stanze lontane sono nascoste: scegli la strada guardando anche gli echi ⟲ dell'altra faccia.`],
-      ['Mappa, Cultisti e Imboscata', `Nodi speciali: 🔥 Élite (nemico potenziato, draft 1 su 5 e cura), ❓ Evento ignoto (aiuto, rischio o battaglia), 🗝️ Tesoro Maledetto (draft 1 su 4, Aza +4). La mappa ha corsie e bivi: ogni nodo porta ai nodi collegati della riga successiva, fino al Portone del Castello. 🩸 I Cultisti inseguono: avanzano a ogni tuo passo e di uno in più se ti fermi a riposare (ogni nodo che non è un combattimento). Se uno ti raggiunge scatta l'<b>Imboscata</b>: puoi combattere (perdi l'azione del nodo e parti in svantaggio) oppure tentare la <b>fuga</b>, un minigioco a tessere scorrevoli in stile gioco del 15: collega lo Scriba all'Ingresso e poi all'Uscita senza unire la sua strada a quella dei Cultisti. Con Follia ≥ 50 le tessere con ingranaggio ruotano a ogni mossa; con Aza oltre 70 le tessere lontane sono nascoste dalla Nebbia. Se riesci a fuggire eviti lo scontro e mantieni l'azione del nodo. Se vinci lo respingi e ottieni un bottino d'élite. Con Aza oltre 70 la Nebbia nasconde i nodi lontani, ma non i Cultisti. La rarità dei nodi sale con la profondità, la Follia e l'Aza: i combattimenti epici sono élite.`],
+      ['Mappa, Cultisti e Imboscata', `Nodi speciali: 🔥 Élite (nemico potenziato, draft 1 su 5 e cura), ❓ Evento ignoto (aiuto, rischio o battaglia), 🗝️ Tesoro Maledetto (draft 1 su 4, Aza +4). La mappa ha corsie e bivi: ogni nodo porta ai nodi collegati della riga successiva, fino al Portone del Castello. 🩸 I Cultisti inseguono: avanzano a ogni tuo passo e di uno in più se ti fermi a riposare (ogni nodo che non è un combattimento). Se uno ti raggiunge scatta l'<b>Imboscata</b>: puoi combattere (perdi l'azione del nodo e parti in svantaggio) oppure tentare la <b>fuga</b>, un minigioco a tessere scorrevoli in stile gioco del 15: collega lo Scriba all'Ingresso e poi all'Uscita senza unire la sua strada a quella dei Cultisti. Con Follia ≥ 50 le tessere con ingranaggio ruotano a ogni mossa; con Aza oltre 70 la <b>Nebbia</b> nasconde le tessere lontane (vedi la scheda «Follia, Aza e Nebbia»). Se riesci a fuggire eviti lo scontro e mantieni l'azione del nodo. Se vinci lo respingi e ottieni un bottino d'élite. Con Aza oltre 70 la Nebbia nasconde il tipo delle stanze della tappa successiva, ma non i Cultisti. La rarità dei nodi sale con la profondità, la Follia e l'Aza: i combattimenti epici sono élite.`],
       ['Ricercato (👁 0–5)', `Più ostacoli il Culto, più il Culto si accanisce. Gli occhi salgono quando abbatti un'élite, ogni 3 scontri vinti e quando respingi un Cultista; scendono alla Sorgente della Purificazione e quando capovolgi la mappa. Con più occhi: Cultisti in più alle tue spalle, passi più rapidi (da 3 occhi), imboscate più dure ma con bottino più ricco, nemici più robusti e, dopo ogni stanza, <b>sabotaggi</b> (corridoio murato, furto di valute, carta maledetta, Aza). A 5 occhi ti dà la caccia l'Inquisitore Cremisi. Passa il mouse sugli occhi per leggere gli effetti del livello attuale e del prossimo.`],
       ['Tessuto della Realtà (Editti a blocchi)', `Ogni Editto è una frase di tre blocchi: <b>[QUANDO]</b> + <b>[SOGGETTO]</b> + <b>[EFFETTO]</b>, ad esempio «Quando giochi un MOSTRO, +1 Riserva». Al Santuario carichi un modello nell'editor e puoi sostituire un blocco con uno di quelli sbloccati (clic o trascinamento), cambiando il tipo di carta, l'effetto o il momento. Vedi sempre la frase risultante e la <b>potenza</b> (⚡): se supera quella che il «Quando» regge, o se mischi effetti continui con trigger sbagliati, non puoi confermare. Al massimo ${RULE_MAX} regole attive; ognuna scatta al più una volta per turno e il motore di combattimento le legge direttamente (inizio scontro, inizio/fine turno, carta giocata, bonus continui). I blocchi si sbloccano con le <b>Prove del Sigillo</b> (Santuario e Calderone): riordina i glifi, bilancia le pietre tra Follia e Riserva, ricomponi la frase proibita. Vittoria: 2 blocchi e 1 <span class="bn">🔯</span>; parziale: 1 blocco; fallimento: Follia +4 e Aza +4.`]]],
     ['Progressione', [['Difficoltà e Talenti', `${rulesDiff()}`],
       ['Patti e progressi', `La <b>prima run</b> è guidata: il primo scontro è facile e spiegato passo passo, Ricercato e gradi alti sono spenti. Dalla seconda, a inizio run puoi stringere un <b>Patto</b> con il Necronomicon: un vantaggio in cambio di un costo per tutta la run. Le vittorie (salvate solo su questo browser) sbloccano nuovi Patti e fanno partire la run con più blocchi del Tessuto. La run si salva da sola: dal titolo premi «Continua run».`],
+      ['Finali', `La run finisce con una <b>vittoria</b> (sconfiggi la Pagina Bianca) o una <b>sconfitta</b> (PV a 0 → «Pagina Bianca»; Follia a 100 → «Pagina Strappata dalla Follia»; Aza a 100 → «Pagina Divorata dall'Aza»; tempo scaduto → «Pagina Fuori Tempo»). Vincendo, il finale dipende da come hai giocato: <b>Pagina Lucida</b> (Follia finale ≤ 25 e picco ≤ 45), <b>Pagina Folle</b> (picco di Follia ≥ 75), <b>Pagina Divorata</b> (Aza finale ≥ 60), <b>Pagina dei Poteri</b> (almeno 6 scariche di termometro, di cui 2 di livello 3), <b>Pagina Fusa</b> (almeno 3 carte multi-Runa nel mazzo); altrimenti <b>Pagina Scritta</b>. Il riepilogo mostra anche i «quasi-finali» mancati per poco.`],
+      ['Controlli', `<b>PC</b>: passa il mouse su una carta per la pergamena con la spiegazione; clicca per giocarla o sceglierla. <b>Telefono</b>: tocca una carta per aprirla ingrandita nella pergamena; tieni il telefono in orizzontale. <b>Tasti</b>: <b>G</b> apre/chiude il Glossario, <b>Esc</b> chiude popup e dialoghi o salta il dialogo.`],
       ['Dialoghi', `Il Professore, i Cultisti e le entità del Necronomicon parlano prima degli scontri importanti e durante il combattimento (fumetti sopra i ritratti). Con Esc o «Salta» puoi saltare i dialoghi.`],
       ['Glossario e icone', `Il pulsante con il libro in basso a destra (o il tasto <b>G</b>) apre sempre il glossario di keyword, stati e regole, con ricerca. Le carte e le creature mostrano piccole icone per ogni keyword o stato: passaci sopra per la spiegazione o cliccale per aprire la voce nel glossario.`]]]
   ];
@@ -3559,7 +3567,7 @@ function fusePreview(ra, rb, kind, back, done) {
   const sp = fuseSpec(ra, rb, kind), cost = kind === 'imp' ? IMP_COST : FUSE_COST;
   const d = buildFused('fz_tmp', sp);
   const o = modal(`<h2>${kind === 'imp' ? 'Impianto' : 'Fusione'}</h2><p>${kind === 'imp' ? `${CARDS[ra.id].n} riceve l'effetto di ${CARDS[rb.id].n}.` : `${CARDS[ra.id].n} e ${CARDS[rb.id].n} diventano una carta sola.`}</p>
-    <div class="deckgrid"><div class="tile">${face(d, { cls: 'fc', info: 'id:fz_tmp' })}${kwLegend(d, 'under')}</div></div>
+    <div class="deckgrid"><div class="tile">${face(d, { cls: 'fc', info: 'id:fz_tmp' })}</div></div>
     <p class="wal">Costo: ${costHtml(cost)} · le due carte originali escono dal mazzo. Hai ${walHtml()}.</p>
     <div class="brow"><button class="btn" id="mback">Indietro</button><button class="btn" id="fzgo" ${canPay(cost) ? '' : 'disabled'}>Conferma</button></div>`, true);
   $('#mback').onclick = back;
@@ -3942,46 +3950,32 @@ function curveHtml(ghostKey) {
 }
 /** Anteprima del pacchetto: strategia + le 4 carte. */
 /** Anteprima pacchetto: se ci sono 4 carte le rimpicciolisce (zoom) per tenerle tutte su una riga. */
+const ZOOM_OK = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('zoom', '1');
 function fitPackCards() {
   const el = document.querySelector('#bprev .pcards'); if (!el) return;
-  if (document.body.classList.contains('compact')) {                                   // telefono: carte il più grandi possibile, nei limiti di larghezza e altezza
-    const cs = [...el.children].filter(c => c.classList.contains('pcw')); if (!cs.length) return;
-    const top = document.querySelector('#bprev .pvtop'), cst = getComputedStyle(el), legs = [...el.querySelectorAll('.kwleg')];
-    const bd = UI.build, keep = bd && bd.picks.length < PACKS_N;                      // riepilogo finale escluso: contenuto diverso
-    const set = v => cs.forEach(c => { c.style.zoom = v.toFixed(3); });
-    const pass = brief => {
-      legs.forEach(l => l.classList.toggle('brief', brief)); cs.forEach(c => { c.style.zoom = ''; });
-      const wc = cs.reduce((t, c) => t + c.offsetWidth, 0), fixed = parseFloat(cst.paddingLeft) + parseFloat(cst.paddingRight) + (cs.length - 1) * (parseFloat(cst.columnGap) || 10);
-      let zm = clamp((el.clientWidth - fixed - 44) / wc, .3, 1.7);                    // 44: margine per le gemme che sporgono dai bordi delle carte
-      if (keep && bd.cz && !brief) zm = Math.min(zm, bd.cz);                          // dimensione delle carte stabile fra un passo e l'altro: può solo scendere
-      set(zm); while (top && top.scrollHeight > top.clientHeight + 1 && zm > .3) { zm -= .04; set(zm); }
-      return zm;
-    };
-    const zm = pass(!!legs.length);                                                   // telefono: legenda a soli nomi (la spiegazione si legge toccando la carta), così le carte restano più grandi
-    if (keep) bd.cz = bd.cz ? Math.min(bd.cz, zm) : zm * .97;                         // primo calcolo con un po' di margine
-    return;
-  }
-  const cs = [...el.children].filter(c => c.classList.contains('pcw')); el.classList.toggle('fit4', cs.length === 4);
-  cs.forEach(c => { c.style.zoom = ''; });
+  const compact = document.body.classList.contains('compact');
+  const cs = [...el.children].filter(c => c.classList.contains('pcw')); el.classList.toggle('fit4', cs.length === 4 && ZOOM_OK);   // senza `zoom` (Firefox < 126) le carte restano a misura naturale e vanno a capo
   if (!cs.length) return;
-  const top = document.querySelector('#bprev .pvtop'), cst = getComputedStyle(el), wc = cs.reduce((t, c) => t + c.offsetWidth, 0);
-  const fixed = parseFloat(cst.paddingLeft) + parseFloat(cst.paddingRight) + (cs.length - 1) * (parseFloat(cst.columnGap) || 12);   // padding + spazi: non scalano con lo zoom
+  const top = document.querySelector('#bprev .pvtop'), cst = getComputedStyle(el), legs = [...el.querySelectorAll('.kwleg')];
   const set = v => cs.forEach(c => { c.style.zoom = v.toFixed(3); });
-  const legs = [...el.querySelectorAll('.kwleg')], pass = brief => {
-    legs.forEach(l => l.classList.toggle('brief', brief)); cs.forEach(c => { c.style.zoom = ''; });
-    const w = cs.reduce((t, c) => t + c.offsetWidth, 0); let z = Math.min(1, (el.clientWidth - fixed - 14) / w);
-    if (z < 1) set(Math.max(.3, z));
-    while (top && top.scrollHeight > top.clientHeight + 1 && z > .3) { z -= .04; set(z); }   // anche in altezza: carte e legenda stanno nell'anteprima senza scorrere
-    return z;
-  };
-  if (pass(false) < .6 && legs.length) pass(true);                                 // schermo piccolo: la legenda passa a soli nomi, così le carte restano leggibili (spiegazione nel papiro al tocco)
+  legs.forEach(l => l.classList.toggle('brief', compact));                             // telefono: legenda a soli nomi (la spiegazione si legge toccando la carta)
+  cs.forEach(c => { c.style.zoom = ''; });
+  /* Dimensione STABILE: dipende solo dallo spazio disponibile (larghezza e altezza dell'anteprima) e dalla misura naturale della carta, mai dal testo del pacchetto mostrato. */
+  const wc = cs.reduce((t, c) => t + c.offsetWidth, 0), fixed = parseFloat(cst.paddingLeft) + parseFloat(cst.paddingRight) + (cs.length - 1) * (parseFloat(cst.columnGap) || 12);
+  const zw = (el.clientWidth - fixed - (compact ? 30 : 14)) / wc;
+  const ch = Math.max(...cs.map(c => c.firstElementChild.offsetHeight)), pv = parseFloat(cst.paddingTop) + parseFloat(cst.paddingBottom);
+  const availH = top ? top.clientHeight - el.offsetTop - pv : Infinity;               // el.offsetTop: la testata (titolo + strategia) ha altezza minima fissa
+  const zh = availH / (ch + (compact ? 36 : 16));                                      // 16px di margine: sotto le carte non c'è più la legenda (la spiegazione è nel papiro al passaggio/tocco)
+  const z = clamp(Math.min(zw, zh, compact ? 1.7 : 1.7), .3, 1.7);
+  set(z);
+  if (top && !compact && legs.length && top.scrollHeight > top.clientHeight + 1) legs.forEach(l => l.classList.add('brief'));   // legenda troppo lunga: solo nomi, le carte non cambiano misura
 }
 document.addEventListener('DOMContentLoaded', () => { const b = document.getElementById('bprev'); if (b) new MutationObserver(() => requestAnimationFrame(fitPackCards)).observe(b, { childList: true, subtree: true }); window.addEventListener('resize', fitPackCards); });
 function packPreview(key) {
   const p = packOf(key);
   const b = UI.build, tag = b.picks.includes(key) ? '✔ nel mazzo' : b.cur === key ? '✔ selezionato' : 'anteprima';
   return `<div class="pvtop"><h3 style="color:${p.color}">${p.icon} ${p.n} <small class="ptag">${tag}</small></h3><p class="strat">${p.s}</p>
-    <div class="pcards">${p.c.map(id => `<div class="pcw">${face(eff({ id }), { cls: 'fc', info: 'id:' + id })}${kwLegend(eff({ id }), 'under')}</div>`).join('')}</div></div><div class="pvcurve">${curveHtml(key)}</div>`;   // la curva sta fuori dall'area che scorre
+    <div class="pcards">${p.c.map(id => `<div class="pcw">${face(eff({ id }), { cls: 'fc', info: 'id:' + id })}</div>`).join('')}</div></div><div class="pvcurve">${curveHtml(key)}</div>`;   // la curva sta fuori dall'area che scorre
 }
 const bprevEmpty = () => '<div class="pvtop"><p class="strat">Passa il mouse su un pacchetto per leggere la sua strategia e vedere le carte.</p></div><div class="pvcurve">' + curveHtml(null) + '</div>';
 function renderBuild() {
@@ -4136,7 +4130,7 @@ function showInfo(el) {
   box.classList.toggle('big', !!inf.big); box.innerHTML = cinfoHtml(inf); box.style.display = 'block'; box.style.visibility = 'hidden';
   const z = VIEW.z;                                                          // z: scala del layout (per posizionare); zt: scala del papiro, ridotta se non ci sta in altezza
   box.style.transform = '';
-  const zt = z * Math.min(inf.big ? 2.6 : document.body.classList.contains('compact') ? 1.7 : 1, (innerHeight - 12) / (box.offsetHeight * z), (innerWidth - 12) / (box.offsetWidth * z));   // telefono: il papiro (dove si legge la spiegazione) si ingrandisce quanto entra in altezza
+  const zt = z * Math.min(inf.big ? 2.6 : document.body.classList.contains('compact') ? 1.7 : 1.3, (innerHeight - 12) / (box.offsetHeight * z), (innerWidth - 12) / (box.offsetWidth * z));   // telefono: il papiro (dove si legge la spiegazione) si ingrandisce quanto entra in altezza
   box.style.transform = `scale(${zt})`;
   const w = box.offsetWidth * zt, h = box.offsetHeight * zt;
   if (inf.big) { box.style.left = Math.max(6, (innerWidth - w) / 2) + 'px'; box.style.top = Math.max(6, (innerHeight - h) / 2) + 'px'; box.style.visibility = 'visible'; return; }   // telefono: carta del draft/anteprima ingrandita al centro, con la spiegazione accanto
@@ -4233,6 +4227,8 @@ function goLandscape() {
   Promise.resolve(fs).then(() => screen.orientation && screen.orientation.lock ? screen.orientation.lock('landscape') : 0).catch(() => { /* non supportato: l'utente ruota a mano */ });
 }
 /** Adatta l'interfaccia alla finestra: l'app è progettata per 1280×800 e scala (transform) per entrare sempre intera. */
+/** Fattore di scala dei passi del draft rispetto alla scala base della finestra (costante: le dimensioni non dipendono più dal contenuto). */
+let BUILD_K = .97;   // solo telefono in orizzontale (vedi fit)
 function fit() {
   const compact = innerHeight < 520 && innerWidth > innerHeight;              // telefono in orizzontale: spazio verticale scarso
   const scr = (document.getElementById('app') || {}).dataset ? $('#app').dataset.screen : 'map', root = document.documentElement, s = root.style;
@@ -4245,12 +4241,13 @@ function fit() {
   apply(base);
   if (scr === 'pick' || scr === 'build' || scr === 'talents') {          // schermate di testo: scala più grande possibile senza sbordare né scorrere
     const el = $('#' + scr), inner = () => scr === 'build' ? ['#bgrid', '#bprev .pvtop'].map(q => $(q)).filter(Boolean) : scr === 'talents' ? [document.querySelector('.tl-cols'), ...document.querySelectorAll('.tl-col')].filter(Boolean) : [];
-    const fits = () => el && el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2 && inner().every(n => n.scrollHeight <= n.clientHeight + 2);
+    const fits = () => fixedBuild || el && el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2 && inner().every(n => n.scrollHeight <= n.clientHeight + 2);
     let ok = false;
     const sumView = scr === 'build' && UI.build && UI.build.picks.length === PACKS_N;   // riepilogo finale: contenuto diverso, scala propria
     const mk = scr === 'build' && compact ? .94 : 1;                                   // telefono: margine perché i passi con più testo non facciano scendere ancora la scala
+    const fixedBuild = scr === 'build' && UI.build && !sumView;                        // passi del draft: scala FISSA (solo finestra), mai dipendente dal contenuto del primo pacchetto mostrato
     const cap = scr === 'build' && UI.build ? (sumView ? (UI.build.zCap || Infinity) : (UI.build.zCap || 1.3)) : Infinity;   // draft: la scala parte da un tetto moderato e può solo scendere, così gli elementi non cambiano misura fra una scelta e l'altra
-    const search = () => { for (const k of [1.7, 1.55, 1.4, 1.28, 1.18, 1.1, 1.04, 1, .95, .9, .85, .8, .75, .7, .65, .6, .55, .5]) { if (base * k * mk > cap * 1.0001) continue; apply(clamp(base * k * mk, .34, 1.7)); if (!compact && scr === 'build' && typeof fitPackCards === 'function') fitPackCards(); if (fits()) return true; } return false; };   // desktop: lo zoom delle carte si ricalcola a ogni scala provata, così la misura non dipende dal render precedente (su telefono le carte si adattano all'altezza e falserebbero il confronto)
+    const search = () => { for (const k of fixedBuild ? [compact ? BUILD_K : clamp(innerWidth / innerHeight < 1.15 ? innerWidth / 800 : Math.min(innerWidth / 1164, innerHeight / 868), .34, 1.7) / (base * mk)] : [1.7, 1.55, 1.4, 1.28, 1.18, 1.1, 1.04, 1, .95, .9, .85, .8, .75, .7, .65, .6, .55, .5]) { if (!fixedBuild && base * k * mk > cap * 1.0001) continue; apply(clamp(base * k * mk, .34, 1.7)); if (!compact && scr === 'build' && typeof fitPackCards === 'function') fitPackCards(); if (fits()) return true; } return false; };   // desktop: lo zoom delle carte si ricalcola a ogni scala provata, così la misura non dipende dal render precedente (su telefono le carte si adattano all'altezza e falserebbero il confronto)
     const bEl = document.getElementById('build'), setLv = n => { if (bEl) { bEl.classList.toggle('sumtight', n >= 1); bEl.classList.toggle('sumtight2', n >= 2); } };
     setLv(0); ok = search();
     if (sumView && bEl && cap < Infinity && (!ok || VIEW.z < cap * .999)) {          // riepilogo: stessa scala delle scelte. Se non ci sta: 1) testi dei pacchetti a 2 righe, 2) via la riga dei chip (ripete i nomi); solo dopo si rimpicciolisce tutto
