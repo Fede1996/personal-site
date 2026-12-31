@@ -179,6 +179,13 @@
   };
   // alias: chiavi d'arte usate nei dati carta
   const ALIAS = { masksG: 'masks' };
+  // icone di Cura, Rigenera, Silenzio (parola chiave) e Silenziata (stato): tutte diverse tra loro e dal resto del Glossario
+  Object.assign(ICONS, {
+    heal: `<path class="g" d="M24 6 H40 V24 H58 V40 H40 V58 H24 V40 H6 V24 H24Z"/><path class="w" d="M32 16 C43 19 47 28 45 38 C36 38 29 33 32 16Z"/><path class="n" d="M32 22 V42"/>`,
+    regen: `<path class="r" d="M32 58 C6 40 4 22 16 16 C25 12 32 18 32 24 C32 18 39 12 48 16 C60 22 58 40 32 58Z"/><path class="n" style="stroke:#ffb4bd" d="M14 28 C14 24 17 21 20 21"/><path class="g" d="M32 24 C28 10 40 3 54 6 C55 18 44 26 32 24Z"/><path class="n" d="M34 22 C41 17 46 13 50 9"/>`,
+    silence: `<path class="p" d="M6 32 C16 14 48 14 58 32 C48 50 16 50 6 32Z"/><path class="n" d="M6 32 H58"/><path class="n" style="stroke-width:3" d="M13 26 L21 38 M21 26 L13 38 M28 24 L36 40 M36 24 L28 40 M43 26 L51 38 M51 26 L43 38"/>`,
+    silenced: `<circle class="v" cx="32" cy="32" r="24"/><circle class="w" cx="32" cy="32" r="5"/><path class="n" style="stroke:#fff;stroke-width:4" d="M21 24 q-7 8 0 16 M43 24 q7 8 0 16"/><path class="n" style="stroke:#180c22;stroke-width:10" d="M12 52 L52 12"/><path class="n" style="stroke:#d6334a;stroke-width:5.5" d="M12 52 L52 12"/>`,
+  });
   window.ART_ICONS = ICONS;
   const body = k => ICONS[ALIAS[k] || k] || ICONS.page;
   /* Centratura: l'ingombro reale (bounding box) di ogni icona si misura una volta in un <svg> nascosto e si memorizza.
@@ -235,6 +242,8 @@
   window.godIcon = id => { const k = { ira: 'octopus', superbia: 'crown', avarizia: 'eye', invidia: 'masks', lussuria: 'sprig', gola: 'frog', accidia: 'zzz' }[id]; return `<svg class="ico gic" viewBox="0 0 64 64">${centered('god:' + k, ICONS[k])}</svg>`; };
   // ---- conversione automatica delle emoji nel testo dell'interfaccia ----
   const EMAP = { '🖋': 'quill', '🌀': 'spiral', '🩸': 'blood', '🔯': 'hexagram', '🦴': 'bone', '📜': 'scroll', '🧵': 'thread', '⚗': 'flask', '👁': 'eye', '💤': 'zzz', '🔥': 'flame', '❓': 'question', '📖': 'openbook', '⚡': 'bolt', '🕯': 'candle', '🪞': 'mirror', '🌫': 'fog', '🎭': 'masks', '🗝': 'key', '🏃': 'runner', '😵': 'dizzy', '🎯': 'target', '☣': 'hazard', '💀': 'skull', '☠': 'skull', '⚠': 'warn', '📱': 'phone', '🐙': 'octopus', '👑': 'crown', '🌿': 'sprig', '🐸': 'frog', '📚': 'books', '🦂': 'scorpion', '⛓': 'chain', '🕳': 'hole', '⚒': 'hammer', '💎': 'gem', '💠': 'gem', '🪬': 'amulet', '⛲': 'fountain', '🏰': 'castle', '🥩': 'steak', '🪽': 'wing', '🦷': 'tooth', '👅': 'tongue', '🎵': 'notes', '🔇': 'spkoff', '🔊': 'spk', '🔈': 'spklow', '🔰': 'badge', '🕸': 'web', '🔁': 'swap', '♻': 'recycle', '💬': 'chat', '✔': 'check', '✕': 'close', '✦': 'star4', '★': 'star', '⬢': 'hexgem', '◆': 'diamond', '●': 'dotc', '♛': 'crownr', '➜': 'arrowr', '◉': 'eye', '⛧': 'hexagram', '☉': 'sun', '☽': 'moon', '♆': 'trident', '♁': 'globe', '⚖': 'scales', '◣': 'tril', '◢': 'trir', '▶': 'play', '▼': 'down', '▸': 'chev', '🪄': 'summon', '📳': 'wave', '🎲': 'dice', '🦇': 'bat', '🗑': 'bin', '🛡': 'shield', '📣': 'horn', '💧': 'drop', '🏺': 'amphora', '🌡': 'thermo', '🧱': 'wall', '🗡': 'dagger', '🔔': 'bell', '🎓': 'cap', '🔒': 'lock', '💡': 'bulb', '🃏': 'joker', '🗺': 'map', '⚔': 'swords', '⏩': 'twice', '⏱': 'clock', '⚙': 'gear', '⬆': 'up', '🌙': 'moon', '✨': 'spark', '🕵': 'thief', '💥': 'burst', '🥱': 'yawn' };
+  Object.assign(EMAP, { '💚': 'heal', '🌱': 'regen', '🤫': 'silence', '🔕': 'silenced' });
+  window.ART_EMAP = EMAP;
   const EMO = new RegExp('(' + Object.keys(EMAP).join('|') + ')\\uFE0F?', 'g'), EMO1 = new RegExp(EMO.source);
   const SKIP = /^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE|svg|text|tspan)$/;
   const convText = n => {
