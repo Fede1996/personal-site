@@ -5,7 +5,7 @@
 <title>The Last Scribble — Demo</title>
 <link rel="icon" type="image/png" href="../Asset/icon.png">
 <meta name="claude:search" content="Demo giocabile di The Last Scribble, un gioco di carte roguelite di horror cosmico in stile dark ink. Scegli tre Rune di dèi lovecraftiani, gioca carte con Mana, Riserva, sacrifici e Follia che trasforma le carte, e affronta un nemico controllato dall'IA. Estetica nera e inchiostro, simile a Inscryption.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#130b20">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +144,8 @@ a.btn{display:inline-block;text-decoration:none;text-align:center}
 .hero .ribbon{margin-top:12px;white-space:nowrap;max-width:none;width:max-content;position:relative;left:50%;transform:translateX(-50%)}
 .hero.ok .face{box-shadow:0 0 0 3px #7be07b,0 0 22px #7be07b;cursor:pointer;animation:pul .9s infinite alternate}
 .hero.dim{opacity:.6}
-.emana{min-width:120px;font-size:calc(13px*var(--tz,1));color:var(--muted)}
+.backs,.emana{flex:0 0 160px;width:160px;box-sizing:border-box}   /* larghezza fissa e uguale: l'eroe resta centrato anche quando compare «· agisce…» o cambiano le carte in mano */
+.emana{white-space:nowrap;font-size:calc(13px*var(--tz,1));color:var(--muted)}
 .ribbon{display:inline-block;max-width:100%;background:linear-gradient(#3a1a66,#2a1250);border:1.5px solid var(--crema);border-radius:4px;padding:1px 10px;
   font-family:var(--serif);font-size:calc(15px*var(--tz,1));line-height:1.25;box-shadow:0 2px 4px #000a}
 .row{display:flex;gap:14px;justify-content:center;align-items:center;min-height:0;flex:1 1 0;position:relative;z-index:1;padding:6px 12px 22px}
@@ -3253,7 +3254,7 @@ function showRules() {
       ['Silenzio', `<b>Silenzio</b>: la creatura bersaglio perde parole-chiave (Egida, Impeto, Sanguisuga…), <b>Ultimo Respiro</b>, effetti di Evocazione e di turno e i bonus permanenti di ATK. Diventa <b>Silenziata</b>: resta solo un corpo con ATK e PV base. Il danno già subito resta; Silenziata dura finché la creatura resta in campo.`],
       ['Stati, posture e Provocazione', `<b>Pausa</b>: creatura appena evocata, non attacca per un turno (salvo Impeto). <b>Attacco</b> ⚔: può colpire. <b>Difesa</b> 🛡: non attacca ma fa da bersaglio. <b>Provocazione</b>: finché hai creature in Difesa, il nemico deve colpire prima quelle. <b>Paralizzato</b>: niente Attacco, la creatura passa in Difesa; passa da solo dopo i turni indicati. <b>Vulnerabile</b>: niente Difesa e niente Provocazione, finisce in Attacco. <b>Potenziata</b> ⬆: ATK aumentato da Portale, Editto o potenziamenti. <b>Macchiata</b> (carta): costa +1 Mana finché non la purifichi alla Sorgente. <b>Stato folle</b>: la carta è sotto l'effetto di una soglia di Follia (Ⅰ Ⅱ Ⅲ).`],
       ['Portali', `Un solo Portale attivo alla volta: uno nuovo sostituisce il vecchio e cambia lo sfondo.`],
-      ['Il turno del nemico', `Il nemico non annuncia le mosse, ma accanto al suo ritratto leggi «Ha appena fatto»: le ultime azioni del suo turno (carte giocate, attacchi, danni). La musica si fa stonata man mano che la Follia sale.`],
+      ['Il turno del nemico', `Il nemico non annuncia le mosse: guarda il campo e il registro a destra per seguire le sue azioni (carte giocate, attacchi, danni). La musica si fa stonata man mano che la Follia sale.`],
       ['Fatica', `A mazzo vuoto, ogni pescata che non puoi fare (inizio turno, Eco, effetti di carte e rune) ti infligge danni crescenti (1, 2, 3…) e +1 Follia; il conteggio riparte a ogni scontro e non si pesca mai dagli scarti.`],
       ['Orologio', `Se scegli un controllo di tempo, ogni scontro ha un orologio stile scacchi: tu e il nemico avete lo stesso tempo, che scorre solo nel proprio turno. A fine turno guadagni l'incremento (massimo 125% del tempo iniziale); il nemico consuma tempo a ogni azione. Se il tuo tempo finisce, perdi lo scontro. Gli ultimi 10 secondi fanno tic. L'orologio si ferma mentre un popup (come questo) è aperto.`]]],
     ['Follia, Aza e Nebbia', [['Follia', `<b>Follia</b> (0-100): i tuoi PV massimi sono <b>100 − Follia</b>. Si parte da 40. Sale con le carte potenti e con certi effetti nemici, scende dopo gli scontri vinti (−5, −6 contro le élite), con certi eventi e alla Sorgente. A 100 perdi la run (Pagina Strappata dalla Follia).`],
@@ -3899,7 +3900,6 @@ function renderArena() {
       <div class="hero${selCls('h:e')}${flashCls('h:e')}" data-ref="h:e">
         <div class="face por">${portraitHtml(e.por)}</div><span class="gem hp">${e.hp}</span><div class="ribbon">${e.name}</div></div>
       <div class="emana">Mana ${e.mana}/${e.cap}${myTurn ? '' : ' · agisce…'}${clkHtml('clkE', 'Nemico')}</div>
-      ${(G.elog && G.elog.length) ? `<div class="lastact"><b>${myTurn ? 'Ha appena fatto' : 'Sta facendo'}</b>${G.elog.map(x => `<div class="la ${x.cls}">${x.msg}</div>`).join('')}</div>` : ''}
     </div>
     <div class="row enemy">${e.board.map(c => boardCard(c, 'e')).join('') || '<span class="empty">campo nemico vuoto</span>'}</div>
     <div class="row mine">${p.board.map(c => boardCard(c, 'p')).join('') || '<span class="empty">il tuo campo è vuoto</span>'}</div>
