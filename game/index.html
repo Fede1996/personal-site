@@ -972,12 +972,12 @@ const CARDS = {
   sguardo:  { n: 'Sguardo Obliquo', t: 's', cost: 1, tg: 'enemyCreature', art: 'target', txt: 'Una creatura nemica diventa Vulnerabile (2 turni).', fx: (s, t) => setVuln(t.uid, 2) },
   /* --- v4: Silenzio (toglie parole-chiave, Ultimo Respiro, effetti e bonus; il danno resta) --- */
   tacita:   { n: 'Parola Tacita', runes: ['invidia'], t: 's', cost: 2, silence: true, tg: 'enemyCreature', art: 'hush', txt: 'Silenzio a una creatura nemica e 1 danno.', fx: (s, t) => { silenceCreature(t.uid, 'Parola Tacita'); hit(t, 1, 'Parola Tacita'); } },
-  sigillolab:{ n: 'Sigillo del Labirinto', runes: ['avarizia'], t: 's', cost: 1, silence: true, tg: 'enemyCreature', art: 'maze', txt: 'Silenzio a una creatura nemica. Se aveva Ultimo Respiro, pesca 1 carta.', fx: (s, t) => { const f = findC(t.uid), had = !!(f && (eff(f.inst, f.side).ur || []).length); silenceCreature(t.uid, 'Sigillo del Labirinto'); if (had) draw('p', 1); } },
+  sigillolab:{ n: 'Sigillo del Labirinto', runes: ['avarizia'], t: 's', cost: 1, silence: true, tg: 'enemyCreature', art: 'maze', eco: 1, txt: 'Silenzio a una creatura nemica. Eco.', fx: (s, t) => { silenceCreature(t.uid, 'Sigillo del Labirinto'); } },
   muto:     { n: 'Muto di Hypnos', runes: ['accidia'], t: 'c', cost: 3, atk: 3, hp: 3, silence: true, art: 'ghost', txt: 'Evocazione: Silenzio alla creatura nemica più forte.', on: () => { const c = strongest('e')[0]; c ? silenceCreature(c.uid, 'Muto di Hypnos') : log(NOTGT, 'x'); } },
   nonparola:{ n: 'Non-Parola', runes: ['invidia'], t: 'c', cost: 4, atk: 4, hp: 3, silence: true, art: 'bust', txt: 'Evocazione: Silenzio a ogni creatura nemica ferita.', on: () => { const w = foes().filter(c => c.dmg > 0); w.length ? w.forEach(c => silenceCreature(c.uid, 'Non-Parola')) : log(NOTGT, 'x'); } },
   /* --- v4: cura delle creature ed effetti particolari (vedi docs/superpowers/specs/2026-12-31-card-rework-healing-design.md) --- */
   linfa:    { n: 'Linfa di Shub', runes: ['lussuria'], t: 's', cost: 1, heal: 4, tg: 'ownCreature', art: 'vial', txt: 'Cura 4 PV a una tua creatura.', fx: (s, t) => healCreature(t.uid, 4, 'Linfa di Shub') },
-  radice:   { n: 'Radice Madre', runes: ['lussuria'], t: 'c', cost: 2, atk: 1, hp: 4, regen: 2, art: 'larva', txt: 'Rigenera 2: a inizio turno recupera 2 PV.' },
+  radice:   { n: 'Radice Madre', runes: ['lussuria'], t: 'c', cost: 2, atk: 1, hp: 4, regen: 2, art: 'larva', txt: 'Rigenera 2: a inizio turno Cura 2 PV a questa creatura.' },
   guaritrice:{ n: 'Guaritrice del Sabba', runes: ['lussuria'], t: 'c', cost: 3, atk: 2, hp: 3, heal: 3, art: 'mortar', txt: 'Evocazione: Cura 3 PV alla tua creatura più ferita.', on: (s, c) => { const w = mostWounded(s, c); if (w) healCreature(w.uid, 3, 'Guaritrice del Sabba'); } },
   cuoco:    { n: "Cuoco dell'Abisso", runes: ['gola'], t: 'c', cost: 2, atk: 2, hp: 3, ur: ['healmine3'], art: 'cauldron', txt: 'Ultimo Respiro: Cura 3 PV a tutte le tue creature.' },
   vegliaprof:{ n: 'Veglia Profonda', runes: ['accidia'], t: 'c', cost: 3, atk: 2, hp: 5, glyph: 'egida', vigil: 2, art: 'lantern', txt: 'Egida. A inizio turno Cura 2 PV alle tue creature Paralizzate.' },
@@ -995,18 +995,18 @@ const CARDS = {
   corona:   { n: 'Corona di Spine', runes: ['superbia'], t: 's', cost: 3, res: 1, fol: 4, tg: 'ownCreature', art: 'trident', txt: '+2 ATK permanente a una tua creatura.',
               fx: (s, t) => { const f = findC(t.uid); if (f) { f.inst.buff = (f.inst.buff || 0) + 2; log(`${name(f.inst, f.side)} +2 ATK.`, 'p'); } } },
   /* --- Avarizia --- */
-  sapere:   { n: 'Sapere Proibito', runes: ['avarizia'], t: 's', cost: 1, res: 1, aza: 8, art: 'openbook', txt: "Pesca 1 carta. +2 Mana subito. 1 danno all'eroe nemico.", fx: () => { draw('p', 1); G.p.mana += 2; hit(EH, 1, 'Sapere Proibito'); } },
+  sapere:   { n: 'Sapere Proibito', runes: ['avarizia'], t: 's', cost: 1, res: 1, aza: 8, art: 'openbook', eco: 1, txt: "Eco. +2 Mana subito. 1 danno all'eroe nemico.", fx: () => { G.p.mana += 2; hit(EH, 1, 'Sapere Proibito'); } },
   biblioteca:{ n: 'Biblioteca Sommersa', runes: ['avarizia'], t: 'p', cost: 1, aza: 5, art: 'galaxy', portal: 'biblioteca', txt: "Portale: a inizio turno ricevi 1 Mana extra e infliggi 2 danni all'eroe nemico." },
   /* --- Invidia --- */
   volto:    { n: 'Volto Rubato', runes: ['invidia'], t: 's', cost: 2, fol: 4, art: 'masks', txt: 'Distruggi la creatura nemica con più ATK.', fx: s => destroyStrongest(s) },
   marchio:  { n: "Marchio dell'Invidia", runes: ['invidia'], t: 's', cost: 1, aza: 3, art: 'skull', txt: 'Tutte le creature nemiche diventano Vulnerabili (2 turni).',
               fx: s => S(foe(s)).board.forEach(c => setVuln(c.uid, 2)) },
   /* --- Lussuria --- */
-  prole:    { n: 'Prole di Shub-Niggurath', runes: ['lussuria'], t: 'c', cost: 2, atk: 2, hp: 4, art: 'sprig', txt: 'Evocazione: curi 4 PV.', on: () => heal(4, 'Prole') },
-  abbraccio:{ n: 'Abbraccio Fecondo', runes: ['lussuria'], t: 's', cost: 2, res: 1, art: 'flower', txt: 'Curi 6 PV ed evochi un Cucciolo Nero 1/1.', fx: () => { heal(6, 'Abbraccio'); summon('p', 'cucciolo'); } },
+  prole:    { n: 'Prole di Shub-Niggurath', runes: ['lussuria'], t: 'c', cost: 2, atk: 2, hp: 4, art: 'sprig', txt: 'Evocazione: Cura 4 PV al tuo eroe.', on: () => heal(4, 'Prole') },
+  abbraccio:{ n: 'Abbraccio Fecondo', runes: ['lussuria'], t: 's', cost: 2, res: 1, art: 'flower', txt: 'Cura 6 PV al tuo eroe. Evoca un Cucciolo Nero 1/1.', fx: () => { heal(6, 'Abbraccio'); summon('p', 'cucciolo'); } },
   /* --- Gola --- */
-  banchetto:{ n: 'Banchetto di Tsathoggua', runes: ['gola'], t: 's', cost: 1, blood: 1, art: 'meat', txt: 'Curi 8 PV. +2 Riserva. Pesca 1 carta. Follia −2.',
-              fx: () => { addFol(-2, 'Banchetto'); heal(8, 'Banchetto'); G.p.reserve = Math.min(MAX_RES, G.p.reserve + 2); draw('p', 1); } },
+  banchetto:{ n: 'Banchetto di Tsathoggua', runes: ['gola'], t: 's', cost: 1, blood: 1, art: 'meat', eco: 1, txt: 'Cura 8 PV al tuo eroe. +2 Riserva. Eco. Follia −2.',
+              fx: () => { addFol(-2, 'Banchetto'); heal(8, 'Banchetto'); G.p.reserve = Math.min(MAX_RES, G.p.reserve + 2); } },
   fauci:    { n: 'Fauci di Tsathoggua', runes: ['gola'], t: 'c', cost: 2, blood: 1, atk: 5, hp: 5, art: 'oni', txt: '' },
   /* --- Accidia --- */
   sonno:    { n: 'Sonno di Hypnos', runes: ['accidia'], t: 's', cost: 2, res: 1, aza: 3, tg: 'enemyCreature', art: 'zzz', txt: '2 danni a una creatura nemica e la paralizza per 2 turni.', fx: (s, t) => { hit(t, 2, 'Sonno di Hypnos'); setPar(t.uid, 2); } },
@@ -1014,7 +1014,7 @@ const CARDS = {
   /* --- Multi-runa --- */
   trono:    { n: 'Trono di Fiamme', runes: ['ira', 'superbia'], t: 'c', cost: 4, fol: 4, atk: 5, hp: 5, art: 'flame', txt: 'Regna sulle ceneri.' },
   insang:   { n: 'Biblioteca Insanguinata', runes: ['avarizia', 'invidia'], t: 's', cost: 3, res: 1, aza: 6, art: 'book', txt: 'Pesca 2 carte e distruggi la creatura nemica più forte.', fx: s => { draw('p', 2); destroyStrongest(s); } },
-  festa:    { n: 'Festa del Mostro', runes: ['gola', 'lussuria'], t: 'c', cost: 3, atk: 3, hp: 5, art: 'toast', txt: 'Evocazione: curi 5 PV.', on: () => heal(5, 'Festa') },
+  festa:    { n: 'Festa del Mostro', runes: ['gola', 'lussuria'], t: 'c', cost: 3, atk: 3, hp: 5, art: 'toast', txt: 'Evocazione: Cura 5 PV al tuo eroe.', on: () => heal(5, 'Festa') },
   veglia:   { n: 'Veglia Torpida', runes: ['accidia', 'superbia'], t: 'c', cost: 3, atk: 2, hp: 6, art: 'hourglass', txt: 'Evocazione: paralizza una creatura nemica a caso (1 turno).',
               on: () => { const b = G.e.board; if (b.length) setPar(b[Math.random() * b.length | 0].uid, 1); } },
   converg:  { n: 'Convergenza', runes: ['ira', 'avarizia', 'invidia'], t: 's', cost: 5, fol: 6, aza: 8, art: 'spiral', txt: 'Pesca 2 carte. 4 danni all\'eroe e a tutte le creature nemiche.',
@@ -1029,7 +1029,7 @@ const CARDS = {
   gladiatore:{ n: "Gladiatore dell'Abisso", runes: ['ira'], t: 'c', cost: 5, res: 2, aza: 6, atk: 4, hp: 3, twice: true, art: 'swords', txt: 'Doppio attacco: colpisce due volte per turno.' },
   /* --- Nuove: Superbia (potere e Follia) --- */
   araldo:   { n: 'Araldo Giallo', runes: ['superbia'], t: 'c', cost: 3, atk: 2, hp: 3, glyph: 'egida', art: 'horn', txt: 'Egida: ignora il primo danno.' },
-  scettro:  { n: 'Scettro Nero', runes: ['superbia'], t: 's', cost: 4, res: 2, fol: 4, art: 'scepter', txt: '+1 ATK permanente a tutte le tue creature. Pesca 1 carta.', fx: () => { mine().forEach(c => { c.buff = (c.buff || 0) + 1; }); draw('p', 1); } },
+  scettro:  { n: 'Scettro Nero', runes: ['superbia'], t: 's', cost: 4, res: 2, fol: 4, art: 'scepter', eco: 1, txt: '+1 ATK permanente a tutte le tue creature. Eco.', fx: () => { mine().forEach(c => { c.buff = (c.buff || 0) + 1; }); } },
   /* --- Nuove: Avarizia (carte e Mana) --- */
   cartografo:{ n: 'Cartografo Cieco', runes: ['avarizia'], t: 'c', cost: 2, atk: 3, hp: 3, eco: 1, art: 'map', txt: 'Eco: alla giocata pesca 1 carta.' },
   sapienza: { n: 'Sapienza Esplosiva', runes: ['avarizia'], t: 's', cost: 2, res: 1, aza: 5, tg: 'any', art: 'burst', txt: 'Infligge a un bersaglio nemico 2 danni più una per ogni carta nella tua mano (max 8).', fx: (s, t) => hit(t, Math.min(8, 2 + G.p.hand.length), 'Sapienza Esplosiva') },
@@ -1044,8 +1044,8 @@ const CARDS = {
   imitazione:{ n: 'Imitazione', runes: ['invidia'], t: 's', cost: 4, res: 2, fol: 3, tg: 'enemyCreature', art: 'mirror', txt: 'Evochi una copia di una creatura nemica.', fx: (s, t) => copyFoe(t.uid) },
   /* --- Nuove: Lussuria (sciame e cure) --- */
   madre:    { n: 'Madre Covatrice', runes: ['lussuria'], t: 'c', cost: 3, atk: 2, hp: 5, art: 'web', txt: 'Evocazione: evoca un Cucciolo Nero 1/1.', on: () => summon('p', 'cucciolo') },
-  fioritura:{ n: 'Fioritura', runes: ['lussuria'], t: 's', cost: 3, res: 1, art: 'bloom', heal: 3, txt: 'Cura 3 PV a tutte le tue creature, che ottengono +1 ATK permanente. Curi 2 PV.', fx: () => { mine().forEach(c => { healCreature(c.uid, 3, 'Fioritura'); c.buff = (c.buff || 0) + 1; }); heal(2, 'Fioritura'); } },
-  giardiniere:{ n: 'Giardiniere Notturno', runes: ['lussuria'], t: 'c', cost: 3, atk: 3, hp: 4, drain: true, art: 'moon', txt: 'Sanguisuga: cura i tuoi PV pari ai danni che infligge.' },
+  fioritura:{ n: 'Fioritura', runes: ['lussuria'], t: 's', cost: 3, res: 1, art: 'bloom', heal: 3, txt: 'Cura 3 PV a tutte le tue creature, che ottengono +1 ATK permanente. Cura 2 PV al tuo eroe.', fx: () => { mine().forEach(c => { healCreature(c.uid, 3, 'Fioritura'); c.buff = (c.buff || 0) + 1; }); heal(2, 'Fioritura'); } },
+  giardiniere:{ n: 'Giardiniere Notturno', runes: ['lussuria'], t: 'c', cost: 3, atk: 3, hp: 4, drain: true, art: 'moon', txt: 'Sanguisuga: Cura il tuo eroe pari ai danni che infligge.' },
   /* --- Nuove: Gola (sacrificio e valore) --- */
   cannibale:{ n: 'Cannibale Affamato', runes: ['gola'], t: 'c', cost: 1, blood: 1, atk: 5, hp: 3, ur: ['face2'], art: 'imp', txt: "Ultimo Respiro: 2 danni all'eroe nemico." },
   pasto:    { n: 'Pasto Funebre', runes: ['gola'], t: 's', cost: 0, blood: 1, art: 'coffin', txt: 'Pesca 2 carte. +1 Riserva.', fx: () => { draw('p', 2); addRes(1); } },
@@ -1058,26 +1058,26 @@ const CARDS = {
   /* --- Nuove: multi-Runa --- */
   macellaio:{ n: 'Macellaio Rosso', runes: ['ira', 'gola'], t: 'c', cost: 4, blood: 1, atk: 5, hp: 4, ur: ['sweep2'], art: 'steak', txt: 'Ultimo Respiro: 2 danni a tutte le creature nemiche.' },
   tributo:  { n: "Tributo d'Oro", runes: ['avarizia', 'superbia'], t: 's', cost: 2, fol: 3, aza: 4, art: 'amphora', txt: 'Pesca 2 carte. +2 Mana subito.', fx: () => { draw('p', 2); G.p.mana += 2; } },
-  ninnananna:{ n: 'Ninnananna', runes: ['lussuria', 'accidia'], t: 's', cost: 4, res: 2, art: 'notes', txt: 'Paralizza tutte le creature nemiche (1 turno) e cura 3 PV.', fx: () => { foes().forEach(c => setPar(c.uid, 1)); heal(3, 'Ninnananna'); } },
+  ninnananna:{ n: 'Ninnananna', runes: ['lussuria', 'accidia'], t: 's', cost: 4, res: 2, art: 'notes', txt: 'Paralizza tutte le creature nemiche (1 turno). Cura 3 PV al tuo eroe.', fx: () => { foes().forEach(c => setPar(c.uid, 1)); heal(3, 'Ninnananna'); } },
   /* --- Fusioni: carte multi-Runa (4a scelta del mazzo) --- */
   tiranno:  { n: 'Tiranno Sanguinario', runes: ['ira', 'superbia'], t: 'c', cost: 5, fol: 3, atk: 5, hp: 4, glyph: 'impeto', art: 'tyrant', txt: 'Impeto: può attaccare subito.' },
-  rogo:     { n: 'Rogo dei Tomi', runes: ['ira', 'avarizia'], t: 's', cost: 3, aza: 4, art: 'flame', txt: "4 danni all'eroe nemico. Pesca 1 carta.", fx: () => { hit(EH, 4, 'Rogo dei Tomi'); draw('p', 1); } },
+  rogo:     { n: 'Rogo dei Tomi', runes: ['ira', 'avarizia'], t: 's', cost: 3, aza: 4, art: 'flame', eco: 1, txt: "4 danni all'eroe nemico. Eco.", fx: () => { hit(EH, 4, 'Rogo dei Tomi'); } },
   rabbia:   { n: 'Rabbia Gelosa', runes: ['ira', 'invidia'], t: 's', cost: 2, tg: 'enemyCreature', art: 'angry', txt: "4 danni a una creatura nemica e 2 all'eroe nemico.", fx: (s, t) => { hit(t, 4, 'Rabbia Gelosa'); hit(EH, 2, 'Rabbia Gelosa'); } },
-  furiamat: { n: 'Furia Materna', runes: ['ira', 'lussuria'], t: 'c', cost: 4, atk: 3, hp: 4, drain: true, art: 'bear', txt: 'Sanguisuga: cura i tuoi PV pari ai danni che infligge.' },
+  furiamat: { n: 'Furia Materna', runes: ['ira', 'lussuria'], t: 'c', cost: 4, atk: 3, hp: 4, drain: true, art: 'bear', txt: 'Sanguisuga: Cura il tuo eroe pari ai danni che infligge.' },
   furiaass: { n: 'Furia Assopita', runes: ['ira', 'accidia'], t: 'c', cost: 3, atk: 4, hp: 3, kwPar: true, art: 'yawn', txt: 'Paralisi: paralizza chi colpisce.' },
   usurpa:   { n: 'Usurpatore', runes: ['superbia', 'invidia'], t: 'c', cost: 3, fol: 3, atk: 4, hp: 4, art: 'usurper', txt: 'Evocazione: la creatura nemica più forte diventa Vulnerabile (2 turni).', on: () => { const c = strongest('e')[0]; if (c) setVuln(c.uid, 2); } },
   regina:   { n: "Regina dell'Alveare", runes: ['superbia', 'lussuria'], t: 'c', cost: 4, atk: 3, hp: 4, art: 'bee', txt: 'Evocazione: evoca due Cuccioli Neri 1/1.', on: () => { summon('p', 'cucciolo'); summon('p', 'cucciolo'); } },
-  redivora: { n: 'Re Divoratore', runes: ['superbia', 'gola'], t: 'c', cost: 3, blood: 1, fol: 2, atk: 6, hp: 6, glyph: 'egida', art: 'lion', txt: 'Egida: ignora il primo danno. Evocazione: curi 4 PV.', on: () => heal(4, 'Re Divoratore') },
+  redivora: { n: 'Re Divoratore', runes: ['superbia', 'gola'], t: 'c', cost: 3, blood: 1, fol: 2, atk: 6, hp: 6, glyph: 'egida', art: 'lion', txt: 'Egida: ignora il primo danno. Evocazione: Cura 4 PV al tuo eroe.', on: () => heal(4, 'Re Divoratore') },
   trono:    { n: 'Trono Sonnolento', runes: ['superbia', 'accidia'], t: 's', cost: 4, res: 1, fol: 3, art: 'throne', txt: '+1 ATK permanente a tutte le tue creature. Paralizza tutte le creature nemiche (1 turno).', fx: () => { mine().forEach(c => { c.buff = (c.buff || 0) + 1; }); foes().forEach(c => setPar(c.uid, 1)); } },
   mercante: { n: 'Mercante di Volti', runes: ['avarizia', 'invidia'], t: 'c', cost: 3, atk: 4, hp: 3, glyph: 'egida', art: 'suitcase', eco: 1, txt: 'Egida. Eco. Evocazione: la creatura nemica più forte diventa Vulnerabile (2 turni).', on: () => { const c = strongest('e')[0]; if (c) setVuln(c.uid, 2); } },
-  dono:     { n: 'Dono Fecondo', runes: ['avarizia', 'lussuria'], t: 's', cost: 1, art: 'gift', txt: 'Pesca 1 carta, evoca una Prole Nera 2/2 e un Cucciolo Nero, curi 2 PV.', fx: () => { draw('p', 1); summon('p', 'prolenera'); summon('p', 'cucciolo'); heal(2, 'Dono Fecondo'); } },
+  dono:     { n: 'Dono Fecondo', runes: ['avarizia', 'lussuria'], t: 's', cost: 1, art: 'gift', eco: 1, txt: 'Eco. Evoca una Prole Nera 2/2 e un Cucciolo Nero. Cura 2 PV al tuo eroe.', fx: () => { summon('p', 'prolenera'); summon('p', 'cucciolo'); heal(2, 'Dono Fecondo'); } },
   tesoriere:{ n: 'Tesoriere Famelico', runes: ['avarizia', 'gola'], t: 'c', cost: 3, res: 1, aza: 3, atk: 4, hp: 3, art: 'pig', eco: 1, txt: 'Eco. Evocazione: +1 Riserva.', on: () => { addRes(1); } },
   festino:  { n: 'Festino di Carte', runes: ['avarizia', 'gola'], t: 's', cost: 2, aza: 4, art: 'plate', txt: 'Pesca 2 carte. +1 Riserva.', fx: () => { draw('p', 2); addRes(1); } },
   archdorm: { n: 'Archivio Dormiente', runes: ['avarizia', 'accidia'], t: 'c', cost: 3, atk: 4, hp: 6, art: 'cabinet', eco: 1, txt: 'Eco. Evocazione: paralizza la creatura nemica più forte (1 turno).', on: () => { const c = strongest('e')[0]; if (c) setPar(c.uid, 1); } },
-  doppel:   { n: 'Doppelganger Fecondo', runes: ['invidia', 'lussuria'], t: 's', cost: 3, tg: 'enemyCreature', art: 'pair', txt: 'Evochi una copia di una creatura nemica e curi 3 PV.', fx: (s, t) => { copyFoe(t.uid); heal(3, 'Doppelganger'); } },
+  doppel:   { n: 'Doppelganger Fecondo', runes: ['invidia', 'lussuria'], t: 's', cost: 3, tg: 'enemyCreature', art: 'pair', txt: 'Evoca una copia di una creatura nemica. Cura 3 PV al tuo eroe.', fx: (s, t) => { copyFoe(t.uid); heal(3, 'Doppelganger'); } },
   ladroaff: { n: 'Ladro Affamato', runes: ['invidia', 'gola'], t: 'c', cost: 2, blood: 1, atk: 4, hp: 3, art: 'rat', txt: 'Evocazione: 3 danni alla creatura nemica più forte.', on: () => { const c = strongest('e')[0]; if (c) hit(crf(c), 3, 'Ladro Affamato'); } },
   sonnoinv: { n: 'Sonno Invidioso', runes: ['invidia', 'accidia'], t: 's', cost: 2, tg: 'enemyCreature', art: 'drowsy', txt: 'Paralizza una creatura nemica (2 turni) e la rende Vulnerabile (2 turni).', fx: (s, t) => { setPar(t.uid, 2); setVuln(t.uid, 2); } },
-  madreaff: { n: 'Madre Affamata', runes: ['lussuria', 'gola'], t: 'c', cost: 3, blood: 1, atk: 3, hp: 6, drain: true, art: 'squid', txt: 'Sanguisuga: cura i tuoi PV pari ai danni che infligge.' },
+  madreaff: { n: 'Madre Affamata', runes: ['lussuria', 'gola'], t: 'c', cost: 3, blood: 1, atk: 3, hp: 6, drain: true, art: 'squid', txt: 'Sanguisuga: Cura il tuo eroe pari ai danni che infligge.' },
   letargo:  { n: 'Letargo Sazio', runes: ['gola', 'accidia'], t: 's', cost: 1, blood: 1, art: 'cave', txt: 'Pesca 2 carte. Paralizza tutte le creature nemiche (1 turno).', fx: () => { draw('p', 2); foes().forEach(c => setPar(c.uid, 1)); } },
   /* --- Forme (Follia) e gettoni --- */
   scribaX:  { n: 'Scriba Posseduto', t: 'c', cost: 1, atk: 3, hp: 2, art: 'bust', txt: '', hidden: true },
@@ -1174,9 +1174,9 @@ const MX_BESPOKE = {
     3: { atk: 3, hp: 1, s: '+3/+1 · evoc.: 4–6 al volto', t: "+3/+1. Evocazione: 4–6 danni all'eroe nemico. A inizio turno colpisce da solo un bersaglio a caso; tu subisci 1 danno.", on: () => hit(eHero(), rint(4, 6), 'Berserker Rosso'), turn: madRampage },
   },
   prole: {
-    1: { s: 'cura 5–9', t: 'Evocazione: invece di 4 cura da 5 a 9 PV (a caso).', rep: true, on: () => heal(rint(5, 9), 'Prole') },
-    2: { atk: 1, hp: 1, s: '+1/+1 · cura 6–10 · 50% cucciolo', t: '+1/+1. Evocazione: cura 6–10 PV e, con il 50%, evoca un Cucciolo Nero.', rep: true, on: () => { heal(rint(6, 10), 'Prole'); if (Math.random() < .5) summon('p', 'cucciolo'); } },
-    3: { atk: 2, hp: 2, fol: 2, s: '+2/+2 · cura 8–12 · 1–2 cuccioli', t: '+2/+2. Evocazione: cura 8–12 PV ed evoca 1 o 2 Cuccioli Neri. Follia +2.', rep: true, on: () => { heal(rint(8, 12), 'Prole'); for (let i = rint(1, 2); i > 0; i--) summon('p', 'cucciolo'); } },
+    1: { s: 'Cura 5–9 eroe', t: 'Evocazione: invece di 4, Cura da 5 a 9 PV al tuo eroe (a caso).', rep: true, on: () => heal(rint(5, 9), 'Prole') },
+    2: { atk: 1, hp: 1, s: '+1/+1 · Cura 6–10 eroe · 50% cucciolo', t: '+1/+1. Evocazione: Cura 6–10 PV al tuo eroe e, con il 50%, evoca un Cucciolo Nero.', rep: true, on: () => { heal(rint(6, 10), 'Prole'); if (Math.random() < .5) summon('p', 'cucciolo'); } },
+    3: { atk: 2, hp: 2, fol: 2, s: '+2/+2 · Cura 8–12 eroe · 1–2 cuccioli', t: '+2/+2. Evocazione: Cura 8–12 PV al tuo eroe. Evoca 1 o 2 Cuccioli Neri. Follia +2.', rep: true, on: () => { heal(rint(8, 12), 'Prole'); for (let i = rint(1, 2); i > 0; i--) summon('p', 'cucciolo'); } },
   },
   madre: {
     1: { s: 'evoca cucciolo + 50% prole', t: 'Evocazione: evoca un Cucciolo Nero e, con il 50%, anche una Prole Nera 2/2.', rep: true, on: () => { summon('p', 'cucciolo'); if (Math.random() < .5) summon('p', 'prolenera'); } },
@@ -1185,8 +1185,8 @@ const MX_BESPOKE = {
   },
   giardiniere: {
     1: { atk: 1, s: '+1 ATK', t: '+1 ATK, Sanguisuga.' },
-    2: { atk: 2, hp: 1, s: '+2/+1 · cura 2–4 a turno', t: '+2/+1. A inizio turno cura da 2 a 4 PV (a caso).', turn: () => heal(rint(2, 4), 'Giardiniere') },
-    3: { atk: 3, hp: 2, s: '+3/+2 · cura 3–6 a turno', t: '+3/+2. A inizio turno cura da 3 a 6 PV (a caso) ma Aza +2.', turn: () => { heal(rint(3, 6), 'Giardiniere'); addAza(2, 'Giardiniere'); } },
+    2: { atk: 2, hp: 1, s: '+2/+1 · Cura 2–4 eroe a turno', t: '+2/+1. A inizio turno Cura da 2 a 4 PV al tuo eroe (a caso).', turn: () => heal(rint(2, 4), 'Giardiniere') },
+    3: { atk: 3, hp: 2, s: '+3/+2 · Cura 3–6 eroe a turno', t: '+3/+2. A inizio turno Cura da 3 a 6 PV al tuo eroe (a caso) ma Aza +2.', turn: () => { heal(rint(3, 6), 'Giardiniere'); addAza(2, 'Giardiniere'); } },
   },
   goccia: {
     1: { tg: null, s: '3–4 danni a caso', t: "3–4 danni (a caso) a un bersaglio nemico a caso, eroe incluso.", fx: () => { const t = randTarget('any'); if (t) hit(t, rint(3, 4), "Goccia d'Inchiostro"); } },
@@ -1224,9 +1224,9 @@ const MX_BESPOKE = {
     3: { fol: 2, s: 'Vulnerabili 3 t · 1–4 danni', t: 'Vulnerabili per 3 turni e 1–4 danni (tirati separatamente) a ogni creatura nemica. Follia +2.', fx: () => foeRefs().forEach(t => { setVuln(t.uid, 3); hit(t, rint(1, 4), "Marchio dell'Invidia"); }) },
   },
   banchetto: {
-    1: { s: 'cura 8–12 · Riserva +2–3', t: 'Cura da 8 a 12 PV, Riserva +2 o +3, pesca 1 carta. Follia −2.', fx: () => { addFol(-2, 'Banchetto'); heal(rint(8, 12), 'Banchetto'); addRes(rint(2, 3)); draw('p', 1); } },
-    2: { s: 'cura 12 · Riserva piena · pesca 2', t: 'Cura 12 PV, Riserva al massimo, pesca 2 carte. Aza +5.', aza: 5, fx: () => { heal(12, 'Banchetto'); addRes(MAX_RES); draw('p', 2); } },
-    3: { fol: 4, s: 'cura 15 · pesca 3 · FOL +4', t: 'Banchetto Proibito: cura 15 PV, +2 Mana, pesca 3 carte. Follia +4 (invece di −2).', fx: () => { heal(15, 'Banchetto'); G.p.mana += 2; draw('p', 3); } },
+    1: { s: 'Cura 8–12 eroe · Riserva +2–3', t: 'Cura da 8 a 12 PV al tuo eroe, Riserva +2 o +3, pesca 1 carta. Follia −2.', fx: () => { addFol(-2, 'Banchetto'); heal(rint(8, 12), 'Banchetto'); addRes(rint(2, 3)); draw('p', 1); } },
+    2: { s: 'Cura 12 eroe · Riserva piena · pesca 2', t: 'Cura 12 PV al tuo eroe, Riserva al massimo, pesca 2 carte. Aza +5.', aza: 5, fx: () => { heal(12, 'Banchetto'); addRes(MAX_RES); draw('p', 2); } },
+    3: { fol: 4, s: 'Cura 15 eroe · pesca 3 · FOL +4', t: 'Banchetto Proibito: Cura 15 PV al tuo eroe, +2 Mana, pesca 3 carte. Follia +4 (invece di −2).', fx: () => { heal(15, 'Banchetto'); G.p.mana += 2; draw('p', 3); } },
   },
   sonno: {
     1: { tg: null, s: '2 danni + paralisi a 2 a caso', t: '2 danni e Paralisi (2 turni) a due creature nemiche scelte a caso.', fx: () => pickN(foeRefs(), 2).forEach(t => { hit(t, 2, 'Sonno di Hypnos'); setPar(t.uid, 2); }) },
@@ -1259,14 +1259,14 @@ const MX_BESPOKE = {
     3: { fol: 2, aza: 4, s: '+3 ATK a tutte · pesca 2', t: '+3 ATK permanenti a tutte le tue creature. Pesca 2 carte. Follia +2, Aza +4.', fx: () => { myCreatures().forEach(c => { c.buff = (c.buff || 0) + 3; }); draw('p', 2); } },
   },
   abbraccio: {
-    1: { s: 'cura 6–10 · 1–2 cuccioli', t: 'Cura da 6 a 10 PV ed evoca 1 o 2 Cuccioli Neri (a caso).', fx: () => { heal(rint(6, 10), 'Abbraccio'); for (let i = rint(1, 2); i > 0; i--) summon('p', 'cucciolo'); } },
-    2: { s: 'cura 10 · prole + cucciolo', t: 'Cura 10 PV, evoca una Prole Nera 2/2 e un Cucciolo Nero.', fx: () => { heal(10, 'Abbraccio'); summon('p', 'prolenera'); summon('p', 'cucciolo'); } },
-    3: { fol: 2, s: 'cura 12 · 2 prole', t: 'Cura 12 PV ed evoca 2 Prole Nere 2/2. Follia +2.', fx: () => { heal(12, 'Abbraccio'); summon('p', 'prolenera'); summon('p', 'prolenera'); } },
+    1: { s: 'Cura 6–10 eroe · 1–2 cuccioli', t: 'Cura da 6 a 10 PV al tuo eroe. Evoca 1 o 2 Cuccioli Neri (a caso).', fx: () => { heal(rint(6, 10), 'Abbraccio'); for (let i = rint(1, 2); i > 0; i--) summon('p', 'cucciolo'); } },
+    2: { s: 'Cura 10 eroe · prole + cucciolo', t: 'Cura 10 PV al tuo eroe. Evoca una Prole Nera 2/2 e un Cucciolo Nero.', fx: () => { heal(10, 'Abbraccio'); summon('p', 'prolenera'); summon('p', 'cucciolo'); } },
+    3: { fol: 2, s: 'Cura 12 eroe · 2 prole', t: 'Cura 12 PV al tuo eroe. Evoca 2 Prole Nere 2/2. Follia +2.', fx: () => { heal(12, 'Abbraccio'); summon('p', 'prolenera'); summon('p', 'prolenera'); } },
   },
   fioritura: {
-    1: { s: '+1–2 ATK a ognuna · cura 3', t: 'Cura da 3 a 5 PV a ogni tua creatura (tirati separatamente), che ottiene +1 o +2 ATK permanenti. Curi 3 PV.', fx: () => { myCreatures().forEach(c => { healCreature(c.uid, rint(3, 5), 'Fioritura'); c.buff = (c.buff || 0) + rint(1, 2); }); heal(3, 'Fioritura'); } },
-    2: { s: '+2 ATK · cura 5', t: 'Cura 6 PV a ogni tua creatura, che ottiene +2 ATK permanenti. Curi 5 PV.', fx: () => { myCreatures().forEach(c => { healCreature(c.uid, 6, 'Fioritura'); c.buff = (c.buff || 0) + 2; }); heal(5, 'Fioritura'); } },
-    3: { fol: 2, s: '+3 ATK · cura 8 · evoca cucciolo', t: 'Cura completamente le tue creature, che ottengono +3 ATK permanenti; curi 8 PV ed evochi un Cucciolo Nero. Follia +2.', fx: () => { myCreatures().forEach(c => { healCreature(c.uid, 99, 'Fioritura'); c.buff = (c.buff || 0) + 3; }); heal(8, 'Fioritura'); summon('p', 'cucciolo'); } },
+    1: { s: '+1–2 ATK a ognuna · Cura 3 eroe', t: 'Cura da 3 a 5 PV a ogni tua creatura (tirati separatamente), che ottiene +1 o +2 ATK permanenti. Cura 3 PV al tuo eroe.', fx: () => { myCreatures().forEach(c => { healCreature(c.uid, rint(3, 5), 'Fioritura'); c.buff = (c.buff || 0) + rint(1, 2); }); heal(3, 'Fioritura'); } },
+    2: { s: '+2 ATK · Cura 5 eroe', t: 'Cura 6 PV a ogni tua creatura, che ottiene +2 ATK permanenti. Cura 5 PV al tuo eroe.', fx: () => { myCreatures().forEach(c => { healCreature(c.uid, 6, 'Fioritura'); c.buff = (c.buff || 0) + 2; }); heal(5, 'Fioritura'); } },
+    3: { fol: 2, s: '+3 ATK · Cura 8 eroe · evoca cucciolo', t: 'Cura completamente le tue creature, che ottengono +3 ATK permanenti. Cura 8 PV al tuo eroe. Evoca un Cucciolo Nero. Follia +2.', fx: () => { myCreatures().forEach(c => { healCreature(c.uid, 99, 'Fioritura'); c.buff = (c.buff || 0) + 3; }); heal(8, 'Fioritura'); summon('p', 'cucciolo'); } },
   },
   scambio: {
     1: { tg: null, s: 'rimanda 1 a caso · 2–4 al volto', t: "Rimanda in mano al nemico una sua creatura a caso e infligge 2–4 danni al suo eroe.", fx: () => { const t = randTarget('enemyCreature'); if (t) bounce(t.uid); hit(eHero(), rint(2, 4), 'Scambio Maligno'); } },
@@ -1350,8 +1350,8 @@ const EFFX = {                                             // pw = potenza; aura
   aza_m1:  { t: '−1 Aza', pw: 1, run: () => addAza(-1, 'Regola') },
   aza_m2:  { t: '−2 Aza', pw: 2, run: () => addAza(-2, 'Regola') },
   fol_m1:  { t: '−1 Follia', pw: 1, run: () => addFol(-1, 'Regola') },
-  heal2:   { t: 'cura 2 PV', pw: 1, run: () => heal(2, 'Regola') },
-  heal4:   { t: 'cura 4 PV e +1 Follia', pw: 1, run: () => { heal(4, 'Regola'); addFol(1, 'Regola'); } },
+  heal2:   { t: 'Cura 2 PV al tuo eroe', pw: 1, run: () => heal(2, 'Regola') },
+  heal4:   { t: 'Cura 4 PV al tuo eroe e +1 Follia', pw: 1, run: () => { heal(4, 'Regola'); addFol(1, 'Regola'); } },
   dmg1:    { t: '1 danno al nemico', pw: 1, run: () => hit(EH, 1, 'Regola') },
   dmg2:    { t: '2 danni al nemico e +1 Follia', pw: 1, run: () => { hit(EH, 2, 'Regola'); addFol(1, 'Regola'); } },
   draw1:   { t: 'pesca 1 carta', pw: 2, run: () => draw('p', 1) },
@@ -1419,7 +1419,7 @@ const NODES = {
   bivio:     { n: 'Bivio del Cultista', ic: '🎭', d: 'Due offerte: rischio o ricompensa.' },
   fucina:    { n: 'Fucina dei Glifi', ic: '🪬', d: 'Incidi una parola-chiave su una carta.' },
   sorgente:  { n: 'Sorgente della Purificazione', ic: '⛲', d: 'Rimuovi gli stati dalle carte.' },
-  elite:     { n: 'Élite', ic: '🔥', d: 'Nemico potenziato. Ricompensa: draft 1 su 5 e cura.' },
+  elite:     { n: 'Élite', ic: '🔥', d: 'Nemico potenziato. Ricompensa: draft 1 su 5 e Cura 8 PV al tuo eroe.' },
   evento:    { n: 'Evento ignoto', ic: '❓', d: 'Un imprevisto: può aiutarti, costarti caro o finire in battaglia.' },
   tesoro:    { n: 'Tesoro Maledetto', ic: '🗝️', d: 'Draft 1 su 4, ma l\'Aza sale di 4.' },
   boss:      { n: 'Portone del Castello', ic: '🏰', d: 'La Pagina Bianca ti attende oltre il Portone.' },
@@ -1455,7 +1455,7 @@ const TALENT_BR = [
   { id: 'culto',  n: 'Culto',  sub: 'Indebolire i nemici', col: '#b07aff' }];
 const TALENTS = {
   skin:     { br: 'corpo',  tier: 0, ic: 'shield',   n: "Pelle d'Inchiostro", d: 'Follia iniziale −3 per grado.',                      cost: [8, 12, 16] },
-  scar:     { br: 'corpo',  tier: 1, ic: 'flask',    n: 'Cicatrici',          d: '+4 PV recuperati dopo ogni scontro, per grado.',     cost: [10, 14, 18], req: 'skin' },
+  scar:     { br: 'corpo',  tier: 1, ic: 'flask',    n: 'Cicatrici',          d: 'Dopo ogni scontro Cura 4 PV al tuo eroe, per grado.',     cost: [10, 14, 18], req: 'skin' },
   calm:     { br: 'corpo',  tier: 1, ic: 'moon',     n: 'Mente Quieta',       d: 'Dopo ogni scontro la Follia cala di 2 in più.',      cost: [12, 16], req: 'skin' },
   ink:      { br: 'sapere', tier: 0, ic: 'drop',     n: 'Calamaio Pieno',     d: '+2 Inchiostro iniziale per grado.',                  cost: [6, 9, 12] },
   hand:     { br: 'sapere', tier: 1, ic: 'openbook', n: 'Mano Larga',         d: '+1 carta nella mano iniziale.',                      cost: [20], req: 'ink' },
@@ -1528,7 +1528,7 @@ const GRAFTS = {
   carne:  { n: 'Carne Nuova',     ic: '🥩', t: '+2/+2, ma giocarla costa Follia +2.', ok: d => d.t === 'c' },
   ali:    { n: 'Ali di Pergamena', ic: '🪽', t: 'Impeto: può attaccare subito.', ok: d => d.t === 'c' },
   cera:   { n: 'Pelle di Cera',   ic: '🕯️', t: 'Egida: ignora il primo danno.', ok: d => d.t === 'c' },
-  zanna:  { n: 'Zanna Nera',      ic: '🦷', t: 'Sanguisuga: cura i tuoi PV pari ai danni inflitti.', ok: d => d.t === 'c' },
+  zanna:  { n: 'Zanna Nera',      ic: '🦷', t: 'Sanguisuga: Cura il tuo eroe pari ai danni inflitti.', ok: d => d.t === 'c' },
   lingua: { n: 'Lingua Doppia',   ic: '👅', t: 'Doppio attacco: colpisce due volte per turno.', ok: d => d.t === 'c' },
   osso:   { n: 'Osso Cavo',       ic: '<span class="bn">🦴</span>', t: 'Costa 1 Mana in meno.', ok: d => d.cost > 0 },
   occhio: { n: 'Terzo Occhio',    ic: '👁️', t: 'Eco: alla giocata pesca 1 carta. Aza +3.', ok: d => true },
@@ -1567,7 +1567,7 @@ const MAD_TXT_BUDGET = 104;
 /* ---- Parole-chiave nel testo: sulla carta solo il NOME (in grassetto), la spiegazione sta nella legenda ---- */
 const KW_SHORT = [
   [/Impeto: può attaccare subito\.?/g, 'Impeto.'], [/Egida: ignora il primo danno\.?/g, 'Egida.'], [/Paralisi: paralizza chi colpisce\.?/g, 'Paralisi.'],
-  [/Sanguisuga: cura i tuoi PV pari ai danni (?:che infligge|inflitti)\.?/g, 'Sanguisuga.'], [/Doppio attacco: colpisce due volte per turno\.?/g, 'Doppio attacco.'],
+  [/Sanguisuga: Cura il tuo eroe pari ai danni (?:che infligge|inflitti)\.?/g, 'Sanguisuga.'], [/Doppio attacco: colpisce due volte per turno\.?/g, 'Doppio attacco.'],
   [/Eco: alla giocata pesca 1 carta\.?/g, 'Eco.'], [/Eco: alla giocata pesca (\d) carte\.?/g, 'Eco ×$1.'], 
   [/Ottiene (Impeto|Egida|Paralisi)\./g, 'Ottiene $1.'],
   [/A inizio (?:del tuo )?turno tira (?:un dado|il dado del Delirio)[^.]*\./g, 'Dado Folle.'],
@@ -1578,7 +1578,7 @@ const KW_SHORT = [
 ];
 /** Testo di carta in forma compatta: le parole-chiave restano solo come nome. */
 const kwTxt = t => madClean(KW_SHORT.reduce((a, [re, to]) => a.replace(re, to), t || ''));
-const KW_BOLD = /\b(Evocazione|Evoc\.|Portale|Impeto|Egida|Paralisi|Sanguisuga|Doppio attacco|Eco|Ultimo Respiro|Vulnerabile|Provocazione|Residuale|Ripetizione|Dado Folle|Furia Cieca)(?![\w])/g;
+const KW_BOLD = /\b(Evocazione|Evoc\.|Portale|Impeto|Egida|Paralisi|Sanguisuga|Doppio attacco|Eco|Ultimo Respiro|Vulnerabile|Provocazione|Residuale|Ripetizione|Dado Folle|Furia Cieca|Cura|Rigenera|Silenziata|Silenzio)(?![\w])/g;
 const boldKw = t => t.replace(KW_BOLD, '<b class="kw">$1</b>');
 /** Chiavi del glossario delle parole-chiave che compaiono su una carta (da proprietà e da testo). */
 function kwLegendKeys(d) {
@@ -1586,7 +1586,7 @@ function kwLegendKeys(d) {
   has(/\bEvoc(?:azione|\.)/, 'evoc'); has(/\bPortale\b/, 'portale'); has(/\bImpeto\b/, 'impeto'); has(/\bEgida\b/, 'egida'); has(/\bParalisi\b/, 'paralisi');
   has(/\bSanguisuga\b/, 'sanguisuga'); has(/\bDoppio attacco\b/, 'twice'); has(/\bEco\b/, 'eco'); has(/\bUltimo Respiro\b/, 'ultimo');
   has(/\bVulnerabil/, 'vuln'); has(/\bProvocazione\b/, 'prov'); has(/\bRipetizione\b/, 'rip'); has(/\bDado Folle\b/, 'dadof'); has(/\bFuria Cieca\b/, 'furia');
-  has(/\bCura \d/, 'cura'); has(/\bRigenera\b/, 'rigenera'); has(/\bSilenzio\b/, 'silenzio');
+  has(/\bCura (?:\d|da \d|completamente)/, 'cura'); has(/\bRigenera\b/, 'rigenera'); has(/\bSilenzio\b/, 'silenzio');
   if (d.t === 'p' && !k.includes('portale')) k.push('portale');
   return k.filter(x => GL[x] && GL[x].cat === 'kw');
 }
@@ -1595,7 +1595,7 @@ const kwLegend = (d, cls = '') => { const ks = kwLegendKeys(d); return ks.length
 const MAD_SHORT = [
   [ // L1 — sicure: parole-chiave già mostrate dalle icone, formule ripetute
     [/Impeto: può attaccare subito\./g, 'Impeto.'], [/Egida: ignora il primo danno\./g, 'Egida.'], [/Paralisi: paralizza chi colpisce\./g, 'Paralisi.'],
-    [/Sanguisuga: cura i tuoi PV pari ai danni che infligge\./g, 'Sanguisuga.'], [/Doppio attacco: colpisce due volte per turno\./g, 'Doppio attacco.'],
+    [/Sanguisuga: Cura il tuo eroe pari ai danni che infligge\./g, 'Sanguisuga.'], [/Doppio attacco: colpisce due volte per turno\./g, 'Doppio attacco.'],
     [/Eco: alla giocata pesca 1 carta\./g, 'Eco: pesca 1.'], [/Ultimo Respiro: 2 danni all'eroe nemico\./g, 'Ultimo Respiro: 2 al volto.'],
     [/Evocazione:/g, 'Evoc.:'], [/\bpermanent[ei]\b/g, 'perm.'], [/inizio del tuo turno/g, 'inizio turno'], [/con tutto il suo ATK/g, "con tutto l'ATK"],
     [/un bersaglio nemico a caso/g, 'un nemico a caso'], [/\bscelt([ao]) a caso\b/g, 'a caso'], [/ \(eroe incluso\)/g, ' (eroe incl.)'],
@@ -1622,7 +1622,7 @@ const MAD_SHORT = [
   ],
   [ // L4 — telegrafico (ultima risorsa, per le fusioni più lunghe)
     [/Bersaglio a caso\. /g, 'A caso: '], [/Paralizza tutti i nemici/g, 'Paralizza tutti'], [/Rimanda in mano al nemico una sua creatura a caso e infligge/g, 'Rimanda 1 nemico e infligge'],
-    [/Cura da (\d+) a (\d+) PV/g, 'Cura $1–$2'], [/\b[Cc]ur[ai] (\d+) PV/g, 'Cura $1'], [/, curi (\d+) PV/g, ', cura $1'], [/Riserva al massimo/g, 'Riserva max'], [/ e (\d+) al volto/g, ' +$1 al volto'],
+    [/Cura da (\d+) a (\d+) PV/g, 'Cura $1–$2 PV'], [/ al tuo eroe/g, ' all\'eroe'], [/Riserva al massimo/g, 'Riserva max'], [/ e (\d+) al volto/g, ' +$1 al volto'],
     [/evoca una Prole Nera 2\/2 e un Cucciolo Nero/g, 'evoca Prole 2/2 + Cucciolo'], [/\(1t\)/g, '1t'], [/ \.\s/g, '. '],
   ],
 ];
@@ -1660,7 +1660,8 @@ function applyMx(d, m, lv) {
   if (m.fol) o.fol = (o.fol || 0) + m.fol; if (m.aza) o.aza = (o.aza || 0) + m.aza;
   if (m.glyph) o.glyph = m.glyph;
   if ('tg' in m) o.tg = m.tg;
-  if (m.fx) o.fx = m.fx;
+  if (m.fx) { o.fx = m.fx; o.eco = m.gen ? (b.eco || 0) : (m.eco || 0); }   // variante con fx proprio: l'Eco della base resta solo per le soglie generate, le altre pescano da sé
+
   if (m.on) { const f = m.rep ? null : b.on; o.on = f ? (s, c) => { f(s, c); m.on(s, c); } : m.on; }
   if (m.turn) o.turn = m.turn;
   // testo: creature/portali = base + modifica; incantesimi = solo la soglia, salvo soglia generica (che non restituisce l'effetto) → anche la base
@@ -2296,16 +2297,16 @@ const GL = {
   egida:     { cat: 'kw', ic: '🔰', n: 'Egida', t: "Ignora il primo danno subito. L'icona resta finché l'Egida è attiva." },
   paralisi:  { cat: 'kw', ic: '🕸️', n: 'Paralisi', t: 'Paralizza chi la colpisce: niente Attacco per un turno.' },
   ultimo:    { cat: 'kw', ic: '☠️', n: 'Ultimo Respiro', t: 'Quando la creatura muore scatta l\'effetto scritto sulla carta (danni, pescata, evocazione, bonus…).' },
-  eco:       { cat: 'kw', ic: '🃏', n: 'Eco', t: 'Alla giocata: pesca 1 carta. Con più Eco (fusioni) si pescano più carte.' },
-  sanguisuga:{ cat: 'kw', ic: '🦇', n: 'Sanguisuga', t: 'Cura i tuoi PV pari ai danni che infligge.' },
+  eco:       { cat: 'kw', ic: '🃏', n: 'Eco', t: 'Alla giocata (creature e magie): pesca 1 carta, dopo l\'effetto. Con più Eco (fusioni) si pescano più carte.' },
+  sanguisuga:{ cat: 'kw', ic: '🦇', n: 'Sanguisuga', t: 'Cura il tuo eroe di tanti PV quanti sono i danni che infligge.' },
   twice:     { cat: 'kw', ic: '⏩', n: 'Doppio attacco', t: 'Può attaccare due volte per turno.' },
   evoc:      { cat: 'kw', ic: '🪄', n: 'Evocazione', t: 'Effetto che scatta quando la carta entra in campo.' },
   portale:   { cat: 'kw', ic: '🕳️', n: 'Portale', t: 'Effetto di campo: resta attivo finché non ne scende un altro Portale (uno solo alla volta) e cambia le regole per chi lo ha giocato.' },
   dadof:     { cat: 'kw', ic: '🎲', n: 'Dado Folle', t: 'A inizio del tuo turno tira un dado: 1–2 niente; 3–4 colpisce un bersaglio nemico a caso (eroe incluso) per metà del suo ATK; 5–6 ottiene +2 ATK permanenti.' },
   furia:     { cat: 'kw', ic: '🗡️', n: 'Furia Cieca', t: 'A inizio del tuo turno la creatura colpisce da sola un bersaglio nemico a caso (eroe incluso) con tutto il suo ATK, e tu subisci 1 danno.' },
   rip:       { cat: 'kw', ic: '🔁', n: 'Ripetizione', t: "L'effetto della carta si ripete su bersagli a caso: 50% = si ripete una seconda volta con il 50% di probabilità; ×2 = sempre due volte (nuovo bersaglio a ogni ripetizione); ×2–3 = due o tre volte, a caso." },
-  cura:      { cat: 'kw', ic: '💚', n: 'Cura X', t: 'Ripristina X PV a una tua creatura ferita. Mai oltre il suo massimo.' },
-  rigenera:  { cat: 'kw', ic: '🌱', n: 'Rigenera X', t: 'A inizio del tuo turno la creatura recupera X PV (mai oltre il massimo).' },
+  cura:      { cat: 'kw', ic: '💚', n: 'Cura X', t: 'Ripristina X PV al bersaglio scritto sulla carta: una tua creatura, tutte le tue creature o il tuo eroe. Mai oltre il massimo.' },
+  rigenera:  { cat: 'kw', ic: '🌱', n: 'Rigenera X', t: 'A inizio del tuo turno questa creatura Cura X PV a se stessa (mai oltre il massimo).' },
   silenzio:  { cat: 'kw', ic: '🤫', n: 'Silenzio', t: "Sulla creatura bersaglio toglie parole-chiave, Ultimo Respiro, effetti di Evocazione e di turno e bonus permanenti. Il danno già subito resta." },
   residuale: { cat: 'kw', ic: '♻️', n: 'Residuale X', t: 'Si paga prima con la Riserva (fino a X), poi con il Mana.' },
   sangue:    { cat: 'kw', ic: '🩸', n: 'Costo in Sangue', t: 'Per giocarla devi sacrificare creature tue.' },
@@ -2456,11 +2457,11 @@ const URES = {
   sweep1:  { d: '1 danno a tutte le creature nemiche', fx: sd => [...S(foe(sd)).board].forEach(c => hit({ k: 'c', uid: c.uid }, 1, 'Ultimo Respiro')) },
   sweep2:  { d: '2 danni a tutte le creature nemiche', fx: sd => [...S(foe(sd)).board].forEach(c => hit({ k: 'c', uid: c.uid }, 2, 'Ultimo Respiro')) },
   draw1:   { d: 'pesca 1 carta', fx: sd => draw(sd, 1) },
-  healmine3:{ d: 'cura 3 PV alle tue creature', fx: sd => S(sd).board.slice().forEach(c => healCreature(c.uid, 3, 'Ultimo Respiro')) },
+  healmine3:{ d: 'Cura 3 PV a tutte le tue creature', fx: sd => S(sd).board.slice().forEach(c => healCreature(c.uid, 3, 'Ultimo Respiro')) },
   strong3: { d: '3 danni alla creatura nemica più forte', fx: sd => { const c = strongest(foe(sd))[0]; if (c) hit({ k: 'c', uid: c.uid }, 3, 'Ultimo Respiro'); } },
   buff1:   { d: '+1 ATK permanente a una tua creatura', fx: sd => { const b = S(sd).board; if (b.length) { const c = rpick(b); c.buff = (c.buff || 0) + 1; log(`${name(c, sd)} +1 ATK (Ultimo Respiro).`, sd); } } },
   whelp:   { d: 'evoca un Cucciolo Nero 1/1', fx: sd => summon(sd, 'cucciolo') },
-  heal4:   { d: 'curi 4 PV', fx: sd => { if (sd === 'p') heal(4, 'Ultimo Respiro'); else hit({ k: 'h', side: 'p' }, 2, 'Ultimo Respiro'); } },
+  heal4:   { d: 'Cura 4 PV al tuo eroe', fx: sd => { if (sd === 'p') heal(4, 'Ultimo Respiro'); else hit({ k: 'h', side: 'p' }, 2, 'Ultimo Respiro'); } },
 };
 const URE_ORDER = ['face2', 'sweep1', 'sweep2', 'draw1', 'strong3', 'buff1', 'whelp', 'heal4'];
 /** Effetto dell'Ultimo Respiro inciso su una carta senza: varia da carta a carta (in base al suo id). */
@@ -2579,7 +2580,7 @@ const HEROFX = {
   superbia: [null,
     { txt: '+1 ATK permanente a una tua creatura a caso.', run: () => { const b = mine(); if (b.length) b[Math.random() * b.length | 0].buff += 1; } },
     { txt: '+1 ATK permanente a tutte le tue creature. Follia +3.', run: () => { mine().forEach(c => { c.buff += 1; }); addFol(3, 'Corona Gialla'); } },
-    { txt: '+2 ATK permanente alle tue creature, cura 5 PV. Follia +6.', run: () => { mine().forEach(c => { c.buff += 2; }); heal(5, 'Corona Gialla'); addFol(6, 'Corona Gialla'); } }],
+    { txt: '+2 ATK permanente alle tue creature. Cura 5 PV al tuo eroe. Follia +6.', run: () => { mine().forEach(c => { c.buff += 2; }); heal(5, 'Corona Gialla'); addFol(6, 'Corona Gialla'); } }],
   avarizia: [null,
     { txt: 'Pesca 1 carta. +1 Mana subito.', run: () => { draw('p', 1); G.p.mana += 1; } },
     { txt: 'Pesca 1 carta. +2 Mana subito. +1 Riserva.', run: () => { draw('p', 1); G.p.mana += 2; addRes(1); } },
@@ -2589,13 +2590,13 @@ const HEROFX = {
     { txt: 'Distruggi la creatura nemica più forte.', run: () => destroyStrongest('p') },
     { txt: 'Distruggi le 2 creature nemiche più forti. Follia +3.', run: () => { destroyStrongest('p', 2); addFol(3, "Furto d'Identità"); } }],
   lussuria: [null,
-    { txt: 'Cura 4 PV.', run: () => heal(4, 'Fecondità') },
-    { txt: 'Cura 7 PV ed evoca un Cucciolo Nero 1/1.', run: () => { heal(7, 'Fecondità'); summon('p', 'cucciolo'); } },
-    { txt: 'Cura 10 PV ed evoca 2 Prole Nera 2/2.', run: () => { heal(10, 'Fecondità'); summon('p', 'prolenera'); summon('p', 'prolenera'); } }],
+    { txt: 'Cura 4 PV al tuo eroe.', run: () => heal(4, 'Fecondità') },
+    { txt: 'Cura 7 PV al tuo eroe. Evoca un Cucciolo Nero 1/1.', run: () => { heal(7, 'Fecondità'); summon('p', 'cucciolo'); } },
+    { txt: 'Cura 10 PV al tuo eroe. Evoca 2 Prole Nere 2/2.', run: () => { heal(10, 'Fecondità'); summon('p', 'prolenera'); summon('p', 'prolenera'); } }],
   gola: [null,
-    { txt: 'Cura 3 PV. +1 Mana subito.', run: () => { heal(3, 'Banchetto'); G.p.mana += 1; } },
-    { txt: 'Cura 4 PV. +1 Mana subito. +2 Riserva.', run: () => { heal(4, 'Banchetto'); G.p.mana += 1; addRes(2); } },
-    { txt: 'Riserva al massimo, +3 Mana subito, cura 5 PV. Aza +4.', run: () => { addRes(MAX_RES); G.p.mana += 3; heal(5, 'Banchetto'); addAza(4, 'Banchetto'); } }],
+    { txt: 'Cura 3 PV al tuo eroe. +1 Mana subito.', run: () => { heal(3, 'Banchetto'); G.p.mana += 1; } },
+    { txt: 'Cura 4 PV al tuo eroe. +1 Mana subito. +2 Riserva.', run: () => { heal(4, 'Banchetto'); G.p.mana += 1; addRes(2); } },
+    { txt: 'Riserva al massimo, +3 Mana subito. Cura 5 PV al tuo eroe. Aza +4.', run: () => { addRes(MAX_RES); G.p.mana += 3; heal(5, 'Banchetto'); addAza(4, 'Banchetto'); } }],
   accidia: [null,
     { txt: 'Paralizza una creatura nemica a caso (1 turno).', run: () => { const c = randFoe(); if (c) setPar(c.uid, 1); } },
     { txt: 'Paralizza tutte le creature nemiche (1 turno) e infligge 1 danno a ciascuna.', run: () => foes().forEach(c => { setPar(c.uid, 1); hit(crf(c), 1, 'Torpore'); }) },
@@ -3202,8 +3203,8 @@ function showRules() {
       ['Mana, Riserva e costi', `Ogni turno hai 1 Mana in più (max 10). Il Mana non speso va in <b>Riserva</b> (max 5). <b>Residuale X</b>: paga prima con la Riserva (fino a X), poi con il Mana; non sostituisce le Rune. <b>Costo in Sangue</b>: sacrifichi creature tue. <b>Costo di Scarto</b>: scarti carte dalla mano.`],
       ['La mano', `Puoi tenere al massimo <b>${MAX_HAND} carte</b> in mano. Una carta pescata (o rimandata in mano) quando la mano è piena viene <b>bruciata</b>: finisce nello scarto senza effetto. Gioca o scarta prima di pescare molto: Eco ed Evocazioni che pescano contano.`],
       ['Creature', `Appena evocata una creatura è in <b>pausa</b> per un turno. Poi scegli la postura: <b>Attacco</b> (⚔, può colpire) o <b>Difesa</b> (🛡). Finché l'avversario ha creature in Difesa, devi colpire solo quelle (Provocazione). Una creatura che ha attaccato non cambia più postura nel turno.`],
-      ['Parole-chiave', `<b>Impeto</b>: niente Pausa, attacca subito. <b>Egida</b>: ignora il primo danno subito (poi scompare). <b>Eco</b>: alla giocata pesca 1 carta (nelle fusioni gli Eco si sommano). <b>Evocazione</b>: l'effetto scritto scatta quando la carta entra in campo. <b>Ultimo Respiro</b>: scatta quando la creatura muore (danni, pescata, evocazione, bonus…). <b>Paralisi</b>: chi la colpisce è paralizzato (niente Attacco per un turno). <b>Sanguisuga</b>: cura i tuoi PV pari ai danni che infligge. <b>Doppio attacco</b>: due attacchi per turno. <b>Portale</b>: effetto di campo (vedi sotto).<br><b>Dado Folle</b> (carte folli): a inizio turno tiri un dado: 1–2 niente; 3–4 colpisce un bersaglio nemico a caso (eroe incluso) per metà del suo ATK; 5–6 ottiene +2 ATK permanenti.<br><b>Furia Cieca</b> (carte folli): a inizio turno la creatura colpisce da sola un bersaglio nemico a caso (eroe incluso) con tutto il suo ATK, e tu subisci 1 danno.<br><b>Ripetizione</b> (carte folli): l'effetto si ripete su bersagli a caso. «50%» = una seconda volta con il 50% di probabilità; «×2» = sempre due volte, con un nuovo bersaglio a ogni ripetizione; «×2–3» = due o tre volte, a caso.<br><b>Residuale X</b>, <b>Costo in Sangue</b> e <b>Costo di Scarto</b> riguardano il costo (sezione «Mana, Riserva e costi»). Il pulsante con il libro (tasto <b>G</b>) apre il glossario con ricerca; passando sulle icone delle carte leggi la voce.`],
-      ['Cura e vita delle creature', `Ogni creatura in campo mostra i suoi PV: gemma <b>verde</b> e barra piena = <b>vita piena</b>; gemma <b>rossa</b> con il massimo accanto (es. 2 su /4), barra a segmenti e crepe = <b>ferita</b>. Un anello <b>dorato</b> con ▲ indica che il massimo è stato potenziato. <b>Cura X</b>: ripristina X PV a una tua creatura (mai oltre il massimo). <b>Rigenera X</b>: a inizio del tuo turno la creatura recupera X PV. Il danno non si azzera da solo: va curato. Alcune carte premiano chi è ferita (+ATK) o a vita piena.`],
+      ['Parole-chiave', `<b>Impeto</b>: niente Pausa, attacca subito. <b>Egida</b>: ignora il primo danno subito (poi scompare). <b>Eco</b>: alla giocata pesca 1 carta (nelle fusioni gli Eco si sommano). <b>Evocazione</b>: l'effetto scritto scatta quando la carta entra in campo. <b>Ultimo Respiro</b>: scatta quando la creatura muore (danni, pescata, evocazione, bonus…). <b>Paralisi</b>: chi la colpisce è paralizzato (niente Attacco per un turno). <b>Sanguisuga</b>: <b>Cura</b> il tuo eroe pari ai danni che infligge. <b>Doppio attacco</b>: due attacchi per turno. <b>Portale</b>: effetto di campo (vedi sotto).<br><b>Dado Folle</b> (carte folli): a inizio turno tiri un dado: 1–2 niente; 3–4 colpisce un bersaglio nemico a caso (eroe incluso) per metà del suo ATK; 5–6 ottiene +2 ATK permanenti.<br><b>Furia Cieca</b> (carte folli): a inizio turno la creatura colpisce da sola un bersaglio nemico a caso (eroe incluso) con tutto il suo ATK, e tu subisci 1 danno.<br><b>Ripetizione</b> (carte folli): l'effetto si ripete su bersagli a caso. «50%» = una seconda volta con il 50% di probabilità; «×2» = sempre due volte, con un nuovo bersaglio a ogni ripetizione; «×2–3» = due o tre volte, a caso.<br><b>Residuale X</b>, <b>Costo in Sangue</b> e <b>Costo di Scarto</b> riguardano il costo (sezione «Mana, Riserva e costi»). Il pulsante con il libro (tasto <b>G</b>) apre il glossario con ricerca; passando sulle icone delle carte leggi la voce.`],
+      ['Cura e vita delle creature', `Ogni creatura in campo mostra i suoi PV: gemma <b>verde</b> e barra piena = <b>vita piena</b>; gemma <b>rossa</b> con il massimo accanto (es. 2 su /4), barra a segmenti e crepe = <b>ferita</b>. Un anello <b>dorato</b> con ▲ indica che il massimo è stato potenziato. <b>Cura X</b>: ripristina X PV al bersaglio scritto sulla carta, sempre esplicito: «a una tua creatura», «a tutte le tue creature» o «al tuo eroe» (mai oltre il massimo). <b>Rigenera X</b>: a inizio del tuo turno la creatura Cura X PV a se stessa. Il danno non si azzera da solo: va curato. Alcune carte premiano chi è ferita (+ATK) o a vita piena.`],
       ['Silenzio', `<b>Silenzio</b>: la creatura bersaglio perde parole-chiave (Egida, Impeto, Sanguisuga…), <b>Ultimo Respiro</b>, effetti di Evocazione e di turno e i bonus permanenti di ATK. Diventa <b>Silenziata</b>: resta solo un corpo con ATK e PV base. Il danno già subito resta; Silenziata dura finché la creatura resta in campo.`],
       ['Stati, posture e Provocazione', `<b>Pausa</b>: creatura appena evocata, non attacca per un turno (salvo Impeto). <b>Attacco</b> ⚔: può colpire. <b>Difesa</b> 🛡: non attacca ma fa da bersaglio. <b>Provocazione</b>: finché hai creature in Difesa, il nemico deve colpire prima quelle. <b>Paralizzato</b>: niente Attacco, la creatura passa in Difesa; passa da solo dopo i turni indicati. <b>Vulnerabile</b>: niente Difesa e niente Provocazione, finisce in Attacco. <b>Potenziata</b> ⬆: ATK aumentato da Portale, Editto o potenziamenti. <b>Macchiata</b> (carta): costa +1 Mana finché non la purifichi alla Sorgente. <b>Stato folle</b>: la carta è sotto l'effetto di una soglia di Follia (Ⅰ Ⅱ Ⅲ).`],
       ['Portali', `Un solo Portale attivo alla volta: uno nuovo sostituisce il vecchio e cambia lo sfondo.`],
@@ -3224,7 +3225,7 @@ function showRules() {
       ['Rarità: 6 gradi', `Carte e stanze condividono la stessa scala: ${RARITIES.slice(1).map((x, i) => `<b class="rchip" style="color:${x.c};border-color:${x.c}">${x.ic} ${i + 1} ${x.n}</b>`).join(' ')}. Il grado di una carta è colorato sul bordo e nel badge in alto a destra. Allo Scriptorium l'<b>Ascensione</b> alza una carta di un grado (fino al 6°) migliorando stat o costo, senza chiedere Rune aggiuntive; prima di confermare vedi la carta Prima e Dopo affiancate. Il grado delle stanze cresce con la riga della mappa (e con Follia, Aza e ricerca): una stanza più rara ha nemici più duri (PV +7% per grado, ATK +1 dal 4°), bottino e draft più ricchi e più rari, e negli eventi, santuari, tavole e fucine ricompense migliori ma più rischio su Follia/Aza. Cliccando una stanza vedi un'anteprima di cosa cambia prima di entrare.`]]],
     ['Labirinto', [['Mappa', `A ogni tappa scegli un nodo: <b>Combattimento</b>, <b>Scriptorium</b> (potenzia o copia), <b>Fossa dei Sacrifici</b> (rimuovi), <b>Tavola delle Incisioni</b> (Sangue, Scarto, Residuale), <b>Fucina dei Glifi</b> (parole-chiave), <b>Sorgente della Purificazione</b> (togli gli stati), <b>Santuario</b> (un Editto), <b>Bivio del Cultista</b> (rischio e ricompensa). La run si salva da sola.`],
       ['Il labirinto a due facce', `Ogni stanza ha un fronte e un retro. Le <b>Leve</b> aprono un passaggio e rimescolano i corridoi; lo <b>Specchio</b> capovolge l'intera mappa mostrando le stanze del retro, o ti lascia sbirciare avanti. Le stanze lontane sono nascoste: scegli la strada guardando anche gli echi ⟲ dell'altra faccia.`],
-      ['Mappa, Cultisti e Imboscata', `Nodi speciali: 🔥 Élite (nemico potenziato, draft 1 su 5 e cura), ❓ Evento ignoto (aiuto, rischio o battaglia), 🗝️ Tesoro Maledetto (draft 1 su 4, Aza +4). La mappa ha corsie e bivi: ogni nodo porta ai nodi collegati della riga successiva, fino al Portone del Castello. 🩸 I Cultisti inseguono: avanzano a ogni tuo passo e di uno in più se ti fermi a riposare (ogni nodo che non è un combattimento). Se uno ti raggiunge scatta l'<b>Imboscata</b>: puoi combattere (perdi l'azione del nodo e parti in svantaggio) oppure tentare la <b>fuga</b>, un minigioco a tessere scorrevoli in stile gioco del 15: collega lo Scriba all'Ingresso e poi all'Uscita senza unire la sua strada a quella dei Cultisti. Con Follia ≥ 50 le tessere con ingranaggio ruotano a ogni mossa; con Aza oltre 70 la <b>Nebbia</b> nasconde le tessere lontane (vedi la scheda «Follia, Aza e Nebbia»). Se riesci a fuggire eviti lo scontro e mantieni l'azione del nodo. Se vinci lo respingi e ottieni un bottino d'élite. Con Aza oltre 70 la Nebbia nasconde il tipo delle stanze della tappa successiva, ma non i Cultisti. La rarità dei nodi sale con la profondità, la Follia e l'Aza: i combattimenti epici sono élite.`],
+      ['Mappa, Cultisti e Imboscata', `Nodi speciali: 🔥 Élite (nemico potenziato, draft 1 su 5 e Cura 8 PV al tuo eroe), ❓ Evento ignoto (aiuto, rischio o battaglia), 🗝️ Tesoro Maledetto (draft 1 su 4, Aza +4). La mappa ha corsie e bivi: ogni nodo porta ai nodi collegati della riga successiva, fino al Portone del Castello. 🩸 I Cultisti inseguono: avanzano a ogni tuo passo e di uno in più se ti fermi a riposare (ogni nodo che non è un combattimento). Se uno ti raggiunge scatta l'<b>Imboscata</b>: puoi combattere (perdi l'azione del nodo e parti in svantaggio) oppure tentare la <b>fuga</b>, un minigioco a tessere scorrevoli in stile gioco del 15: collega lo Scriba all'Ingresso e poi all'Uscita senza unire la sua strada a quella dei Cultisti. Con Follia ≥ 50 le tessere con ingranaggio ruotano a ogni mossa; con Aza oltre 70 la <b>Nebbia</b> nasconde le tessere lontane (vedi la scheda «Follia, Aza e Nebbia»). Se riesci a fuggire eviti lo scontro e mantieni l'azione del nodo. Se vinci lo respingi e ottieni un bottino d'élite. Con Aza oltre 70 la Nebbia nasconde il tipo delle stanze della tappa successiva, ma non i Cultisti. La rarità dei nodi sale con la profondità, la Follia e l'Aza: i combattimenti epici sono élite.`],
       ['Ricercato (👁 0–5)', `Più ostacoli il Culto, più il Culto si accanisce. Gli occhi salgono quando abbatti un'élite, ogni 3 scontri vinti e quando respingi un Cultista; scendono alla Sorgente della Purificazione e quando capovolgi la mappa. Con più occhi: Cultisti in più alle tue spalle, passi più rapidi (da 3 occhi), imboscate più dure ma con bottino più ricco, nemici più robusti e, dopo ogni stanza, <b>sabotaggi</b> (corridoio murato, furto di valute, carta maledetta, Aza). A 5 occhi ti dà la caccia l'Inquisitore Cremisi. Passa il mouse sugli occhi per leggere gli effetti del livello attuale e del prossimo.`],
       ['Tessuto della Realtà (Editti a blocchi)', `Ogni Editto è una frase di tre blocchi: <b>[QUANDO]</b> + <b>[SOGGETTO]</b> + <b>[EFFETTO]</b>, ad esempio «Quando giochi un MOSTRO, +1 Riserva». Al Santuario carichi un modello nell'editor e puoi sostituire un blocco con uno di quelli sbloccati (clic o trascinamento), cambiando il tipo di carta, l'effetto o il momento. Vedi sempre la frase risultante e la <b>potenza</b> (⚡): se supera quella che il «Quando» regge, o se mischi effetti continui con trigger sbagliati, non puoi confermare. Al massimo ${RULE_MAX} regole attive; ognuna scatta al più una volta per turno e il motore di combattimento le legge direttamente (inizio scontro, inizio/fine turno, carta giocata, bonus continui). I blocchi si sbloccano con le <b>Prove del Sigillo</b> (Santuario e Calderone): riordina i glifi, bilancia le pietre tra Follia e Riserva, ricomponi la frase proibita. Vittoria: 2 blocchi e 1 <span class="bn">🔯</span>; parziale: 1 blocco; fallimento: Follia +4 e Aza +4.`]]],
     ['Progressione', [['Difficoltà e Talenti', `${rulesDiff()}`],
@@ -3288,7 +3289,7 @@ function upgradeFlow(back, done, free) {
     r => upgradePreview(r, back, done, free), back, free ? null : upCost);
 }
 /** Se non puoi permetterti nulla il nodo non va sprecato: un'offerta di consolazione. */
-const consolation = (done, txt = 'Non puoi pagare nulla, ma qualcosa ti spetta.') => ({ t: 'Offerta di consolazione', d: `${txt} Ottieni 3 <span class="bn">🖋️</span>, cura 8 PV e Follia −3.`, fn: () => { gain({ ink: 3 }); RUN.hp = Math.min(100 - RUN.fol, RUN.hp + 8); runFol(-3); done(); } });
+const consolation = (done, txt = 'Non puoi pagare nulla, ma qualcosa ti spetta.') => ({ t: 'Offerta di consolazione', d: `${txt} Ottieni 3 <span class="bn">🖋️</span>, Cura 8 PV al tuo eroe e Follia −3.`, fn: () => { gain({ ink: 3 }); RUN.hp = Math.min(100 - RUN.fol, RUN.hp + 8); runFol(-3); done(); } });
 function nodeScript() {
   const ups = RUN.deck.filter(r => canUpgrade(r) && canPay(upCost(r))), cps = RUN.deck.filter(r => RUN.deck.filter(x => x.id === r.id).length < 3), canCopy = cps.length && canPay(COPY_COST);
   const opts = [
@@ -3499,14 +3500,14 @@ function nodeEvento() {
     { t: 'Accetta', d: `Draft 1 su ${b >= 2 ? 4 : 3} (più raro con il grado), Follia +${6 + b}.`, fn: () => { runFol(6 + b); draft(nodeDone, b >= 2 ? 4 : 3); } },
     { t: 'Rifiuta', d: 'Prosegui senza danni.', fn: nodeDone }]);
   if (r < .55) return options('Evento: Fonte di inchiostro' + tag, 'Un pozzo di inchiostro caldo.', [
-    { t: 'Bevi', d: `Cura ${15 + 3 * b} PV, Aza +${6 + b}.`, fn: () => { heal(15 + 3 * b); runAza(6 + b); nodeDone(); } },
+    { t: 'Bevi', d: `Cura ${15 + 3 * b} PV al tuo eroe, Aza +${6 + b}.`, fn: () => { heal(15 + 3 * b); runAza(6 + b); nodeDone(); } },
     { t: 'Lascia', d: 'Prosegui.', fn: nodeDone }]);
   if (r < .8) return options('Evento: Corridoio dei sussurri' + tag, "Qualcosa ti segue nell'ombra.", [
     { t: 'Corri', d: `Follia +${4 + b}.`, fn: () => { runFol(4 + b); nodeDone(); } },
     { t: 'Affronta', d: 'Scontro contro un Cultista (bottino da draft).', fn: () => { closeModal(); startCombat('combat'); } }]);
   options('Evento: Pagina strappata' + tag, 'Trovi una pagina che nessuno ha mai scritto.', [
     { t: 'Leggi', d: `Follia −${5 + b}, Aza +${5 + b}.`, fn: () => { runFol(-(5 + b)); runAza(5 + b); nodeDone(); } },
-    { t: 'Brucia', d: `Cura ${8 + 2 * b} PV.`, fn: () => { heal(8 + 2 * b); nodeDone(); } }]);
+    { t: 'Brucia', d: `Cura ${8 + 2 * b} PV al tuo eroe.`, fn: () => { heal(8 + 2 * b); nodeDone(); } }]);
 }
 function nodeSorgente() {
   if (RUN.sgHeat !== RUN.stage) { RUN.sgHeat = RUN.stage; heatAdd(-1, "l'acqua cancella le tue tracce."); }
@@ -3607,7 +3608,8 @@ function mergeMx(X, Y, kind, A0, B0) {
     const a = norm(X[k], A0), b = norm(Y[k], B0), m = { s: `${a.s} + ${b.s}`, t: `${a.t} ＋ ${b.t}` };
     ['atk', 'hp', 'fol', 'aza', 'cost'].forEach(f => { if (a[f] || b[f]) m[f] = (a[f] || 0) + (b[f] || 0); });
     if (a.glyph || b.glyph) m.glyph = a.glyph || b.glyph;
-    if (kind === 'ss') { m.tg = null; m.fx = s => { if (a.fx) a.fx(s, null); if (b.fx) b.fx(s, null); }; }
+    if (kind === 'ss') { m.tg = null; m.fx = s => { if (a.fx) a.fx(s, null); if (b.fx) b.fx(s, null); };
+      const ecoOf = (x, base) => x.fx && !x.gen ? (x.eco || 0) : (base.eco || 0); m.eco = Math.min(3, ecoOf(a, A0) + ecoOf(b, B0)); }
     else {
       const oa = a.rep ? null : A0.on, ob = b.rep ? null : B0.on;
       if (a.on || b.on || (a.rep || b.rep)) { m.rep = true; m.on = chain2(chain2(oa, a.on), chain2(ob, b.on)); }
@@ -3624,7 +3626,8 @@ function buildFused(key, sp) {
   ['fol', 'aza', 'res', 'blood', 'disc'].forEach(f => { if (sp[f]) d[f] = sp[f]; });
   if (sp.kind === 'ss') {
     d.tg = (A.tg === 'enemyCreature' || B.tg === 'enemyCreature') ? 'enemyCreature' : (A.tg || B.tg); if (!d.tg) delete d.tg;
-    d.fx = (s, t) => { A.fx(s, t); B.fx(s, t); }; d.txt = shrinkTxt(`${kwTxt(A.txt)} Poi: ${kwTxt(B.txt)}`, 92);
+    d.fx = (s, t) => { A.fx(s, t); B.fx(s, t); }; d.eco = Math.min(3, (A.eco || 0) + (B.eco || 0));            // l'Eco si ricalcola dalle carte (salvataggi vecchi inclusi)
+    d.txt = shrinkTxt([`${kwTxt(stripEco(A.txt))} Poi: ${kwTxt(stripEco(B.txt))}`, ecoTxt(d.eco)].filter(Boolean).join(' '), 92); if (!d.eco) delete d.eco;
     d.mx = mergeMx(A.mx, B.mx, 'ss', A, B);
   } else {
     Object.assign(d, { atk: sp.atk, hp: sp.hp });
@@ -3634,7 +3637,8 @@ function buildFused(key, sp) {
     if (d.glyph === 'eco') { d.eco = (d.eco || 0) + 1; delete d.glyph; }   // salvataggi vecchi: Eco era un glifo
     if (sp.kind === 'cc') { d.on = chain2(A.on, B.on); d.txt = shrinkTxt([stripUr(stripEco(A.txt)), stripUr(stripEco(B.txt)), ecoTxt(d.eco), urClause(d.ur)].filter(Boolean).join(' '), 92); d.mx = mergeMx(A.mx, B.mx, 'cc', A, B); }
     else { d.on = (s, c) => { if (A.on) A.on(s, c); const t = B.tg ? autoTarget(B.tg) : null; if (B.tg && !t) return log('Impianto: nessun bersaglio.', 'x'); B.fx(s, t); };
-           d.txt = shrinkTxt(`${A.txt ? A.txt + ' ' : ''}Evocazione: ${B.txt.replace(/\.$/, '')} (bersaglio automatico).`, 92); d.mx = A.mx; }
+           d.eco = Math.min(3, (A.eco || 0) + (B.eco || 0)); if (!d.eco) delete d.eco;
+           d.txt = shrinkTxt([stripEco(A.txt), `Evocazione: ${stripEco(B.txt).replace(/\.$/, '')} (bersaglio automatico).`, ecoTxt(d.eco)].filter(Boolean).join(' '), 92); d.mx = A.mx; }
   }
   d.rarity = Math.min(RAR_MAX, Math.max(A.rarity || 1, B.rarity || 1) + 1);
   d.txt = d.txt.replace(/\s+/g, ' ').trim(); CARDS[key] = d; return d;
@@ -3689,7 +3693,7 @@ const BIVIO = [
   { t: 'Sussurro Proibito', d: 'Aza +12, Follia −8.', run: () => { runAza(12); runFol(-8); nodeDone(); } },
   { t: 'Offerta Folle', d: 'Follia +10. Potenzi gratis una carta.', run: () => { runFol(10); upgradeFlow(nodeDone, nodeDone, true); } },
   { t: 'Rinuncia', d: 'Aza −15. Perdi una carta a caso.', run: () => { runAza(-15); if (RUN.deck.length > START.minDeck) RUN.deck.splice(Math.random() * RUN.deck.length | 0, 1); nodeDone(); } },
-  { t: 'Banchetto Oscuro', d: 'Cura completa. Aza +10.', run: () => { RUN.hp = 100 - RUN.fol; runAza(10); nodeDone(); } },
+  { t: 'Banchetto Oscuro', d: 'Cura completamente il tuo eroe. Aza +10.', run: () => { RUN.hp = 100 - RUN.fol; runAza(10); nodeDone(); } },
   { t: 'Inchiostro Impuro', d: 'Potenzi gratis una carta, ma 2 carte a caso si Macchiano.', run: () => { pickN(RUN.deck, 2).forEach(r => { r.st = 'macchiata'; }); upgradeFlow(nodeDone, nodeDone, true); } },
   { t: 'Scommessa', d: '50%: Follia −15. 50%: Follia +15 e Aza +10.', run: () => { if (Math.random() < .5) runFol(-15); else { runFol(15); runAza(10); } nodeDone(); } },
 ];
@@ -3965,7 +3969,7 @@ const FUSIONS = [
   { id: 'superbia+avarizia',runes: ['superbia', 'avarizia'],n: 'Tributo',         s: "Tributo d'Oro: carte e Mana extra, poi Araldo e Cartografo. Costo in Follia.", c: ['tributo', 'araldo', 'cartografo', 'custode'] },
   { id: 'superbia+invidia', runes: ['superbia', 'invidia'], n: 'Usurpazione',     s: 'Usurpatore (4/4, rende Vulnerabile il più forte) con Araldo e Ladro di Volti.', c: ['usurpa', 'araldo', 'ladro', 'marchio'] },
   { id: 'superbia+lussuria',runes: ['superbia', 'lussuria'],n: 'Alveare Giallo',  s: "Regina dell'Alveare evoca due Cuccioli Neri: campo largo per sfruttare i bonus di Superbia.", c: ['regina', 'araldo', 'madre', 'fioritura'] },
-  { id: 'superbia+gola',    runes: ['superbia', 'gola'],    n: 'Re Divoratore',   s: 'Re Divoratore (6/6, Egida, cura 4 PV, per 3 Mana e un sacrificio) con Araldo e Cannibale.', c: ['redivora', 'araldo', 'cannibale', 'fauci'] },
+  { id: 'superbia+gola',    runes: ['superbia', 'gola'],    n: 'Re Divoratore',   s: 'Re Divoratore (6/6, Egida, Cura 4 PV al tuo eroe, per 3 Mana e un sacrificio) con Araldo e Cannibale.', c: ['redivora', 'araldo', 'cannibale', 'fauci'] },
   { id: 'superbia+accidia', runes: ['superbia', 'accidia'], n: 'Trono Sonnolento',s: '+1 ATK a tutte le tue creature e nemici paralizzati: Trono Sonnolento, Araldo e Guardiano.', c: ['trono', 'araldo', 'guardiano', 'sonnambulo'] },
   { id: 'avarizia+invidia', runes: ['avarizia', 'invidia'], n: 'Mercato Nero',    s: 'Mercante di Volti pesca e indebolisce il più forte; Cartografo e Ladro completano.', c: ['mercante', 'cartografo', 'ladro', 'custode'] },
   { id: 'avarizia+lussuria',runes: ['avarizia', 'lussuria'],n: 'Dono Fecondo',    s: 'Dono Fecondo: carta, Prole Nera, Cucciolo e cura per soli 1 Mana. Con Custode dell\'Archivio, Madre Covatrice e Giardiniere (Sanguisuga).', c: ['dono', 'custode', 'madre', 'giardiniere'] },
@@ -3975,7 +3979,7 @@ const FUSIONS = [
   { id: 'invidia+gola',     runes: ['invidia', 'gola'],     n: 'Ladri Affamati',  s: 'Ladro Affamato (4/3 per 2 Mana e un sacrificio) elimina il più forte con 3 danni. Con Ladro e Cannibale.', c: ['ladroaff', 'ladro', 'cannibale', 'accolito'] },
   { id: 'invidia+accidia',  runes: ['invidia', 'accidia'],  n: 'Sonno Invidioso', s: 'Sonno Invidioso: paralisi e Vulnerabilità sul bersaglio migliore. Con Ladro e Guardiano.', c: ['sonnoinv', 'ladro', 'guardiano', 'letargia'] },
   { id: 'lussuria+gola',    runes: ['lussuria', 'gola'],    n: 'Madre Affamata',  s: 'Madre Affamata (3/6, Sanguisuga) per 3 Mana e un sacrificio, con Madre Covatrice e Cannibale.', c: ['madreaff', 'madre', 'cannibale', 'accolito'] },
-  { id: 'lussuria+accidia', runes: ['lussuria', 'accidia'], n: 'Ninnananna',      s: 'Ninnananna paralizza tutto il campo nemico e cura 3 PV. Con Madre Covatrice e Guardiano.', c: ['ninnananna', 'madre', 'guardiano', 'sonnambulo'] },
+  { id: 'lussuria+accidia', runes: ['lussuria', 'accidia'], n: 'Ninnananna',      s: 'Ninnananna paralizza tutto il campo nemico e Cura 3 PV al tuo eroe. Con Madre Covatrice e Guardiano.', c: ['ninnananna', 'madre', 'guardiano', 'sonnambulo'] },
   { id: 'gola+accidia',     runes: ['gola', 'accidia'],     n: 'Letargo Sazio',   s: 'Letargo Sazio: due carte e tutti i nemici paralizzati per un sacrificio. Con Cannibale e Guardiano.', c: ['letargo', 'cannibale', 'guardiano', 'sonnambulo'] },
 ];
 const MASTERY = {

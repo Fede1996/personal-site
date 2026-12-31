@@ -46,6 +46,67 @@
     return err;
   };
 
+  /** Magie con Eco al posto di "pesca 1 carta" (nessun doppio pescaggio nelle varianti folli, Eco conservato in fusioni e impianti). */
+  window.spellEcoCheck = function () {
+    const err = [], saved = G, savedDraw = window.draw, IDS = ['sapere', 'banchetto', 'scettro', 'rogo', 'dono', 'sigillolab'];
+    let drawn = 0; window.draw = (side, n) => { drawn += n; };
+    const fresh = () => { G = { p: { board: [], hp: 50, fol: 0, aza: 0, mana: 0, reserve: 0, hand: [], runes: [], deck: [], discard: [], therm: {} }, e: { board: [], hp: 90, maxHp: 90, fol: 0 }, phase: 'player', over: false, log: [], portal: null }; };
+    try {
+      IDS.forEach(id => {
+        const d0 = CARDS[id];
+        if (d0.eco !== 1) err.push(id + ': atteso eco 1, trovato ' + d0.eco);
+        if (!/\bEco\b/.test(d0.txt) || /[Pp]esca 1 carta/.test(d0.txt)) err.push(id + ': testo deve dire Eco e non "pesca 1 carta": ' + d0.txt);
+        [0, 55, 70, 85].forEach(fol => {
+          let maxFx = 0, eco = null;
+          for (let i = 0; i < 30; i++) {
+            fresh(); const foe = Object.assign(mk({ id: 'idolo' }), { posture: 'atk', dmg: 0 }); G.e.board = [foe];
+            G.p.board = [Object.assign(mk({ id: 'idolo' }), { posture: 'atk', dmg: 0 })];
+            const d = eff(mk({ id }), 'p', fol); eco = d.eco || 0; drawn = 0;
+            try { d.fx('p', { k: 'c', uid: foe.uid }); } catch (e) { err.push(id + '@' + fol + ': fx ' + e.message); break; }
+            maxFx = Math.max(maxFx, drawn);
+          }
+          if (maxFx > 0 && eco > 0) err.push(id + '@' + fol + ': doppio pescaggio (fx ' + maxFx + ' + eco ' + eco + ')');
+          if (maxFx === 0 && eco === 0) err.push(id + '@' + fol + ': nessun pescaggio');
+        });
+      });
+      // fusione magia+magia: Eco si somma, il testo lo dice, fx non pesca
+      fresh(); RUN = RUN || null;
+      const sp = fuseSpec({ id: 'sapere' }, { id: 'scettro' }, 'ss'); const f = buildFused('fz_t1', sp);
+      if (f.eco !== 2) err.push('fusione ss sapere+scettro: eco atteso 2, trovato ' + f.eco);
+      if (!/\bEco\b/.test(f.txt)) err.push('fusione ss: il testo deve citare Eco: ' + f.txt);
+      drawn = 0; fresh(); G.e.board = []; f.fx('p', null); if (drawn) err.push('fusione ss: fx non deve pescare, pesca ' + drawn);
+      [1, 2, 3].forEach(l => { const m = f.mx[l]; const e = m.eco || 0; drawn = 0; fresh(); try { m.fx('p', null); } catch (x) { } if (drawn > 0 && e > 0) err.push('fusione ss variante ' + l + ': doppio pescaggio'); });
+      // impianto magia su creatura: la creatura conserva l'Eco della magia
+      const sp2 = fuseSpec({ id: 'scriba' }, { id: 'rogo' }, 'imp'); const im = buildFused('fz_t2', sp2);
+      if (im.eco !== 1) err.push('impianto scriba+rogo: eco atteso 1, trovato ' + im.eco);
+      if (/Evocazione: [^.]*\bEco\b/.test(im.txt)) err.push('impianto: testo con Eco dentro l\'Evocazione: ' + im.txt);
+      delete CARDS.fz_t1; delete CARDS.fz_t2;
+    } catch (e) { err.push('eccezione: ' + e.message); }
+    window.draw = savedDraw; G = saved;
+    return err;
+  };
+
+  /** Parole chiave sempre in grassetto; "Cura" sempre maiuscola e sempre con il bersaglio esplicito (chi viene curato). */
+  window.keywordStyleCheck = function () {
+    const err = [];
+    // 1) grassetto: ogni parola chiave nuova va in <b class="kw">
+    const sample = 'Cura 3 PV al tuo eroe. Rigenera 2. Silenzio a una creatura. Silenziata. Eco. Sanguisuga.';
+    const out = boldKw(sample);
+    ['Cura', 'Rigenera', 'Silenzio', 'Silenziata', 'Eco', 'Sanguisuga'].forEach(k => { if (!out.includes('<b class="kw">' + k + '</b>')) err.push('grassetto mancante: ' + k); });
+    // 2) il legend riconosce tutte le forme di Cura (numero fisso, intervallo "da A a B", completa)
+    ['Cura 4 PV a una tua creatura.', 'Cura da 3 a 5 PV al tuo eroe.', 'Cura completamente le tue creature.'].forEach(t => {
+      if (!kwLegendKeys({ txt: t }).includes('cura')) err.push('legenda Cura non riconosce: ' + t);
+    });
+    if (kwLegendKeys({ txt: 'Sanguisuga: Cura il tuo eroe pari ai danni che infligge.', drain: true }).includes('cura')) err.push('Sanguisuga non deve aggiungere la voce Cura alla legenda');
+    // 3) scansione del sorgente (stringhe di gioco): minuscolo, senza bersaglio, vecchie forme
+    const x = new XMLHttpRequest(); x.open('GET', '/index.html?' + Date.now(), false); x.send(); const src = x.responseText.replace(/\$\{[^}]*\}/g, '0');
+    const scan = (re, msg) => { let m, seen = new Set(); const r = new RegExp(re.source, 'g'); while ((m = r.exec(src))) { const ln = src.slice(0, m.index).split('\n').length; const k = ln + ':' + m[0]; if (!seen.has(k)) { seen.add(k); err.push(msg + ' (riga ' + ln + '): «' + src.slice(Math.max(0, m.index - 25), m.index + m[0].length + 45).replace(/\s+/g, ' ') + '»'); } } };
+    scan(/\bcur[ai] (?:\d|da \d|completa|i tuoi|il tuo)/, 'cura in minuscolo');
+    scan(/\b[Cc]uri\b/, 'forma "curi" (usa Cura + bersaglio)');
+    scan(/\bCura (?:da \d+ a \d+|\d+(?:–\d+)?) PV(?! (?:al tuo eroe|a una tua|alla tua|a tutte le tue|a ogni tua|alle tue|a questa creatura|a se stess))/, 'Cura senza bersaglio esplicito');
+    return err;
+  };
+
   /** Controlli sui pacchetti ricostruiti (Task 5): cura/Silenzio presenti dove previsto, testi coerenti, Rune compatibili. */
   window.packsCheck = function () {
     const err = [], isHeal = d => d.heal || d.regen || d.vigil || (d.ur || []).includes('healmine3') || /\bCura \d|Rigenera \d/.test(d.txt || '');
@@ -114,8 +175,9 @@
       if (!f1.silenced || f1.dmg !== 1 || (eff(f1, 'e').ur || []).length) err.push('tacita: silenziata, dmg 1, niente Ultimo Respiro');
       // Sigillo del Labirinto: pesca solo se il bersaglio aveva Ultimo Respiro
       const f2 = mkc('golem'), f3 = mkc('scriba'); G.e.board = [f2, f3];
-      CARDS.sigillolab.fx('p', { k: 'c', uid: f3.uid }); if (drawn) err.push('sigillolab: bersaglio senza Ultimo Respiro, non pesca');
-      CARDS.sigillolab.fx('p', { k: 'c', uid: f2.uid }); if (drawn !== 1 || !f2.silenced) err.push('sigillolab: con Ultimo Respiro pesca 1 e silenzia');
+      CARDS.sigillolab.fx('p', { k: 'c', uid: f3.uid }); if (drawn || !f3.silenced) err.push('sigillolab: silenzia e la pescata è affidata a Eco (fx non pesca)');
+      if (CARDS.sigillolab.eco !== 1) err.push('sigillolab: atteso eco 1');
+      CARDS.sigillolab.fx('p', { k: 'c', uid: f2.uid }); if (drawn || !f2.silenced) err.push('sigillolab: fx non deve pescare');
       // Muto: silenzia la più forte
       const w = mkc('scriba'), s2 = mkc('idolo'); G.e.board = [w, s2]; CARDS.muto.on('p', mkc('muto'));
       if (!s2.silenced || w.silenced) err.push('muto: deve silenziare solo la più forte');
