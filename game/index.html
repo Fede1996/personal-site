@@ -878,7 +878,7 @@ body.compact #bprev .card .ty,body.compact .modal .card .ty{display:none}       
 /* ---- Mobile: cerchietti del mana scalati col testo, niente curva di mana, niente barra vita sulle creature ---- */
 .pack li .c{flex:none;box-sizing:border-box;width:calc(20px*var(--tz,1));height:calc(20px*var(--tz,1));line-height:1}
 body.compact #bprev .pvcurve .cbars,body.compact #bprev .pvcurve .cx,body.narrow #bprev .pvcurve .cbars,body.narrow #bprev .pvcurve .cx,body.compact .curve .cbars,body.compact .curve .cx,body.narrow .curve .cbars,body.narrow .curve .cx{display:none}
-body.compact .mn .hpbar,body.narrow .mn .hpbar{display:none}
+.mn .hpbar{display:none}   /* barra vita sulle creature: tolta ovunque (illeggibile con le altre icone); restano la gemma PV, il rosso da ferita e la vignettatura */
 /* Il campo non deve mai "scivolare" verso il giocatore: i contenitori di gioco ritagliano (clip) e non sono scorrevoli nemmeno da focus/selezione */
 body.compact #arena,body.narrow #arena,body.touch #arena{overflow:clip;touch-action:none}
 body.compact #game,body.compact #app,body.compact main,body.narrow #game,body.narrow #app,body.narrow main,body.touch #game,body.touch #app,body.touch main{overflow:clip}
@@ -899,6 +899,11 @@ body.compact .ehead .hero .ribbon,body.narrow .ehead .hero .ribbon{display:none}
 #arena .hint .btn{padding:4px 14px;font-size:calc(12.5px*var(--tz,1))}
 body.compact #arena .hint,body.narrow #arena .hint{top:6px;left:6px;padding:5px 6px 5px 10px;gap:6px;font-size:calc(11.5px*var(--tz,1));line-height:1.2;box-shadow:0 0 14px var(--viola-l)}
 body.compact #arena .hint .btn,body.narrow #arena .hint .btn{padding:3px 12px;font-size:calc(11.5px*var(--tz,1))}
+/* Le icone (parole-chiave, spada/scudo, badge) non devono mai coprire ATK e PV delle creature in campo */
+.mn .gem.atk,.mn .gem.hp{z-index:8}
+.mn .kws{height:90px;flex-wrap:wrap;align-content:flex-start;max-width:calc(100% - 4px)}
+.mn .pbtn{bottom:auto;top:calc(100% + 9px)}   /* sempre sotto le gemme ATK/PV (che sporgono di 8px), qualunque sia l'altezza dei pulsanti */
+.mn .pbtn button{padding:0 5px}
 </style>
 </head>
 <body data-portal="none">
