@@ -882,6 +882,13 @@ body.compact .mn .hpbar,body.narrow .mn .hpbar{display:none}
 /* Il campo non deve mai "scivolare" verso il giocatore: i contenitori di gioco ritagliano (clip) e non sono scorrevoli nemmeno da focus/selezione */
 body.compact #arena,body.narrow #arena,body.touch #arena{overflow:clip;touch-action:none}
 body.compact #game,body.compact #app,body.compact main,body.narrow #game,body.narrow #app,body.narrow main,body.touch #game,body.touch #app,body.touch main{overflow:clip}
+/* Mobile: il riquadro "Ha appena fatto" non occupa spazio nel layout (prima allungava la testata nemica e spingeva tutto il campo verso il giocatore a ogni attacco) */
+body.compact .ehead .lastact,body.narrow .ehead .lastact{position:absolute;right:6px;top:6px;max-width:34%;min-width:0;max-height:calc(100% - 6px);overflow:hidden;pointer-events:none;z-index:4;font-size:calc(11px*var(--tz,1))}
+body.compact .lastact .la:nth-last-child(n+4),body.narrow .lastact .la:nth-last-child(n+4){display:none}
+/* Mobile: la mappa ha righe di altezza fissa e scorre in verticale (barra a lato) */
+body.compact #map{overflow-x:hidden;overflow-y:auto;justify-content:flex-start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--viola-l) transparent}
+body.compact #map::-webkit-scrollbar{width:calc(14px*var(--tz,1))}body.compact #map::-webkit-scrollbar-thumb{background:var(--viola-l);border-radius:8px;border:2px solid #1a102c}body.compact #map::-webkit-scrollbar-track{background:#ffffff10}
+body.compact #map>*{flex:none}
 </style>
 </head>
 <body data-portal="none">
@@ -3050,7 +3057,7 @@ function heatSabotage() {
 function showMap() { closeModal(); G = null; setScreen('map'); renderMap(); }
 /** La mappa usa tutto lo spazio virtuale disponibile (larghezza e altezza della finestra dopo la scala). */
 let MAP_W = 880;
-const rowH = N => clamp(Math.floor((VIEW.h - (document.body.classList.contains('compact') ? 138 : 178) - (RUN && RUN.guided ? 26 : 0)) / N), 40, 124), nodeH = N => Math.min(96, rowH(N) - 12);
+const rowH = N => document.body.classList.contains('compact') ? 104 : clamp(Math.floor((VIEW.h - 178 - (RUN && RUN.guided ? 26 : 0)) / N), 40, 124), nodeH = N => Math.min(96, rowH(N) - 12);
 function nodeBadges(n, i) {
   const b = [], rar = rarOf(n, i), ty = nt(n);
   if (ty === 'combat') b.push('<i>⚔ Scontro</i>');
@@ -3107,6 +3114,7 @@ function renderMap() {
     ${R.guided ? '<div class="guidebar">🎓 Prima run guidata: Ricercato e gradi alti sono spenti; dalla prossima run entrano in gioco, insieme ai Patti.</div>' : ''}
     <div class="mapgrid" style="width:${MAP_W}px;height:${N * ROW_H}px"><svg width="${MAP_W}" height="${N * ROW_H}">${edges.join('')}</svg>${nodes}${cultOn}</div>
     <div class="behind">${behind.length ? `${behind.map(() => '<span class="cult">' + cultMini() + '</span>').join('')} Alle tue spalle: ${behind.map(c => `a ${R.stage - c.r} passi`).join(' e ')} (un passo in meno se riposi)` : onMap.length ? 'I Cultisti ti sono addosso: evita le stanze senza scontro (ti fermi e loro guadagnano un passo).' : 'Nessun Cultista ti insegue.'}</div>`;
+  if (document.body.classList.contains('compact')) { const m = $('#map'), t = m.querySelector('.node.here, .node.go'); if (t) m.scrollTop = Math.max(0, m.scrollTop + (t.getBoundingClientRect().top - m.getBoundingClientRect().top) / (VIEW.z || 1) - m.clientHeight / 2); }   // telefono: la mappa scorre e si centra sulla stanza attuale
 }
 /** Muove il giocatore sul nodo j della riga corrente: ritorna l'indice del Cultista che lo raggiunge (Imboscata) o -1. */
 function approach(i, j) {
