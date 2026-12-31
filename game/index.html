@@ -96,7 +96,7 @@ a.btn{display:inline-block;text-decoration:none;text-align:center}
 .god.on{border-color:var(--crema);box-shadow:0 0 0 2px var(--rc),0 0 28px -2px var(--rc)}
 
 /* ===== Layout partita ===== */
-#game{gap:10px;padding:10px;overflow:hidden}
+#game{gap:10px;padding:10px;overflow:hidden;position:relative}
 #side{width:calc(236px*var(--tz,1));flex:none;display:flex;flex-direction:column;gap:9px;border:3px solid var(--viola-m);border-radius:14px;
   background:linear-gradient(#2a1a45,#190f2c);padding:12px;overflow:auto;box-shadow:inset 0 0 20px #0008}
 #arena{flex:1;display:flex;flex-direction:column;min-width:0;gap:0;position:relative;border:6px solid var(--viola-m);border-radius:18px;
@@ -529,6 +529,12 @@ body[data-tip="reserve"] .tf-res,body[data-tip="hero"] .hpw .meds,body[data-tip=
 /* ---- v2.2: intenzioni, Risonanza, mappa a corsie, Cultisti, juice ---- */
 .rchip{display:inline-block;margin-left:10px;padding:1px 9px;border-radius:9px;background:#3b2a6e;border:1.5px solid #ffe27a;color:#ffe27a;font-size:calc(12.5px*var(--tz,1));animation:pul 1s infinite alternate}
 .medal.rdy{animation:medpulse .9s infinite alternate}
+.medal.sel{outline:3px solid #ffe27a;outline-offset:2px;box-shadow:0 0 18px #ffe27a;transform:scale(1.08)}
+/* Legenda del potere della Runa (touch/mobile): 1° tap = legenda, 2° tap o «Usa» = gioca, «Annulla» = chiude */
+.herolg{position:absolute;z-index:41;top:8px;right:8px;left:auto;max-width:44%;background:var(--ink-d);border:2px solid var(--rc,var(--crema));border-radius:14px;padding:8px 10px;font-size:calc(12.5px*var(--tz,1));line-height:1.3;box-shadow:0 0 18px var(--rc,var(--viola-l));display:flex;flex-direction:column;gap:6px}
+.herolg p{margin:0;color:var(--crema)}.herolg p b{color:#ffe27a}
+.herolg .lgb{display:flex;gap:8px}.herolg .btn{padding:4px 14px;font-size:calc(12.5px*var(--tz,1))}
+body.compact .herolg{top:6px;right:6px;left:auto;padding:6px 8px;font-size:calc(11.5px*var(--tz,1));gap:5px}body.compact .herolg .btn{padding:3px 12px;font-size:calc(11.5px*var(--tz,1))}
 @keyframes medpulse{from{box-shadow:0 0 0 0 #7be07b00;filter:brightness(1)}to{box-shadow:0 0 16px 4px #7be07baa;filter:brightness(1.3)}}
 .jshake{animation:jshake .26s}.jshake2{animation:jshake2 .4s}
 @keyframes jshake{20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
@@ -639,11 +645,12 @@ body[data-mad="1"]{--vig:#3a1a66cc}body[data-mad="2"]{--vig:#6a1a7add}body[data-
 .hero .face.por{width:100px;height:100px;font-size:0;margin:0 auto;display:block;box-shadow:0 0 0 3px #3a2410,0 6px 14px #000a,inset 0 0 12px #000a}
 .hero.ok .face.por{box-shadow:0 0 0 3px #7be07b,0 0 22px #7be07b}
 .hero .gem.hp{right:6px;bottom:20px}
-.myhero{display:flex;gap:10px;align-items:center}
+.myhero{display:flex;gap:10px;align-items:center;flex-direction:row-reverse;justify-content:space-between}   /* ritratto sul lato dell'arena: il fumetto esce dalla sua icona */
+.myhero .mh{align-items:flex-end;text-align:right}
 .myhero .por{width:84px;height:84px;flex:none}
 .myhero .por .gem.hp{right:-8px;bottom:-4px;width:30px;height:30px;font-size:15px;position:absolute}
 .myhero .mh{display:flex;flex-direction:column;gap:1px;min-width:0}.myhero .mh b{white-space:nowrap;font-family:var(--serif);font-weight:normal;font-size:calc(17px*var(--tz,1));line-height:1.1}.myhero .mh small{color:var(--muted);font-size:calc(12.5px*var(--tz,1))}
-.myhero .wal{justify-content:flex-start;gap:3px;margin-top:3px}.myhero .cur{font-size:calc(12.5px*var(--tz,1));padding:0 6px;border-width:1.5px}
+.myhero .wal{justify-content:flex-end;gap:3px;margin-top:3px}.myhero .cur{font-size:calc(12.5px*var(--tz,1));padding:0 6px;border-width:1.5px}
 .myhero.mad1 .por{box-shadow:0 0 0 3px #3a2410,0 0 16px 2px #c9a2ff}.myhero.mad2 .por{box-shadow:0 0 0 3px #3a2410,0 0 20px 4px #e070ff}
 .myhero.mad3 .por{box-shadow:0 0 0 3px #3a2410,0 0 24px 6px #ff3b5a;animation:pul .6s infinite alternate}.myhero.mad3 .por img{filter:saturate(1.4) hue-rotate(-12deg) contrast(1.1)}
 #side{gap:7px;padding:10px}
@@ -738,7 +745,7 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 .bubble{position:absolute;z-index:30;max-width:230px;padding:9px 14px;border-radius:16px;background:#fff;color:#1d1020;font-family:var(--serif);font-size:calc(17px*var(--tz,1));line-height:1.2;border:2px solid #1d1020;box-shadow:0 5px 16px #000a;animation:bpop .3s cubic-bezier(.2,1.7,.4,1);pointer-events:none}
 .bubble::after{content:"";position:absolute;width:16px;height:16px;background:#fff;border:2px solid #1d1020;border-top:0;border-right:0;transform:rotate(-45deg)}
 .bubble.e{top:48px;left:calc(50% + 80px)}.bubble.e::after{left:-9px;top:20px;transform:rotate(45deg);border:2px solid #1d1020;border-top:0;border-right:0}
-.bubble.p{left:14px;top:22px;max-width:185px}.bubble.p::after{left:-9px;top:20px;transform:rotate(45deg);border:2px solid #1d1020;border-top:0;border-right:0}
+.bubble.p{max-width:200px}.bubble.p::after{left:-9px;top:20px;transform:rotate(45deg);border:2px solid #1d1020;border-top:0;border-right:0}
 @keyframes bpop{from{transform:scale(.3);opacity:0}}
 .msay{position:absolute;left:26px;bottom:24px;z-index:20;display:flex;gap:12px;align-items:center;max-width:430px;background:#fff;color:#1d1020;border:2px solid #1d1020;border-radius:16px;padding:8px 18px 8px 10px;font-family:var(--serif);font-size:19px;box-shadow:0 5px 16px #000a;animation:bpop .3s cubic-bezier(.2,1.7,.4,1)}.msay p{margin:0;color:#1d1020}
 
@@ -909,11 +916,10 @@ body.compact .mn .badge .bl,body.narrow .mn .badge .bl{display:none}
 .mn .badge .bl{font-style:normal}
 /* Mobile: niente nome del nemico (e' coperto dalle creature) */
 body.compact .ehead .hero .ribbon,body.narrow .ehead .hero .ribbon{display:none}
-/* Il messaggio "Scegli chi colpire + Annulla" va nell'angolo in alto a sinistra, compatto, cosi' non copre l'eroe nemico */
-#arena .hint ~ .bubble.p{top:calc(8px + 4.2em*var(--tz,1) + 40px)}
-#arena .hint{z-index:40;top:8px;left:8px;transform:none;max-width:26%;border-radius:14px;padding:6px 8px 6px 12px;gap:8px;flex-wrap:wrap;line-height:1.25}
+/* Il messaggio "Scegli chi colpire + Annulla" va nell'angolo in alto a destra (a sinistra esce il fumetto del Professore), compatto, cosi' non copre l'eroe nemico */
+#arena .hint{z-index:40;top:8px;left:auto;right:8px;transform:none;max-width:26%;border-radius:14px;padding:6px 8px 6px 12px;gap:8px;flex-wrap:wrap;line-height:1.25}
 #arena .hint .btn{padding:4px 14px;font-size:calc(12.5px*var(--tz,1))}
-body.compact #arena .hint,body.narrow #arena .hint{top:6px;left:6px;padding:5px 6px 5px 10px;gap:6px;font-size:calc(11.5px*var(--tz,1));line-height:1.2;box-shadow:0 0 14px var(--viola-l)}
+body.compact #arena .hint,body.narrow #arena .hint{top:6px;left:auto;right:6px;padding:5px 6px 5px 10px;gap:6px;font-size:calc(11.5px*var(--tz,1));line-height:1.2;box-shadow:0 0 14px var(--viola-l)}
 body.compact #arena .hint .btn,body.narrow #arena .hint .btn{padding:3px 12px;font-size:calc(11.5px*var(--tz,1))}
 /* Le icone (parole-chiave, spada/scudo, badge) non devono mai coprire ATK e PV delle creature in campo */
 .mn .gem.atk,.mn .gem.hp{z-index:8}
@@ -2036,10 +2042,16 @@ function say(side, text, ms = 2600) {
   if (UI.fast || !G || !text) return;
   UI.bub = UI.bub || {}; UI.bub[side] = { text };
   const old = document.querySelector('.bubble.' + side); if (old) old.remove();
-  const a = $('#arena'); if (a) a.insertAdjacentHTML('beforeend', `<div class="bubble ${side}">${text}</div>`);
+  const a = side === 'p' ? $('#game') : $('#arena'); if (a) { a.insertAdjacentHTML('beforeend', `<div class="bubble ${side}">${text}</div>`); if (side === 'p') placeBubP(a.lastElementChild); }
   clearTimeout(UI['bt' + side]); UI['bt' + side] = setTimeout(() => { if (UI.bub) delete UI.bub[side]; const b = document.querySelector('.bubble.' + side); if (b) b.remove(); }, ms);
 }
-const bubHtml = () => ['p', 'e'].filter(s => UI.bub && UI.bub[s]).map(s => `<div class="bubble ${s}">${UI.bub[s].text}</div>`).join('');
+/** Il fumetto del Professore esce dal suo ritratto (nel pannello a sinistra): lo posiziono accanto all'icona, fuori dall'arena che lo taglierebbe. */
+function placeBubP(b) {
+  const g = $('#game'), por = document.querySelector('#side .myhero .por'); if (!g || !por || !b) return;
+  const gr = g.getBoundingClientRect(), pr = por.getBoundingClientRect(), z = VIEW.z || 1;
+  b.style.left = ((pr.right - gr.left) / z + 12) + 'px'; b.style.top = ((pr.top + pr.height / 2 - gr.top) / z - 28) + 'px';
+}
+const bubHtml = () => ['e'].filter(s => UI.bub && UI.bub[s]).map(s => `<div class="bubble ${s}">${UI.bub[s].text}</div>`).join('');
 /** Fumetto del protagonista sulla mappa. */
 function say2(text) {
   const m = $('#map'); if (!m || UI.fast) return; const old = m.querySelector('.msay'); if (old) old.remove();
@@ -2376,7 +2388,7 @@ const GL = {
   aza:       { cat: 'ru', ic: '👁️', n: 'Aza', t: 'Il risveglio di Azathoth: sale con carte potenti e effetti nemici e misura quanto manca al suo risveglio. A 100 si sveglia e perdi. Oltre 70: Nebbia sulla mappa e nella fuga.' },
   mana:      { cat: 'ru', ic: '💧', n: 'Mana', t: '+1 massimo a ogni turno (max 10). Serve a giocare le carte.' },
   riserva:   { cat: 'ru', ic: '🏺', n: 'Riserva', t: 'Il Mana non speso finisce qui (max 5) e paga i costi Residuale.' },
-  term:      { cat: 'ru', ic: '🌡️', n: 'Termometro / Potere Runa', t: 'Giocare carte di una Runa carica il suo medaglione. Quando è carico lo usi per il potere (livello in base alla carica).' },
+  term:      { cat: 'ru', ic: '🌡️', n: 'Termometro / Potere Runa', t: 'Giocare carte di una Runa carica il suo medaglione. Quando è carico lo usi per il potere (livello in base alla carica). Su touch: 1° tap = legenda, 2° tap o «Usa» = gioca, «Annulla» = chiude.' },
   riso:      { cat: 'ru', ic: '📳', n: 'Risonanza', t: 'Due carte dello stesso Dio di fila: +1 al termometro, o −1 Mana alla prossima carta se è già pieno.' },
   fatica:    { cat: 'ru', ic: '🥱', n: 'Fatica', t: 'A mazzo vuoto, ogni pescata mancata (di turno o da carte/effetti) fa 1, 2, 3… danni e +1 Follia. Non si pesca dagli scarti.' },
   editto:    { cat: 'ru', ic: '📜', n: 'Editto', t: 'Regola attiva sulla run, scelta al Santuario (uno alla volta).' },
@@ -2594,7 +2606,7 @@ const TIPS = {
   rest:    { h: 'Creatura in Pausa', t: 'Una creatura appena evocata resta in 💤 Pausa per un turno: dal prossimo potrà attaccare.' },
   attack:  { h: 'Attacco e Difesa', t: "Le tue creature iniziano in 🛡 Difesa. Con ⚔ sotto la creatura la metti in Attacco; poi cliccala e scegli il bersaglio. Provocazione: se il nemico ha creature in Difesa devi colpire solo quelle." },
   reserve: { h: 'Riserva', t: 'Il Mana non speso non va perso: finisce nella Riserva (max 5). Le carte con «Residuale» la usano per costare meno.' },
-  hero:    { h: 'Poteri delle Rune', t: 'I medaglioni a sinistra si caricano giocando carte della loro Runa. Clicca un medaglione carico per usare il potere: il livello dipende dalla carica.' },
+  hero:    { h: 'Poteri delle Rune', t: 'I medaglioni a sinistra si caricano giocando carte della loro Runa. Clicca un medaglione carico per usare il potere: il livello dipende dalla carica. Su telefono tocca una volta per leggere la legenda, poi di nuovo (o «Usa») per giocarlo; «Annulla» chiude.' },
   fol:     { h: 'Follia', t: 'Ogni punto di Follia riduce i tuoi PV massimi (max = 100 − Follia). Alle soglie 50, 65 e 80 le carte diventano folli.' },
   soglie:  { h: 'Soglia di Follia!', t: 'Le carte ora sono nello stato folle: più potenti, ma gli effetti sono a sorte. Sotto ogni carta i simboli Ⅰ Ⅱ Ⅲ indicano le soglie; passa il mouse su una carta per leggere in anticipo che cosa farà a ogni soglia.' },
   mx:      { h: 'Carte e Follia', t: 'Passa il mouse su una carta: vedi cosa fa da lucido (lo controlli tu) e cosa farà alle tre soglie di Follia (50, 65, 80). Niente sorprese: gli esiti casuali sono sempre scritti nella carta.' },
@@ -2651,7 +2663,11 @@ const HEROFX = {
 const rcount = r => (RUN && RUN.rcount && RUN.rcount[r]) || 1;
 const thr = r => rcount(r) >= 2 ? [0, 1, 2, 3] : THERM_LV;
 const lvOf = r => { const t = G.p.therm[r], L = thr(r); return t >= L[3] ? 3 : t >= L[2] ? 2 : t >= L[1] ? 1 : 0; };
+/** Touch/mobile: niente hover, quindi il potere della Runa si gioca in due tap (1° = legenda, 2° = gioca). */
+const heroTap = () => IS_TOUCH || document.body.classList.contains('compact');
+const heroSelNow = () => (UI.heroSel && G && G.phase === 'player' && !UI.sel && !G.over && G.p.runes.includes(UI.heroSel)) ? UI.heroSel : null;
 function useHero(r) {
+  UI.heroSel = null;
   if (G.phase !== 'player' || UI.sel || G.over || !G.p.runes.includes(r)) return;
   const lv = lvOf(r); if (!lv) return toast('Termometro vuoto: gioca carte con questa Runa.');
   log(`${GOD[r].pw} (liv. ${lv}).`, 'p'); sfx('hero');
@@ -2733,6 +2749,7 @@ function startTurn(side) {
 const tickVuln = side => S(side).board.forEach(c => { if (c.vuln > 0) c.vuln--; });
 function endTurn() {
   if (G.phase !== 'player' || UI.sel || G.over) return;
+  UI.heroSel = null;
   fireRules('end');
   if (G.over) return;
   const left = G.p.mana;
@@ -3265,7 +3282,7 @@ function showRules() {
       ['Le soglie dell\'Aza', `<b>Aza ≥ 50</b>: le stanze della mappa diventano più rare (nemici più duri, bottino migliore). <b>Aza oltre 70</b>: scende la <b>Nebbia</b> (sotto). <b>Aza 100</b>: Azathoth si sveglia, la run finisce. A fine run, un'Aza finale ≥ 60 vale il finale «Pagina Divorata» in caso di vittoria.`],
       ['La Nebbia', `Quando l'Aza supera 70 la <b>Nebbia</b> avvolge il labirinto: nelle statistiche della mappa compare «🌫 Nebbia».<br><b>Sulla mappa</b>: non vedi più il tipo delle stanze della tappa successiva (vedi solo dove ti trovi); le stanze lontane restano «Ignoto» finché non ci arrivi. Le tessere dello Specchio e della Leva lontane sono nascoste. La Nebbia nasconde i nodi, <b>non i Cultisti</b>: li vedi sempre alle tue spalle.<br><b>Nella fuga</b> (minigioco dell'Imboscata): le tessere lontane dalla tua strada sono nascoste, vedi solo quelle vicine.<br>La Nebbia sparisce appena l'Aza torna a 70 o meno: vinci uno scontro (−10), bevi alla Sorgente o rinunci a una carta.`]]],
     ['Mazzo e Rune', [['Rune e mazzo', `Scegli 3 Rune (puoi ripeterle), poi un pacchetto da 4 carte per ognuna (più 4 carte base: 16 in tutto). Una carta si gioca solo se hai <b>tutte</b> le sue Rune (da 1 a 3). Dopo ogni scontro scegli 1 carta su 3 da aggiungere.`],
-      ['Poteri delle Rune', `Ogni Runa ha un termometro: sale di 1 per ogni carta di quella Runa che giochi, parte da 0 a ogni scontro. Con il medaglione esegui il potere del livello raggiunto (1-3) e azzeri quel termometro. Una Runa scelta 2 volte sale più in fretta (soglie 1·2·3 invece di 1·2·4); scelta 3 volte parte anche dal livello 1.`],
+      ['Poteri delle Rune', `Ogni Runa ha un termometro: sale di 1 per ogni carta di quella Runa che giochi, parte da 0 a ogni scontro. Con il medaglione esegui il potere del livello raggiunto (1-3) e azzeri quel termometro. Una Runa scelta 2 volte sale più in fretta (soglie 1·2·3 invece di 1·2·4); scelta 3 volte parte anche dal livello 1.<br><b>Su telefono/tablet</b> (niente mouse): un tap sul medaglione apre la <b>legenda</b> con cosa fa il potere e i pulsanti <b>Usa</b> e <b>Annulla</b>; un secondo tap sullo stesso medaglione lo gioca.`],
       ['Risonanza', `Se giochi due carte dello stesso Dio di fila nello stesso turno, il termometro di quel Dio sale di 1 in più. Se è già al massimo, la carta successiva costa 1 Mana in meno.`],
       ['Valute, potenziamenti e fusioni', `Vincendo guadagni <span class="bn">🖋️</span> Inchiostro, <span class="bn">🦴</span> Ossa e <span class="bn">🔯</span> Sigilli. Allo <b>Scriptorium</b> li spendi per potenziare o copiare una carta; se non puoi permetterti nulla c'è sempre l'<b>Offerta di consolazione</b>. Al <b>Calderone</b> fondi due pergamene in una (creatura + creatura, incantesimo + incantesimo) o impianti un incantesimo come Evocazione di una creatura; la carta fusa eredita le tre follie di entrambe. Le <b>Mutazioni</b> (Carne, Ali, Cera, Zanna, Lingua, Osso, Occhio, Seme) aggiungono un tratto permanente.`],
       ['Rarità: 6 gradi', `Carte e stanze condividono la stessa scala: ${RARITIES.slice(1).map((x, i) => `<b class="rchip" style="color:${x.c};border-color:${x.c}">${x.ic} ${i + 1} ${x.n}</b>`).join(' ')}. Il grado di una carta è colorato sul bordo e nel badge in alto a destra. Allo Scriptorium l'<b>Ascensione</b> alza una carta di un grado (fino al 6°) migliorando stat o costo, senza chiedere Rune aggiuntive; prima di confermare vedi la carta Prima e Dopo affiancate. Il grado delle stanze cresce con la riga della mappa (e con Follia, Aza e ricerca): una stanza più rara ha nemici più duri (PV +7% per grado, ATK +1 dal 4°), bottino e draft più ricchi e più rari, e negli eventi, santuari, tavole e fucine ricompense migliori ma più rischio su Follia/Aza. Cliccando una stanza vedi un'anteprima di cosa cambia prima di entrare.`]]],
@@ -3753,6 +3770,7 @@ function nodeBivio() {
 UI.select = (prompt, refs, need, done) => { UI.sel = { prompt, refs, need: Math.min(need, refs.length), picked: [], done }; render(); };
 UI.cancel = () => { if (UI.sel) { UI.sel = null; render(); } };
 function onRef(ref) {
+  UI.heroSel = null;
   const sel = UI.sel;
   if (sel) {
     if (!sel.refs.includes(ref)) return toast('Scelta non valida.');
@@ -3868,7 +3886,7 @@ function renderSide() {
     <div class="tf-fol" title="${folTip}"><div class="lbl"><span>Follia${ml ? ` · ${MAD_IC[ml - 1]} ${MAD_N[ml - 1]}` : ''}</span><span>${p.fol}</span></div>${folBar}
       ${nextAt && nextAt - p.fol <= 12 ? `<div class="folnext">⚠ ${MAD_N[ml]} tra ${nextAt - p.fol}</div>` : ''}</div>
     <div class="tf-aza" title="Sale con le carte potenti e certi effetti nemici. A 100 perdi la partita."><div class="lbl"><span>Aza</span><span>${p.aza} / 100</span></div>${bar('var(--aza)', p.aza)}</div>
-    <div class="hpw"><div class="meds">${p.runes.map(r => `<div class="hm" data-hrune="${r}"><button class="medal${lvOf(r) && canAct ? ' rdy' : ''}" data-act="hero" data-rune="${r}" ${lvOf(r) && canAct ? '' : 'disabled'}
+    <div class="hpw"><div class="meds">${p.runes.map(r => `<div class="hm" data-hrune="${r}"><button class="medal${lvOf(r) && canAct ? ' rdy' : ''}${heroSelNow() === r ? ' sel' : ''}" data-act="hero" data-rune="${r}" ${(heroTap() ? canAct : lvOf(r) && canAct) ? '' : 'disabled'}
       style="--t:${p.therm[r] / THERM_MAX * 100};--rc:${GOD[r].color}"><span>${GOD[r].icon}</span><small>Lv ${lvOf(r)} · ${p.therm[r]}/${THERM_MAX}</small></button></div>`).join('')}</div>
       <p id="hpdesc" class="${p.runes.some(r => lvOf(r)) ? '' : 'dim'}">${p.runes.some(r => lvOf(r)) ? heroDesc(ready) : 'Gioca carte di una Runa per caricarne il potere.'}</p></div>
     ${rules().length ? `<div class="edict" title="Tessuto della Realtà: le regole attive, una volta per turno ciascuna.">${ed}</div>` : ''}
@@ -3891,8 +3909,10 @@ function handOverlap(n) {
 function renderArena() {
   const e = G.e, p = G.p, myTurn = G.phase === 'player';
   const hint = UI.sel ? `<div class="hint">${UI.sel.prompt} (${UI.sel.picked.length}/${UI.sel.need}) <button class="btn" data-act="cancel">Annulla</button></div>` : '';
+  const hs = heroSelNow(); if (!hs) UI.heroSel = null;
+  const legend = hs ? `<div class="herolg" style="--rc:${GOD[hs].color}"><p>${GOD[hs].icon} ${heroDesc(hs)}${lvOf(hs) ? '' : ' <i>(non ancora carico)</i>'}</p><div class="lgb">${lvOf(hs) ? `<button class="btn" data-act="herogo" data-rune="${hs}">Usa</button>` : ''}<button class="btn" data-act="herocancel">Annulla</button></div></div>` : '';
   const drew = UI.lastDeck !== undefined && p.deck.length < UI.lastDeck; UI.lastDeck = p.deck.length;
-  $('#arena').innerHTML = `${hint}<i class="candle c1"></i><i class="candle c2"></i><i class="candle c3"></i><i class="candle c4"></i>
+  $('#arena').innerHTML = `${hint}${legend}<i class="candle c1"></i><i class="candle c2"></i><i class="candle c3"></i><i class="candle c4"></i>
     <div class="necro${drew ? ' dr' : ''}${p.deck.length ? '' : ' empty'}" data-act="deck" title="Il tuo Necronomicon: ${p.deck.length} pagine da pescare. Clic per sfogliarlo."><span class="eye">${godIcon('avarizia')}</span><b>${p.deck.length}</b><small>pagine</small></div>
     <div class="urn" title="Braciere: ${p.discard.length} carte bruciate"><span>🔥</span><b>${p.discard.length}</b></div>
     <div class="ehead">
@@ -4313,7 +4333,12 @@ document.addEventListener('click', e => {
   if (act) {
     const a = act.dataset.act;
     if (a === 'tipok') tutNext(); else if (a === 'tipoff') { lsSet('tls_tut', 'off'); UI.tip = null; UI.tipQ = []; render(); }
-    else if (a === 'end') endTurn(); else if (a === 'hero') useHero(act.dataset.rune); else if (a === 'cancel') UI.cancel();
+    else if (a === 'end') endTurn(); else if (a === 'hero') { const r = act.dataset.rune;
+      if (!heroTap()) useHero(r);
+      else if (UI.heroSel === r) { if (lvOf(r)) useHero(r); else { UI.heroSel = null; render(); } }   // 2° tap: gioca (se carico)
+      else { UI.heroSel = r; render(); } }                                                          // 1° tap: legenda
+    else if (a === 'herogo') useHero(act.dataset.rune); else if (a === 'herocancel') { UI.heroSel = null; render(); }
+    else if (a === 'cancel') UI.cancel();
     else if (a === 'pos') setPosture(+act.dataset.uid, act.dataset.mode);
     return;
   }
