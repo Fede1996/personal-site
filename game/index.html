@@ -889,6 +889,11 @@ body.compact .lastact .la:nth-last-child(n+4),body.narrow .lastact .la:nth-last-
 body.compact #map{overflow-x:hidden;overflow-y:auto;justify-content:flex-start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--viola-l) transparent}
 body.compact #map::-webkit-scrollbar{width:calc(14px*var(--tz,1))}body.compact #map::-webkit-scrollbar-thumb{background:var(--viola-l);border-radius:8px;border:2px solid #1a102c}body.compact #map::-webkit-scrollbar-track{background:#ffffff10}
 body.compact #map>*{flex:none}
+/* Mobile: stati delle creature (Pausa, Attacco, Difesa, Paral., Vuln.) solo icone */
+body.compact .mn .badge .bl,body.narrow .mn .badge .bl{display:none}
+.mn .badge .bl{font-style:normal}
+/* Mobile: niente nome del nemico (e' coperto dalle creature) */
+body.compact .ehead .hero .ribbon,body.narrow .ehead .hero .ribbon{display:none}
 </style>
 </head>
 <body data-portal="none">
@@ -3802,8 +3807,8 @@ function withBridge(html) { return html.replace(/<\/div>\s*$/, '<i class="hbridg
 function boardCard(c, side) {
   const d = eff(c, side), ref = 'c:' + c.uid, mineC = side === 'p';
   const ready = mineC && G.phase === 'player' && !UI.sel && canAttack(c);
-  const st = c.posture === 'rest' ? ['<span class="stat-zz">💤 Pausa</span>']
-    : [c.posture === 'atk' ? '⚔ Attacco' : '🛡 Difesa', ...(c.stunned || c.par ? ['<span class="stat-zz">😵 Paral.</span>'] : []), ...(c.vuln > 0 ? ['<span class="stat-vu">🎯 Vuln.</span>'] : [])];
+  const st = c.posture === 'rest' ? ['<span class="stat-zz">💤<i class="bl"> Pausa</i></span>']
+    : [c.posture === 'atk' ? '⚔<i class="bl"> Attacco</i>' : '🛡<i class="bl"> Difesa</i>', ...(c.stunned || c.par ? ['<span class="stat-zz">😵<i class="bl"> Paral.</i></span>'] : []), ...(c.vuln > 0 ? ['<span class="stat-vu">🎯<i class="bl"> Vuln.</i></span>'] : [])];
   const ctrl = mineC && c.posture !== 'rest' && !c.acted && G.phase === 'player' && !UI.sel
     ? `<div class="pbtn"><button data-act="pos" data-uid="${c.uid}" data-mode="atk" class="${c.posture === 'atk' ? 'on' : ''}" ${c.stunned ? 'disabled' : ''} title="Attacco">⚔</button>
        <button data-act="pos" data-uid="${c.uid}" data-mode="def" class="${c.posture === 'def' ? 'on' : ''}" ${c.vuln > 0 ? 'disabled' : ''} title="Difesa">🛡</button></div>` : '';
