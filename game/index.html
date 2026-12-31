@@ -875,6 +875,13 @@ body.compact #bprev .card .ty,body.compact .modal .card .ty{display:none}       
 .gx .ei{width:1.1em;height:1.1em}
 .arr .ei{width:1.8em;height:1.8em}
 .rchip .ei,.rar .ei{width:1.05em;height:1.05em;vertical-align:-.15em}
+/* ---- Mobile: cerchietti del mana scalati col testo, niente curva di mana, niente barra vita sulle creature ---- */
+.pack li .c{flex:none;box-sizing:border-box;width:calc(20px*var(--tz,1));height:calc(20px*var(--tz,1));line-height:1}
+body.compact #bprev .pvcurve .cbars,body.compact #bprev .pvcurve .cx,body.narrow #bprev .pvcurve .cbars,body.narrow #bprev .pvcurve .cx,body.compact .curve .cbars,body.compact .curve .cx,body.narrow .curve .cbars,body.narrow .curve .cx{display:none}
+body.compact .mn .hpbar,body.narrow .mn .hpbar{display:none}
+/* Il campo non deve mai "scivolare" verso il giocatore: i contenitori di gioco ritagliano (clip) e non sono scorrevoli nemmeno da focus/selezione */
+body.compact #arena,body.narrow #arena,body.touch #arena{overflow:clip;touch-action:none}
+body.compact #game,body.compact #app,body.compact main,body.narrow #game,body.narrow #app,body.narrow main,body.touch #game,body.touch #app,body.touch main{overflow:clip}
 </style>
 </head>
 <body data-portal="none">
@@ -4305,6 +4312,8 @@ document.addEventListener('keydown', e => {
   if (UI.dlg) { if ([' ', 'Enter', 'ArrowRight'].includes(e.key)) { e.preventDefault(); dlgNext(); } else if (e.key === 'Escape') dlgEnd(); return; }
   if (e.key === 'Escape') UI.cancel();
 });
+/** Rete di sicurezza mobile: se un contenitore "hidden" viene scorso da browser (focus, selezione, barra indirizzi), lo riporta a zero cosi il campo non scende verso il giocatore. */
+document.addEventListener('scroll', e => { const t = e.target; if (t === document || t === document.documentElement || t === document.body) { if (scrollY || scrollX) scrollTo(0, 0); } else if (t && t.id && /^(arena|game|app)$/.test(t.id) || (t && t.tagName === 'MAIN')) { t.scrollTop = 0; t.scrollLeft = 0; } }, true);
 /** Android: prova schermo intero + blocco orizzontale (funziona solo dopo un tocco dell'utente). Se il browser rifiuta, resta il pulsante «Continua comunque». */
 function goLandscape() {
   const d = document.documentElement, rf = d.requestFullscreen || d.webkitRequestFullscreen, fs = rf ? rf.call(d) : Promise.reject();   // iPhone Safari non lo supporta: resta «Continua comunque»
