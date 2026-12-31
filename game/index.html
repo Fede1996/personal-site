@@ -882,9 +882,8 @@ body.compact .mn .hpbar,body.narrow .mn .hpbar{display:none}
 /* Il campo non deve mai "scivolare" verso il giocatore: i contenitori di gioco ritagliano (clip) e non sono scorrevoli nemmeno da focus/selezione */
 body.compact #arena,body.narrow #arena,body.touch #arena{overflow:clip;touch-action:none}
 body.compact #game,body.compact #app,body.compact main,body.narrow #game,body.narrow #app,body.narrow main,body.touch #game,body.touch #app,body.touch main{overflow:clip}
-/* Mobile: il riquadro "Ha appena fatto" non occupa spazio nel layout (prima allungava la testata nemica e spingeva tutto il campo verso il giocatore a ogni attacco) */
-body.compact .ehead .lastact,body.narrow .ehead .lastact{position:absolute;right:6px;top:6px;max-width:34%;min-width:0;max-height:calc(100% - 6px);overflow:hidden;pointer-events:none;z-index:4;font-size:calc(11px*var(--tz,1))}
-body.compact .lastact .la:nth-last-child(n+4),body.narrow .lastact .la:nth-last-child(n+4){display:none}
+/* Mobile: il riquadro "Ha appena fatto" e' nascosto (c'e' il riepilogo a destra; prima allungava la testata nemica e spingeva giu' il campo a ogni attacco) */
+body.compact .ehead .lastact,body.narrow .ehead .lastact{display:none}
 /* Mobile: la mappa ha righe di altezza fissa e scorre in verticale (barra a lato) */
 body.compact #map{overflow-x:hidden;overflow-y:auto;justify-content:flex-start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--viola-l) transparent}
 body.compact #map::-webkit-scrollbar{width:calc(14px*var(--tz,1))}body.compact #map::-webkit-scrollbar-thumb{background:var(--viola-l);border-radius:8px;border:2px solid #1a102c}body.compact #map::-webkit-scrollbar-track{background:#ffffff10}
