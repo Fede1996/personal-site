@@ -471,6 +471,21 @@ body.compact .rl-modal .rules h3{font-size:calc(17px*var(--tz,1));margin:8px 0 1
 body.compact .rl-tab{font-size:calc(14px*var(--tz,1));padding:3px 11px}
 @media (orientation:portrait){body.narrow .rl-modal .rules{font-size:20px;line-height:1.45}body.narrow .rl-modal .rules h3{font-size:28px}body.narrow .rl-tab{font-size:22px;padding:8px 16px}body.narrow .rl-modal h2{font-size:44px}body.narrow .rl-modal .rules{height:calc(var(--H)*.62)}body.narrow .rl-modal .btn{font-size:18px;padding:10px 18px}}
 .btn.sm{padding:5px 14px;font-size:calc(13px*var(--tz,1))}
+/* regolamento su telefono/tablet: il pannello vive fuori da #app (non scalato), quindi dimensioni in px reali e niente --z/--tz */
+@media (max-width:900px),(max-height:560px),(pointer:coarse){
+#overlay .rl-modal{transform:none;width:min(720px,calc(100vw - 16px));max-width:none;height:auto;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:12px 14px;gap:8px;box-sizing:border-box;overflow:hidden}
+#overlay .rl-modal h2{font-size:26px;line-height:1.1;margin:0}
+#overlay .rl-modal .rl-tabs{gap:6px;justify-content:flex-start}
+#overlay .rl-modal .rl-tab{font-size:15px;padding:5px 12px;flex:0 0 auto}
+#overlay .rl-modal .rules{flex:1 1 auto;min-height:0;height:auto;max-height:none;font-size:15px;line-height:1.45;padding-right:6px}
+#overlay .rl-modal .rules h3{font-size:19px;margin:10px 0 2px}
+#overlay .rl-modal .rl-in{columns:1}
+#overlay .rl-modal .brow{gap:8px;flex-direction:row;flex-wrap:nowrap;width:100%}
+#overlay .rl-modal .brow .btn,#overlay .rl-modal .brow .btn.sm{width:auto;flex:1 1 150px;max-width:220px;min-height:40px;padding:0 10px;font-size:14px;white-space:normal}
+}
+@media (min-width:700px){#overlay .rl-modal{width:min(900px,calc(100vw - 16px))}}
+@media (orientation:portrait){#overlay .rl-modal{max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);margin-bottom:64px}}   /* lascia libera la barra audio/glossario in basso */
+@media (max-height:560px){#overlay .rl-modal{padding:8px 12px;gap:6px}#overlay .rl-modal h2{font-size:20px}#overlay .rl-modal .rl-tab{font-size:13px;padding:3px 10px}#overlay .rl-modal .rules{font-size:14px;line-height:1.4}#overlay .rl-modal .rules h3{font-size:17px;margin:8px 0 1px}#overlay .rl-modal .brow .btn,#overlay .rl-modal .brow .btn.sm{min-height:32px;font-size:13px}}
 .btnrow{display:flex;gap:6px}.btnrow .btn{flex:1;padding:5px 4px;white-space:nowrap}
 .btn.quit{background:linear-gradient(#a8443a,#7a1a14 60%,#5a120d);box-shadow:0 3px 0 #3a0b08,0 6px 14px #0008,inset 0 1px 0 #fff4}
 
@@ -582,22 +597,22 @@ body.jportal::after{animation:jportal 1.1s}
 /* icone su fondo scuro: il contorno scuro delle SVG sparisce, quindi alone chiaro + dimensione adeguata */
 .kws i{overflow:hidden}.kws i .ei{width:1.15em;height:1.15em;vertical-align:middle}
 .kws i .ei>.ico,.gic .ei>.ico{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fffa)}
-.gic .ei{width:1.3em;height:1.3em}
+.gic .ei{width:22px;height:22px;display:grid;place-items:center;vertical-align:baseline}.gic .ei>.ico,.gic .ei>svg{width:100%;height:100%;display:block}.gic .bn{font-size:17px;line-height:1}
 #gloss{position:fixed;inset:0;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box;z-index:80;display:none;align-items:center;justify-content:center;background:#05020dcc;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #gloss.on{display:flex}
 .gpanel{width:min(900px,100%);max-height:100%;min-height:0;display:flex;flex-direction:column;border-radius:18px;background:var(--crema);color:#2a1a4a;border:4px solid #6b4aa8;box-shadow:0 20px 60px #000}
 .ghead{display:flex;gap:10px;align-items:center;padding:10px clamp(8px,2.5vw,16px);border-bottom:2px solid #d8c9f0}
 .ghead h2{margin:0;font-family:var(--serif);font-weight:normal;font-size:clamp(17px,4.5vw,24px);white-space:nowrap;color:#4a2d86;flex:none}
-.ghead input{flex:1;min-width:0;padding:6px 12px;border-radius:12px;border:2px solid #b9a4e0;font-size:max(16px,calc(14px*var(--tz,1)));background:#fff;color:#2a1a4a}
-.gx{flex:none;border:0;background:#4a2d86;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:calc(15px*var(--tz,1))}
+.ghead input{flex:1;min-width:0;padding:6px 12px;border-radius:12px;border:2px solid #b9a4e0;font-size:16px;background:#fff;color:#2a1a4a}
+.gx{flex:none;border:0;background:#4a2d86;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px}
 .gbody{overflow:auto;overscroll-behavior:contain;padding:6px clamp(8px,2.5vw,16px) 10px}.gbody h3{margin:12px 0 6px;font-family:var(--serif);font-weight:normal;color:#4a2d86;font-size:19px;border-bottom:1px solid #d8c9f0}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:6px 12px}
 .gi{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:10px;border:2px solid transparent}.gi.hl{border-color:#ffb020;background:#fff6dc;animation:pul .6s 3 alternate}
-.gic{flex:none;width:clamp(30px,8vw,34px);height:clamp(30px,8vw,34px);border-radius:50%;background:#1a102c;display:grid;place-items:center;font-size:calc(17px*var(--tz,1));line-height:1;color:#f3e8ff;border:2px solid #6b4aa8;overflow:hidden;position:relative}
+.gic{flex:none;width:clamp(30px,8vw,34px);height:clamp(30px,8vw,34px);border-radius:50%;background:#1a102c;display:grid;place-items:center;font-size:17px;line-height:1;color:#f3e8ff;border:2px solid #6b4aa8;overflow:hidden;position:relative;box-sizing:border-box}
 /* Doppio attacco: icona vettoriale dedicata (twice in art.js), niente più badge ×2 */
 .gi b{font-size:16px}.gi p{margin:1px 0 0;font-size:14.5px;line-height:1.35;color:#4a3a6a}
 @media (max-height:480px){.gfoot{display:none}.ghead{padding-block:6px}}
-.gfoot{padding:6px clamp(8px,2.5vw,16px) 10px;font-size:calc(12.5px*var(--tz,1));color:#6a5a8a;border-top:2px solid #d8c9f0}
+.gfoot{padding:6px clamp(8px,2.5vw,16px) 10px;font-size:12.5px;color:#6a5a8a;border-top:2px solid #d8c9f0}
 
 /* =====================================================================================================
    v3 — TEMA RITUALE: carte = pergamene, mazzo = Necronomicon, campo = tavolo rituale; Follia a soglie;
