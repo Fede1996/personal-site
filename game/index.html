@@ -816,6 +816,10 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 .mapgrid .node.rar-x{box-shadow:none}
 .mapgrid .node .rtag{position:absolute;left:5px;top:1px;font-size:12.5px;font-weight:700;text-shadow:0 1px 2px #000}
 .bdg i.rbd{border:1px solid;background:#0006}
+/* Desktop: la stanza attuale/raggiungibile mostra le etichette (Scontro, Imboscata, grado…): se non ci stanno nell'altezza fissa il riquadro cresce verso il basso invece di farle uscire */
+.mapgrid .node.go,.mapgrid .node.here{height:auto!important;min-height:var(--nh);padding-bottom:7px;z-index:3}
+body:not(.compact) .mapgrid .node .bdg{gap:3px 4px;max-width:100%}
+body:not(.compact) .mapgrid .node b{overflow-wrap:anywhere}
 .heat{display:inline-block;letter-spacing:2px;font-size:calc(15px*var(--tz,1));line-height:1;color:#ff4a3a;vertical-align:middle;cursor:help;filter:drop-shadow(0 0 3px #ff3b2f66)}.heat .off{opacity:.22;filter:grayscale(1)}
 .heat.h3,.heat.h4{filter:drop-shadow(0 0 5px #ff3b2f)}.heat.h5{filter:drop-shadow(0 0 7px #ff1a1a);animation:pul .5s infinite alternate}
 .heatn{color:#ff8a7a;font-weight:700}
@@ -911,6 +915,17 @@ body.compact .ehead .lastact,body.narrow .ehead .lastact{display:none}
 body.compact #map{overflow-x:hidden;overflow-y:auto;justify-content:flex-start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--viola-l) transparent}
 body.compact #map::-webkit-scrollbar{width:calc(14px*var(--tz,1))}body.compact #map::-webkit-scrollbar-thumb{background:var(--viola-l);border-radius:8px;border:2px solid #1a102c}body.compact #map::-webkit-scrollbar-track{background:#ffffff10}
 body.compact #map>*{flex:none}
+/* Mappa: header (titolo, statistiche, valute, pulsanti) e barra dei Cultisti restano fissi; scorrono solo le stanze. Su desktop scorre in verticale quando non entra. */
+body:not(.compact) #map{overflow-x:hidden;overflow-y:auto;justify-content:flex-start;scrollbar-width:thin;scrollbar-color:var(--viola-l) transparent}
+#map>*{flex:none}
+body #app #map{padding-top:0;padding-bottom:0}
+body.compact .mapgrid .node.go,body.compact .mapgrid .node.here{padding:3px 3px 6px}
+body.compact .mapgrid .node .bdg{width:100%;gap:2px}body.compact .mapgrid .node .bdg i{max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+#map .mhead{position:sticky;top:0;z-index:30;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0 10px;background:linear-gradient(#150b24 0,#150b24f2 80%,#150b2400)}
+#map .behind{position:sticky;bottom:0;z-index:30;width:100%;margin:0;padding:4px 0 12px;background:linear-gradient(#150b2400,#150b24f2 30%)}
+#map .mapgrid{margin-top:auto;margin-bottom:auto}
+.endlbox{margin:10px 0 4px;padding:8px 10px;border:1px dashed #5a3a1a99;border-radius:12px;background:transparent}.endlbox .btn{border-color:#ffe27a;color:#ffe27a}.endlbox .btn small{opacity:.8;font-size:.75em}.endlbox p{margin:6px 0 0;color:#3a2412}.endlbox small{color:inherit}
+#map h1 .endl{font-size:.45em;color:#ffe27a;border:1px solid #ffe27a88;border-radius:999px;padding:1px 8px;vertical-align:middle;font-family:var(--sans,inherit);white-space:nowrap}
 /* Mobile: stati delle creature (Pausa, Attacco, Difesa, Paral., Vuln.) solo icone */
 body.compact .mn .badge .bl,body.narrow .mn .badge .bl{display:none}
 .mn .badge .bl{font-style:normal}
@@ -1522,7 +1537,7 @@ const tal = id => talAll()[id] || 0;
 const fragGet = () => metaGet().frag || 0;
 const talOk = id => { const t = TALENTS[id]; return !t.req || tal(t.req) >= 1; };
 /** Frammenti guadagnati a fine run: scontri vinti e tappe raggiunte contano anche se perdi; la vittoria dà un bonus grosso. */
-const fragGain = (win, R) => Math.max(3, 2 * (R ? R.combats : 0) + 2 * (R ? R.stage : 0) + (win ? 30 : 0));
+const fragGain = (win, R) => Math.max(3, 2 * (R ? R.combats : 0) + 2 * (R ? R.stage + 8 * (R.cyc || 0) : 0) + (win ? 30 : 0));
 function talBuy(id) {
   const t = TALENTS[id], r = tal(id); if (r >= t.cost.length || !talOk(id) || fragGet() < t.cost[r]) return;
   metaSet({ frag: fragGet() - t.cost[r], tal: { ...talAll(), [id]: r + 1 } }); renderTalents();
@@ -1571,14 +1586,13 @@ const S = side => side === 'p' ? G.p : G.e;
 const foe = side => side === 'p' ? 'e' : 'p';
 const maxHp = () => 100 - G.p.fol;
 const curFol = () => G ? G.p.fol : (RUN ? RUN.fol : START.fol);
-const maxTier = d => 1 + (d.runes || []).length;       // limite potenziamenti: 1 + Rune richieste
 const isMad = c => !!eff(c).mxl;
 
 /** Mutazioni del Calderone: una sola mutazione per carta, permanente. ok = carte su cui si può impiantare. */
 const GRAFTS = {
   carne:  { n: 'Carne Nuova',     ic: '🥩', t: '+2/+2, ma giocarla costa Follia +2.', ok: d => d.t === 'c' },
-  ali:    { n: 'Ali di Pergamena', ic: '🪽', t: 'Impeto: può attaccare subito.', ok: d => d.t === 'c' },
-  cera:   { n: 'Pelle di Cera',   ic: '🕯️', t: 'Egida: ignora il primo danno.', ok: d => d.t === 'c' },
+  ali:    { n: 'Ali di Pergamena', ic: '🪽', t: 'Impeto: può attaccare subito (si somma al glifo, non lo sostituisce).', ok: d => d.t === 'c' },
+  cera:   { n: 'Pelle di Cera',   ic: '🕯️', t: 'Egida: ignora il primo danno (si somma al glifo, non lo sostituisce).', ok: d => d.t === 'c' },
   zanna:  { n: 'Zanna Nera',      ic: '🦷', t: 'Sanguisuga: Cura il tuo eroe pari ai danni inflitti.', ok: d => d.t === 'c' },
   lingua: { n: 'Lingua Doppia',   ic: '👅', t: 'Doppio attacco: colpisce due volte per turno.', ok: d => d.t === 'c' },
   osso:   { n: 'Osso Cavo',       ic: '<span class="bn">🦴</span>', t: 'Costa 1 Mana in meno.', ok: d => d.cost > 0 },
@@ -1603,7 +1617,7 @@ function modded(d, c) {
   if (c.st) { m.cost += 1; m.st = c.st; }          // Macchiata: +1 Mana
   const g = c.gr;
   if (g === 'carne' && d.t === 'c') { m.atk += 2; m.hp += 2; m.fol = (m.fol || 0) + 2; }
-  else if (g === 'ali') m.glyph = 'impeto'; else if (g === 'cera') m.glyph = 'egida'; else if (g === 'zanna') m.drain = true;
+  else if (g === 'ali') { if (m.glyph !== 'impeto') m.impetoX = true; } else if (g === 'cera') { if (m.glyph !== 'egida') m.egidaX = true; } else if (g === 'zanna') m.drain = true;
   else if (g === 'lingua') m.twice = true; else if (g === 'osso') m.cost = Math.max(0, m.cost - 1);
   else if (g === 'occhio') { m.eco = (m.eco || 0) + 1; m.aza = (m.aza || 0) + 3; }
   return m;
@@ -1728,7 +1742,7 @@ function eff(c, side = 'p', fol = curFol()) {
   return c.silenced ? silencedDef(r) : r;
 }
 /** Carta effettiva di una creatura Silenziata: solo corpo (ATK/PV), niente parole-chiave né effetti. */
-const silencedDef = d => ({ ...d, glyph: null, drain: false, twice: false, kwPar: false, ur: [], on: null, turn: null, eco: 0, heal: 0, regen: 0, silence: false, mx: null, txt: 'Silenziata: ha perso ogni effetto.' });
+const silencedDef = d => ({ ...d, glyph: null, impetoX: false, egidaX: false, drain: false, twice: false, kwPar: false, ur: [], on: null, turn: null, eco: 0, heal: 0, regen: 0, silence: false, mx: null, txt: 'Silenziata: ha perso ogni effetto.' });
 const name = (c, side) => eff(c, side).n;
 const portalAtk = side => (G.portal && G.portal.id === 'abisso' && G.portal.owner === side) ? 1 : 0;
 const edictAtk = side => (side === 'p' && RUN && G && rules().some(r => r.w === 'always' && r.e === 'atkaura' && condOk(r.s))) ? 1 : 0;
@@ -2401,6 +2415,8 @@ function kwKeys(d, c, side) {
   const k = [];
   if (d.glyph && GL[d.glyph]) k.push(d.glyph); else if (d.kwPar) k.push('paralisi');
   if (d.t === 'c' && d.glyph === 'egida' && c && !c.shield) k.splice(k.indexOf('egida'), 1);       // Egida già consumata
+  if (d.impetoX && !k.includes('impeto')) k.push('impeto');
+  if (d.egidaX && !k.includes('egida') && !(d.t === 'c' && c && !c.shield)) k.push('egida');   // Egida di Cera si somma al glifo; sparisce quando è consumata
   if (d.drain) k.push('sanguisuga'); if (d.twice) k.push('twice');
   if (d.ur && d.ur.length && !k.includes('ultimo')) k.push('ultimo');
   if (d.eco && !k.includes('eco')) k.push('eco');
@@ -2682,7 +2698,7 @@ function useHero(r) {
 function startCombat(type, skipDlg) {
   uidSeq = 0;
   if (!skipDlg && (type === 'boss' || type === 'ambush')) return dialog(type === 'boss' ? LINES.boss : LINES.ambush, () => startCombat(type, true));
-  const tier = RUN.stage < 3 ? 0 : 1;
+  const tier = RUN.stage < 3 && !(RUN.cyc > 0) ? 0 : 1;
   const base = ENEMIES[type === 'boss' ? 2 : rpick(ENEMY_TIERS[tier])];
   const R = type === 'combat' ? rarNum(RUN.cur && RUN.cur.rar) : 1;                                // grado del nodo: scala PV e ATK dei nemici
   const elite = type === 'combat' && RUN.cur && (RUN.cur.type === 'elite' || (R >= 5 && RUN.cur.type !== 'evento'));
@@ -2694,6 +2710,7 @@ function startCombat(type, skipDlg) {
   if (type === 'ambush' && RUN.amb && RUN.amb.dis === 'pen') { runFol(5); runAza(8); }          // Imboscata: penalità a Follia e Aza prima dello scontro
   const tut = type === 'combat' && !!RUN.firstFight; if (tut) { RUN.firstFight = 0; en = { ...en, hp: Math.min(en.hp, 22) }; }   // primo scontro guidato: nemico debole, niente orologio
   if (!tut) en = { ...en, hp: Math.round(en.hp * (type === 'boss' ? DIFF.boss : DIFF.hp) * (1 - .04 * tal('stealth'))) };       // difficoltà base, attenuata dal talento Passo Felpato
+  if (cyc() && !tut) en = { ...en, hp: Math.round(en.hp * (1 + ENDLESS.hp * cyc())) };                  // Modalità Infinita: PV nemici in crescita per ciclo (in più dei gradi dei nodi)
   const deck = shuffle(RUN.deck.map(mk));
   const cheap = deck.filter(c => { const d = eff(c); return d.cost <= 2 && !d.blood && !d.disc && !d.tg && d.t !== 'p'; }).slice(0, 2);
   cheap.forEach(c => deck.push(deck.splice(deck.indexOf(c), 1)[0]));          // mano iniziale giocabile
@@ -2704,7 +2721,7 @@ function startCombat(type, skipDlg) {
     e: { name: en.name, icon: en.icon, por: en.por || 'cultista', hp: en.hp, maxHp: en.hp, mana: 0, cap: 0, turns: 0, fat: 0, deck: shuffle(en.deck.map(id => mk({ id }))), hand: [], discard: [], board: [] },
   };
   const gB = type === 'combat' ? (R >= 4 ? 1 : 0) + (R >= 6 ? 1 : 0) : 0, dB = !tut && RUN.stage >= DIFF.atkFrom ? Math.max(0, DIFF.atk - tal('blunt')) : 0;
-  G.e.atkB = gB + dB;                                                                           // gradi alti: ATK +1 (+2 al grado 6); difficoltà: +1 dalla tappa 3, tolto dal talento Lame Smussate
+  G.e.atkB = gB + dB + Math.floor(cyc() / ENDLESS.atkEvery);                                                                           // gradi alti: ATK +1 (+2 al grado 6); difficoltà: +1 dalla tappa 3, tolto dal talento Lame Smussate
   if (gB) log(`Stanza di grado ${R} (${RARITIES[R].n}): le creature nemiche hanno ATK +${gB}.`, 'm');
   if (dB) log(`Il Culto è feroce: le sue creature hanno ATK +${dB}.`, 'm');
   const ck = !tut && RUN.clock && RUN.clock.base ? RUN.clock : null;
@@ -2799,7 +2816,7 @@ function commitPlay(c, d, ctx) {
   G.tutPlayed = true;
   if (d.t === 'c' && !G.tut) tutShow('rest');
   if (d.mxl) { sfx('fol'); if (!UI.fast) say('p', rpick(LINES.hero.madCard), 2600); log(`🌀 ${d.n}: ${MAD_N[d.mxl - 1]} (${MAD_IC[d.mxl - 1]}) — ${d.mxo.t}`, 'm'); }
-  if (d.t === 'c') { c.posture = d.glyph === 'impeto' ? 'def' : 'rest'; c.dmg = 0; c.shield = d.glyph === 'egida'; s.board.push(c); if (d.on) d.on('p', c); }
+  if (d.t === 'c') { c.posture = (d.glyph === 'impeto' || d.impetoX) ? 'def' : 'rest'; c.dmg = 0; c.shield = d.glyph === 'egida' || !!d.egidaX; s.board.push(c); if (d.on) d.on('p', c); }
   else if (d.t === 'p') { G.portal = { id: d.portal, owner: 'p' }; log(`Portale: ${PORTALS[d.portal]}.`, 'x'); s.discard.push(c); if (!UI.fast) document.body.dataset.portal = d.portal; juice('portal'); if (d.on) d.on('p', c); }
   else { d.fx('p', ctx.tgt); s.discard.push(c); }
   if (d.fol) addFol(d.fol, d.n);
@@ -2916,13 +2933,36 @@ function lootFor(type, Rg, isElite) {
   const elite = RUN.cur && RUN.cur.type === 'elite';
   return lootFor('combat', nodeR(), elite);                          // il bottino sale col grado del nodo
 }
+/** Cicli della Modalità Infinita già iniziati (0 = run normale). */
+const cyc = () => (RUN && RUN.cyc) || 0;
+/** Taratura della Modalità Infinita: +12% PV nemici per ciclo, ATK +1 ogni 2 cicli (dal 2°), i nodi salgono di mezzo grado per ciclo (che aggiunge PV +7% a grado e, dal grado 4, ATK). */
+const ENDLESS = { hp: .12, atkEvery: 2, grade: .5 };
+/** Boss sconfitto: la run è vinta. Si può concludere con il finale, oppure continuare in Modalità Infinita (sperimentale). */
+function bossWon() {
+  RUN.won = true; save();
+  const n = cyc();
+  options(n ? 'Il boss è caduto ancora' : 'La Pagina Bianca è stata scritta', n ? `Hai superato il ciclo ${n} della Modalità Infinita. Concludi qui, o affronta un altro ciclo.` : 'Hai vinto la run. Puoi concludere e vedere il tuo finale, oppure continuare.', [
+    { t: 'Concludi la run', d: 'Vittoria: finale e Frammenti per i Talenti.', fn: () => { closeModal(); runOver(true); } },
+    { t: '∞ Continua: Modalità Infinita (sperimentale)', d: `Nuova mappa, stesso mazzo. Parti con un draft di carte rare e un respiro (Follia −8, Aza −15, +30 PV, un po' di valute); poi i nemici crescono a ogni ciclo (+12% PV, ATK +1 ogni 2 cicli) e le stanze salgono di grado. Si va avanti finché non cadi: la vittoria è già tua. Bilanciamento ancora in prova.`, fn: startEndless },
+  ]);
+}
+/** Nuovo ciclo della Modalità Infinita: mappa nuova, difficoltà crescente (vedi cyc()). */
+function startEndless() {
+  closeModal();
+  RUN.cyc = cyc() + 1; RUN.guided = 0; RUN.firstFight = 0; RUN.won = true;
+  RUN.levels = genMap(); RUN.stage = 0; RUN.picks = []; RUN.hist = []; RUN.peek = -1; RUN.flip = 0; RUN.cult = genCult(); RUN.amb = null; RUN.cur = null; RUN.pz = -1; RUN.sgHeat = -1;
+  RUN.fol = Math.max(0, RUN.fol - 8); RUN.aza = Math.max(0, RUN.aza - 15); RUN.hp = Math.min(100 - RUN.fol, RUN.hp + 30);
+  RUN.wal.ink = (RUN.wal.ink || 0) + 4; RUN.wal.bone = (RUN.wal.bone || 0) + 2; RUN.wal.sigil = (RUN.wal.sigil || 0) + 1;
+  save();
+  draft(() => { showMap(); setTimeout(() => toast(`∞ Ciclo ${RUN.cyc} (sperimentale): i nemici sono più forti.`), 300); }, 4, 'Bottino del boss', Math.min(RAR_MAX - 1, 4 + (RUN.cyc > 2 ? 1 : 0)));   // un draft di carte rare per iniziare il ciclo
+}
 function winCombat() {
   const boss = G.type === 'boss', amb = G.type === 'ambush';
   if (G.loot && Object.keys(G.loot).length) { Object.entries(G.loot).forEach(([k, v]) => { RUN.wal[k] = (RUN.wal[k] || 0) + v; }); }
   const calm = boss ? 0 : (RUN.cur && RUN.cur.type === 'elite' ? 6 : 5) + (boss ? 0 : 2 * tal('calm'));                                              // respiro dopo lo scontro (tarato con un bot): Follia −5 (−6 élite), Aza −10, +18 PV
   RUN.fol = Math.max(0, G.p.fol - calm); RUN.hp = Math.min(100 - RUN.fol, G.p.hp + (boss ? 0 : 18 + 4 * tal('scar'))); RUN.aza = Math.max(0, G.p.aza - (boss ? 0 : 10)); RUN.combats++;
   G = null;
-  if (boss) return runOver(true);
+  if (boss) return bossWon();
   if (!amb && RUN.cur && RUN.cur.type === 'elite') heatAdd(1, 'Hai abbattuto un campione del Culto.');
   else if (!amb && RUN.combats % 3 === 0) heatAdd(1, 'Il Culto ha notato i tuoi scontri.');
   if (amb) {                                                                                    // Cultista respinto: bottino d'élite
@@ -2952,26 +2992,30 @@ function endingName(win, msg) {
   if (win) return (endingsEval().find(x => x.reqs.every(r => r.ok)) || { n: 'Pagina Scritta' }).n;
   return /Aza/.test(msg || '') ? "Pagina Divorata dall'Aza" : /Follia/.test(msg || '') ? 'Pagina Strappata dalla Follia' : /Tempo/.test(msg || '') ? 'Pagina Fuori Tempo' : 'Pagina Bianca';
 }
-function summaryHtml(win, msg) {
+function summaryHtml(win, msg, canEndless) {
   const st = RUN.st, ends = endingsEval();
   const got = endingName(win, msg);
   const near = win ? ends.filter(x => x.n !== got && !x.reqs.every(r => r.ok) && x.reqs.filter(r => !r.ok).every(r => r.close)) : [];
   const dis = Object.entries(st.dis).map(([r, n]) => `${GOD[r].icon}×${n}`).join(' ') || '—';
-  return `<h2>${win ? 'Run completata' : 'La pagina è bianca'}</h2><p>${win ? 'La Pagina Bianca è stata scritta.' : msg}</p>
+  return `<h2>${win ? 'Run completata' : 'La pagina è bianca'}</h2><p>${win ? 'La Pagina Bianca è stata scritta.' : msg}</p>${RUN.cyc ? `<p>∞ <b>Modalità Infinita</b> (sperimentale): ${win && msg ? msg : `ciclo ${RUN.cyc} concluso.`}</p>` : ''}
     <div class="fin"><small>Finale raggiunto</small><br><b>${got}</b></div>
     <div class="sumgrid">
       <div><small>Picco Follia</small><b>${st.peakFol}</b></div><div><small>Follia / Aza finali</small><b>${RUN.fol} / ${RUN.aza}</b></div><div><small>Scontri vinti</small><b>${RUN.combats}</b></div>
       <div><small>Scariche termometro</small><b>${dis}</b></div><div><small>Risonanze</small><b>${st.res}</b></div><div><small>Respinti · Fughe riuscite</small><b>${st.rep} · ${st.esc || 0}</b></div>
     </div>
     ${near.length ? `<div class="near"><b>Quasi-finali mancati</b><br>${near.map(x => `• ${x.n}: ${x.reqs.filter(r => !r.ok).map(r => `${r.t} (eri a ${r.now})`).join(', ')}`).join('<br>')}</div>` : ''}
+    ${canEndless ? '<div class="endlbox"><button class="btn" id="endlessGo">∞ Prova Endless <small>(sperimentale)</small></button><p><small>Continua con lo stesso mazzo su una mappa nuova, con nemici sempre più forti. La vittoria resta tua.</small></p></div>' : ''}
     <button class="btn" id="again">Nuova Run</button>
     ${FEEDBACK_URL ? `<p style="margin-top:10px">Com'è andata? <a class="btn sm fbk" href="${FEEDBACK_URL}" target="_blank" rel="noopener">💬 Lascia un feedback</a></p>` : ''}`;
 }
 function runOver(win, msg) {
+  let died = false;
+  if (!win && cyc() && RUN.won) { died = true; msg = `sei caduto nel ciclo ${cyc()}. ${msg || ''}`.trim(); win = true; }   // la vittoria sul primo boss è già acquisita
   clearSave();
-  const gain = fragGain(win, RUN);
-  { const m = metaGet(); metaSet({ wins: (m.wins || 0) + (win ? 1 : 0), best: Math.max(m.best || 0, RUN ? RUN.stage : 0), frag: (m.frag || 0) + gain }); }
-  const showSummary = () => modal(summaryHtml(win, msg).replace('<button class="btn" id="again">', `<p class="tl-gain">+<b>${gain}</b> Frammenti per i Talenti (totale ${fragGet()})</p><div class="brow"><button class="btn" id="tbtn">Talenti</button><button class="btn" id="again">`).replace(/Nuova Run<\/button>$/, 'Nuova Run</button></div>'), true);
+  const gain0 = fragGain(win, RUN), gain = Math.max(0, gain0 - ((RUN && RUN.paid) || 0)), newWin = win && !(RUN && RUN.paidWin);   // se la run prosegue in Endless dal finale, Frammenti e vittoria già dati non si contano due volte
+  if (RUN) { RUN.paid = gain0; if (win) RUN.paidWin = true; }
+  { const m = metaGet(); metaSet({ wins: (m.wins || 0) + (newWin ? 1 : 0), best: Math.max(m.best || 0, RUN ? RUN.stage + 8 * (RUN.cyc || 0) : 0), frag: (m.frag || 0) + gain }); }
+  const showSummary = () => modal(summaryHtml(win, msg, win && !died).replace('<button class="btn" id="again">', `<p class="tl-gain">+<b>${gain}</b> Frammenti per i Talenti (totale ${fragGet()})</p><div class="brow"><button class="btn" id="tbtn">Talenti</button><button class="btn" id="again">`).replace(/Nuova Run<\/button>$/, 'Nuova Run</button></div>'), true);
   dialog(LINES.endings[endingName(win, msg)], showSummary);
 }
 
@@ -3034,7 +3078,7 @@ const reachable = (i, j) => i === 0 || nl(RUN.levels[i - 1][RUN.picks[i - 1]]).i
 /** Rarità dinamica: cresce con la profondità, con un po' di fortuna e con Follia/Aza alte. */
 const rarOf = (n, i) => {                       // grado 1–6 del nodo: cresce con la riga (Atto), con la fortuna del nodo e con Follia/Aza/ricerca alte
   const ty = nt(n); if (ty === 'boss') return RUN.guided ? 4 : 6;
-  const sc = i * .65 + (n.seed || 0) + (RUN.fol >= 50 ? 1 : 0) + (RUN.aza >= 50 ? 1 : 0) + (heat() >= 3 ? 1 : 0), r = Math.min(RAR_MAX, 1 + Math.floor(sc));
+  const sc = i * .65 + cyc() * ENDLESS.grade + (n.seed || 0) + (RUN.fol >= 50 ? 1 : 0) + (RUN.aza >= 50 ? 1 : 0) + (heat() >= 3 ? 1 : 0), r = Math.min(RAR_MAX, 1 + Math.floor(sc));
   if (RUN.guided) return Math.min(3, r);                                          // prima run guidata: gradi bassi
   return ty === 'elite' ? Math.max(4, r) : r;
 };
@@ -3102,10 +3146,10 @@ function heatSabotage() {
   return opts.length ? rpick(opts)() : '';
 }
 
-function showMap() { closeModal(); G = null; setScreen('map'); renderMap(); }
+function showMap() { closeModal(); G = null; setScreen('map'); renderMap(); mapFocus(); }
 /** La mappa usa tutto lo spazio virtuale disponibile (larghezza e altezza della finestra dopo la scala). */
 let MAP_W = 880;
-const rowH = N => document.body.classList.contains('compact') ? 104 : clamp(Math.floor((VIEW.h - 178 - (RUN && RUN.guided ? 26 : 0)) / N), 40, 124), nodeH = N => Math.min(96, rowH(N) - 12);
+const rowH = N => document.body.classList.contains('compact') ? 104 : clamp(Math.floor((VIEW.h - 178 - (RUN && RUN.guided ? 26 : 0)) / N), 108, 124), nodeH = N => Math.min(96, rowH(N) - 12);
 function nodeBadges(n, i) {
   const b = [], rar = rarOf(n, i), ty = nt(n);
   if (ty === 'combat') b.push('<i>⚔ Scontro</i>');
@@ -3148,21 +3192,28 @@ function renderMap() {
     const hidden = !past && !vis(i), other = flip ? n.type : n.b;
     const known = past || R.peek >= i, oic = other ? `<span class="oth" title="Sul ${flip ? 'fronte' : 'rovescio'}: ${known ? NODES[other].n : 'ignoto'}">⟲${known ? NODES[other].ic : '?'}</span>` : '';
     const cls = ['node', 'rar-' + rar, hidden ? 'rar-x' : '', go ? 'go' : past ? (chosen ? 'chosen' : 'dim') : 'lock', here ? 'here' : '', hidden ? 'hid' : ''].join(' ');
-    return `<div class="${cls}" style="left:${x}px;top:${y - NODE_H / 2}px;width:${nw(i)}px;height:${NODE_H}px" ${go ? `data-node="${j}"` : ''} title="${hidden ? (fog ? 'La Nebbia nasconde questa stanza.' : 'Stanza ancora lontana: avvicinati per scoprirla.') : nd.d}">
+    return `<div class="${cls}" style="left:${x}px;top:${y - NODE_H / 2}px;width:${nw(i)}px;height:${NODE_H}px;--nh:${NODE_H}px" ${go ? `data-node="${j}"` : ''} title="${hidden ? (fog ? 'La Nebbia nasconde questa stanza.' : 'Stanza ancora lontana: avvicinati per scoprirla.') : nd.d}">
       ${hidden ? '' : `<span class="rtag" style="color:${RARITIES[rar].c}" title="Grado ${rar}: ${RARITIES[rar].n}">${RARITIES[rar].ic}${rar}</span>`}${hidden ? '' : oic}<div class="ic">${hidden ? '❓' : nd.ic}</div><b>${hidden ? 'Ignoto' : nd.n}</b>${hidden || !(go || here) ? '' : `<div class="bdg">${nodeBadges(n, i)}</div>`}</div>`;
   }).join('')).join('');
   const behind = R.cult.filter(c => c.r < 0), onMap = R.cult.filter(c => c.r >= 0);
   const cultOn = onMap.map(c => { const rr = Math.min(c.r, N - 1), cc = Math.min(c.c, L[rr].length - 1), p = xy(rr, cc); return `<div class="cult" style="left:${p.x - nw(rr) / 2 + 6}px;top:${p.y + NODE_H / 2 - 4}px" title="Cultista inseguitore">${cultMini()}</div>`; }).join('');
   $('#map').dataset.face = flip ? '1' : '0';
   $('#map').innerHTML = `
-    <div class="mtop"><h1>${flip ? 'Il Rovescio del Labirinto' : 'Il Labirinto delle Pagine'}</h1>
+    <div class="mhead"><div class="mtop"><h1>${flip ? 'Il Rovescio del Labirinto' : 'Il Labirinto delle Pagine'}${R.cyc ? ` <small class="endl" title="Modalità Infinita (sperimentale)">∞ ciclo ${R.cyc}</small>` : ''}</h1>
       <div class="mstats">PV ${R.hp}/${100 - R.fol} · Follia ${R.fol} · Aza ${R.aza}${fog ? ' · 🌫 Nebbia' : ''}<br>${heatHtml()} <b class="heatn">${HEAT_N[heat()]}</b> · <span title="${edictLabel()}">Tessuto: ${ed}</span> · Faccia: ${flip ? 'Rovescio ⟲' : 'Fronte'}</div>
       <div class="wal">${walHtml()}</div>
       <button class="btn" data-act="deck">Necronomicon (${R.deck.length})</button><button class="btn" data-act="rules">Regolamento</button><button class="btn quit" data-act="quit">Concludi run</button></div>
-    ${R.guided ? '<div class="guidebar">🎓 Prima run guidata: Ricercato e gradi alti sono spenti; dalla prossima run entrano in gioco, insieme ai Patti.</div>' : ''}
+    ${R.guided ? '<div class="guidebar">🎓 Prima run guidata: Ricercato e gradi alti sono spenti; dalla prossima run entrano in gioco, insieme ai Patti.</div>' : ''}</div>
     <div class="mapgrid" style="width:${MAP_W}px;height:${N * ROW_H}px"><svg width="${MAP_W}" height="${N * ROW_H}">${edges.join('')}</svg>${nodes}${cultOn}</div>
     <div class="behind">${behind.length ? `${behind.map(() => '<span class="cult">' + cultMini() + '</span>').join('')} Alle tue spalle: ${behind.map(c => `a ${R.stage - c.r} passi`).join(' e ')} (un passo in meno se riposi)` : onMap.length ? 'I Cultisti ti sono addosso: evita le stanze senza scontro (ti fermi e loro guadagnano un passo).' : 'Nessun Cultista ti insegue.'}</div>`;
-  if (document.body.classList.contains('compact')) { const m = $('#map'), t = m.querySelector('.node.here, .node.go'); if (t) m.scrollTop = Math.max(0, m.scrollTop + (t.getBoundingClientRect().top - m.getBoundingClientRect().top) / (VIEW.z || 1) - m.clientHeight / 2); }   // telefono: la mappa scorre e si centra sulla stanza attuale
+}
+/** Apertura della mappa: porta in vista la stanza del giocatore e le righe successive (verso l'alto). Header e barra dei Cultisti sono fissi: se ne tiene conto. */
+function mapFocus() {
+  const m = $('#map'); if (!m) return;
+  const cur = [...m.querySelectorAll('.node.here, .node.go')]; if (!cur.length) return;
+  const z = VIEW.z || 1, hb = m.querySelector('.behind'), lim = (hb ? hb.getBoundingClientRect().top : m.getBoundingClientRect().bottom) - 10 * z;
+  const lowest = cur.reduce((a, n) => Math.max(a, n.getBoundingClientRect().bottom), 0);
+  m.scrollTop = Math.max(0, m.scrollTop + (lowest - lim) / z);
 }
 /** Muove il giocatore sul nodo j della riga corrente: ritorna l'indice del Cultista che lo raggiunge (Imboscata) o -1. */
 function approach(i, j) {
@@ -3261,7 +3312,7 @@ function rulesDiff() {
 }
 function showRules() {
   const TABS = [
-    ['Combattimento', [['Obiettivo', `Attraversa ${RUN && RUN.levels ? RUN.levels.length : 8} tappe e sconfiggi la Pagina Bianca. Perdi se i PV arrivano a 0 o se l'<b>Aza</b> arriva a 100 (Azathoth si risveglia). Ogni run sconfitta o vinta ti dà <b>Frammenti</b> per i Talenti permanenti.`],
+    ['Combattimento', [['Obiettivo', `Attraversa ${RUN && RUN.levels ? RUN.levels.length : 8} tappe e sconfiggi la Pagina Bianca. Perdi se i PV arrivano a 0 o se l'<b>Aza</b> arriva a 100 (Azathoth si risveglia). Ogni run sconfitta o vinta ti dà <b>Frammenti</b> per i Talenti permanenti. Dopo la Pagina Bianca puoi anche proseguire nella <b>Modalità Infinita</b> (sperimentale, vedi «Progressione»).`],
       ['Follia e Aza in breve', `<b>Follia</b>: i tuoi PV massimi sono <b>100 − Follia</b> e a 50/65/80 le carte impazziscono. <b>Aza</b>: quanto manca al risveglio di Azathoth; a 100 perdi. Tutti i dettagli (cosa le fa salire e scendere, le soglie, la Nebbia) sono nella scheda <b>Follia, Aza e Nebbia</b>.`],
       ['Mana, Riserva e costi', `Ogni turno hai 1 Mana in più (max 10). Il Mana non speso va in <b>Riserva</b> (max 5). <b>Residuale X</b>: paga prima con la Riserva (fino a X), poi con il Mana; non sostituisce le Rune. <b>Costo in Sangue</b>: sacrifichi creature tue. <b>Costo di Scarto</b>: scarti carte dalla mano.`],
       ['La mano', `Puoi tenere al massimo <b>${MAX_HAND} carte</b> in mano. Una carta pescata (o rimandata in mano) quando la mano è piena viene <b>bruciata</b>: finisce nello scarto senza effetto. Gioca o scarta prima di pescare molto: Eco ed Evocazioni che pescano contano.`],
@@ -3281,19 +3332,20 @@ function showRules() {
       ['Cosa fa scendere l\'Aza', `Dopo ogni scontro vinto l'Aza scende di <b>10</b> (ma <b>non dopo un boss</b>, e non c'è recupero di PV). Poi: <b>Bere alla Sorgente della Purificazione</b> (Aza −10, Follia −5), l'evento <b>Rinuncia</b> (−15, ma perdi una carta a caso), il talento <b>Mente Fredda</b> (−3 di partenza per grado). L'Aza è quindi una risorsa da gestire a ritmo: salirà con le carte forti, ma i combattimenti la ripuliscono.`],
       ['Le soglie dell\'Aza', `<b>Aza ≥ 50</b>: le stanze della mappa diventano più rare (nemici più duri, bottino migliore). <b>Aza oltre 70</b>: scende la <b>Nebbia</b> (sotto). <b>Aza 100</b>: Azathoth si sveglia, la run finisce. A fine run, un'Aza finale ≥ 60 vale il finale «Pagina Divorata» in caso di vittoria.`],
       ['La Nebbia', `Quando l'Aza supera 70 la <b>Nebbia</b> avvolge il labirinto: nelle statistiche della mappa compare «🌫 Nebbia».<br><b>Sulla mappa</b>: non vedi più il tipo delle stanze della tappa successiva (vedi solo dove ti trovi); le stanze lontane restano «Ignoto» finché non ci arrivi. Le tessere dello Specchio e della Leva lontane sono nascoste. La Nebbia nasconde i nodi, <b>non i Cultisti</b>: li vedi sempre alle tue spalle.<br><b>Nella fuga</b> (minigioco dell'Imboscata): le tessere lontane dalla tua strada sono nascoste, vedi solo quelle vicine.<br>La Nebbia sparisce appena l'Aza torna a 70 o meno: vinci uno scontro (−10), bevi alla Sorgente o rinunci a una carta.`]]],
-    ['Mazzo e Rune', [['Rune e mazzo', `Scegli 3 Rune (puoi ripeterle), poi un pacchetto da 4 carte per ognuna (più 4 carte base: 16 in tutto). Una carta si gioca solo se hai <b>tutte</b> le sue Rune (da 1 a 3). Dopo ogni scontro scegli 1 carta su 3 da aggiungere.`],
+    ['Mazzo e Rune', [['Rune e mazzo', `Scegli 3 Rune (puoi ripeterle), poi un pacchetto da 4 carte per ognuna e un quarto pacchetto Fusione (o Maestria) da 4 carte: 16 carte, più 4 carte base = 20 in tutto. Una carta si gioca solo se hai <b>tutte</b> le sue Rune (da 1 a 3). Dopo ogni scontro scegli 1 carta su 3 da aggiungere.`],
       ['Poteri delle Rune', `Ogni Runa ha un termometro: sale di 1 per ogni carta di quella Runa che giochi, parte da 0 a ogni scontro. Con il medaglione esegui il potere del livello raggiunto (1-3) e azzeri quel termometro. Una Runa scelta 2 volte sale più in fretta (soglie 1·2·3 invece di 1·2·4); scelta 3 volte parte anche dal livello 1.<br><b>Su telefono/tablet</b> (niente mouse): un tap sul medaglione apre la <b>legenda</b> con cosa fa il potere e i pulsanti <b>Usa</b> e <b>Annulla</b>; un secondo tap sullo stesso medaglione lo gioca.`],
       ['Risonanza', `Se giochi due carte dello stesso Dio di fila nello stesso turno, il termometro di quel Dio sale di 1 in più. Se è già al massimo, la carta successiva costa 1 Mana in meno.`],
-      ['Valute, potenziamenti e fusioni', `Vincendo guadagni <span class="bn">🖋️</span> Inchiostro, <span class="bn">🦴</span> Ossa e <span class="bn">🔯</span> Sigilli. Allo <b>Scriptorium</b> li spendi per potenziare o copiare una carta; se non puoi permetterti nulla c'è sempre l'<b>Offerta di consolazione</b>. Al <b>Calderone</b> fondi due pergamene in una (creatura + creatura, incantesimo + incantesimo) o impianti un incantesimo come Evocazione di una creatura; la carta fusa eredita le tre follie di entrambe. Le <b>Mutazioni</b> (Carne, Ali, Cera, Zanna, Lingua, Osso, Occhio, Seme) aggiungono un tratto permanente.`],
+      ['Valute, potenziamenti e fusioni', `Vincendo guadagni <span class="bn">🖋️</span> Inchiostro, <span class="bn">🦴</span> Ossa e <span class="bn">🔯</span> Sigilli. Allo <b>Scriptorium</b> li spendi per potenziare o copiare una carta; se non puoi permetterti nulla c'è sempre l'<b>Offerta di consolazione</b>. Al <b>Calderone</b> fondi due pergamene in una (creatura + creatura, incantesimo + incantesimo) o impianti un incantesimo come Evocazione di una creatura (<span class="bn">🖋️</span>2 + <span class="bn">🦴</span>1 la Fusione, <span class="bn">🖋️</span>1 + <span class="bn">🦴</span>1 l'Impianto). Nella Fusione tra creature ATK e PV sono il valore maggiore + metà del minore, il costo sale, gli Eco si sommano (max 3), glifi e parole-chiave si uniscono (Impeto ed Egida restano entrambi) e le soglie di Follia delle due carte si uniscono; le due carte originali escono dal mazzo e potenziamenti e incisioni già fatti restano nelle statistiche. Le <b>Mutazioni</b> (<span class="bn">🖋️</span>3: una su 3 proposte, una per carta: Carne, Ali, Cera, Zanna, Lingua, Osso, Occhio, Seme) aggiungono un tratto permanente. La <b>Copia</b> costa <span class="bn">🖋️</span>3 (max 3 copie per carta).`],
       ['Rarità: 6 gradi', `Carte e stanze condividono la stessa scala: ${RARITIES.slice(1).map((x, i) => `<b class="rchip" style="color:${x.c};border-color:${x.c}">${x.ic} ${i + 1} ${x.n}</b>`).join(' ')}. Il grado di una carta è colorato sul bordo e nel badge in alto a destra. Allo Scriptorium l'<b>Ascensione</b> alza una carta di un grado (fino al 6°) migliorando stat o costo, senza chiedere Rune aggiuntive; prima di confermare vedi la carta Prima e Dopo affiancate. Il grado delle stanze cresce con la riga della mappa (e con Follia, Aza e ricerca): una stanza più rara ha nemici più duri (PV +7% per grado, ATK +1 dal 4°), bottino e draft più ricchi e più rari, e negli eventi, santuari, tavole e fucine ricompense migliori ma più rischio su Follia/Aza. Cliccando una stanza vedi un'anteprima di cosa cambia prima di entrare.`]]],
-    ['Labirinto', [['Mappa', `A ogni tappa scegli un nodo: <b>Combattimento</b>, <b>Scriptorium</b> (potenzia o copia), <b>Fossa dei Sacrifici</b> (rimuovi), <b>Tavola delle Incisioni</b> (Sangue, Scarto, Residuale), <b>Fucina dei Glifi</b> (parole-chiave), <b>Sorgente della Purificazione</b> (togli gli stati), <b>Santuario</b> (un Editto), <b>Bivio del Cultista</b> (rischio e ricompensa). La run si salva da sola.`],
+    ['Labirinto', [['Mappa', `A ogni tappa scegli un nodo: <b>Combattimento</b>, <b>Scriptorium</b> (potenzia o copia), <b>Fossa dei Sacrifici</b> (rimuovi), <b>Tavola delle Incisioni</b> (Sangue, Scarto, Residuale), <b>Fucina dei Glifi</b> (parole-chiave), <b>Sorgente della Purificazione</b> (togli gli stati), <b>Santuario</b> (un Editto), <b>Bivio del Cultista</b> (rischio e ricompensa). La run si salva da sola.<br><b>Navigare la mappa</b>: l'intestazione in alto (PV, Follia, Aza, Ricercato, valute e pulsanti) e la riga dei Cultisti in basso restano sempre visibili; le stanze scorrono in verticale (rotella, trascinamento o scorrimento col dito) se non entrano nello schermo. Quando la mappa si apre ti trovi già sulla tua stanza, con le righe successive sopra. Le stanze raggiungibili mostrano le loro etichette (Scontro, Imboscata, grado, regole…) e si allargano per contenerle; tocca o clicca una stanza per l'anteprima prima di entrare.`],
       ['Il labirinto a due facce', `Ogni stanza ha un fronte e un retro. Le <b>Leve</b> aprono un passaggio e rimescolano i corridoi; lo <b>Specchio</b> capovolge l'intera mappa mostrando le stanze del retro, o ti lascia sbirciare avanti. Le stanze lontane sono nascoste: scegli la strada guardando anche gli echi ⟲ dell'altra faccia.`],
       ['Mappa, Cultisti e Imboscata', `Nodi speciali: 🔥 Élite (nemico potenziato, draft 1 su 5 e Cura 8 PV al tuo eroe), ❓ Evento ignoto (aiuto, rischio o battaglia), 🗝️ Tesoro Maledetto (draft 1 su 4, Aza +4). La mappa ha corsie e bivi: ogni nodo porta ai nodi collegati della riga successiva, fino al Portone del Castello. 🩸 I Cultisti inseguono: avanzano a ogni tuo passo e di uno in più se ti fermi a riposare (ogni nodo che non è un combattimento). Se uno ti raggiunge scatta l'<b>Imboscata</b>: puoi combattere (perdi l'azione del nodo e parti in svantaggio) oppure tentare la <b>fuga</b>, un minigioco a tessere scorrevoli in stile gioco del 15: collega lo Scriba all'Ingresso e poi all'Uscita senza unire la sua strada a quella dei Cultisti. Con Follia ≥ 50 le tessere con ingranaggio ruotano a ogni mossa; con Aza oltre 70 la <b>Nebbia</b> nasconde le tessere lontane (vedi la scheda «Follia, Aza e Nebbia»). Se riesci a fuggire eviti lo scontro e mantieni l'azione del nodo. Se vinci lo respingi e ottieni un bottino d'élite. Con Aza oltre 70 la Nebbia nasconde il tipo delle stanze della tappa successiva, ma non i Cultisti. La rarità dei nodi sale con la profondità, la Follia e l'Aza: i combattimenti epici sono élite.`],
       ['Ricercato (👁 0–5)', `Più ostacoli il Culto, più il Culto si accanisce. Gli occhi salgono quando abbatti un'élite, ogni 3 scontri vinti e quando respingi un Cultista; scendono alla Sorgente della Purificazione e quando capovolgi la mappa. Con più occhi: Cultisti in più alle tue spalle, passi più rapidi (da 3 occhi), imboscate più dure ma con bottino più ricco, nemici più robusti e, dopo ogni stanza, <b>sabotaggi</b> (corridoio murato, furto di valute, carta maledetta, Aza). A 5 occhi ti dà la caccia l'Inquisitore Cremisi. Passa il mouse sugli occhi per leggere gli effetti del livello attuale e del prossimo.`],
       ['Tessuto della Realtà (Editti a blocchi)', `Ogni Editto è una frase di tre blocchi: <b>[QUANDO]</b> + <b>[SOGGETTO]</b> + <b>[EFFETTO]</b>, ad esempio «Quando giochi un MOSTRO, +1 Riserva». Al Santuario carichi un modello nell'editor e puoi sostituire un blocco con uno di quelli sbloccati (clic o trascinamento), cambiando il tipo di carta, l'effetto o il momento. Vedi sempre la frase risultante e la <b>potenza</b> (⚡): se supera quella che il «Quando» regge, o se mischi effetti continui con trigger sbagliati, non puoi confermare. Al massimo ${RULE_MAX} regole attive; ognuna scatta al più una volta per turno e il motore di combattimento le legge direttamente (inizio scontro, inizio/fine turno, carta giocata, bonus continui). I blocchi si sbloccano con le <b>Prove del Sigillo</b> (Santuario e Calderone): riordina i glifi, bilancia le pietre tra Follia e Riserva, ricomponi la frase proibita. Vittoria: 2 blocchi e 1 <span class="bn">🔯</span>; parziale: 1 blocco; fallimento: Follia +4 e Aza +4.`]]],
     ['Progressione', [['Difficoltà e Talenti', `${rulesDiff()}`],
       ['Patti e progressi', `La <b>prima run</b> è guidata: il primo scontro è facile e spiegato passo passo, Ricercato e gradi alti sono spenti. Dalla seconda, a inizio run puoi stringere un <b>Patto</b> con il Necronomicon: un vantaggio in cambio di un costo per tutta la run. Le vittorie (salvate solo su questo browser) sbloccano nuovi Patti e fanno partire la run con più blocchi del Tessuto. La run si salva da sola: dal titolo premi «Continua run».`],
-      ['Finali', `La run finisce con una <b>vittoria</b> (sconfiggi la Pagina Bianca) o una <b>sconfitta</b> (PV a 0 → «Pagina Bianca»; Follia a 100 → «Pagina Strappata dalla Follia»; Aza a 100 → «Pagina Divorata dall'Aza»; tempo scaduto → «Pagina Fuori Tempo»). Vincendo, il finale dipende da come hai giocato: <b>Pagina Lucida</b> (Follia finale ≤ 25 e picco ≤ 45), <b>Pagina Folle</b> (picco di Follia ≥ 75), <b>Pagina Divorata</b> (Aza finale ≥ 60), <b>Pagina dei Poteri</b> (almeno 6 scariche di termometro, di cui 2 di livello 3), <b>Pagina Fusa</b> (almeno 3 carte multi-Runa nel mazzo); altrimenti <b>Pagina Scritta</b>. Il riepilogo mostra anche i «quasi-finali» mancati per poco.`],
+      ['Modalità Infinita (sperimentale)', `Dopo aver sconfitto la Pagina Bianca scegli: <b>concludere</b> la run (finale e Frammenti) oppure <b>continuare</b>. Puoi anche avviarla dal riepilogo finale con il pulsante <b>∞ Prova Endless</b>: lo stesso mazzo prosegue e la vittoria e i Frammenti già ottenuti non si contano due volte.<br><b>Ogni ciclo</b>: mappa nuova (8 tappe e un boss), un <b>draft di 4 carte rare</b>, un respiro (Follia −8, Aza −15, +30 PV, +4 <span class="bn">🖋️</span> +2 <span class="bn">🦴</span> +1 <span class="bn">🔯</span>), i Cultisti ripartono lontani alle tue spalle (il Ricercato resta com'è). Se era la prima run guidata, gli aiuti finiscono qui.<br><b>Difficoltà</b>: a ogni ciclo i nemici hanno <b>+12% PV</b> in più, <b>+1 ATK ogni 2 cicli</b> (dal 2°) e i gradi delle stanze salgono di mezzo grado per ciclo, con i loro effetti (PV +7% a grado, ATK +1 dal grado 4, bottino migliore). Il boss è sempre la Pagina Bianca.<br><b>Fine</b>: puoi fermarti a ogni boss; se cadi conta come vittoria e il riepilogo indica il ciclo raggiunto. È una modalità <b>sperimentale</b>: numeri e bilanciamento possono cambiare.`],
+      ['Finali', `La run finisce con una <b>vittoria</b> (sconfiggi la Pagina Bianca) o una <b>sconfitta</b> (PV a 0 → «Pagina Bianca»; Follia a 100 → «Pagina Strappata dalla Follia»; Aza a 100 → «Pagina Divorata dall'Aza»; tempo scaduto → «Pagina Fuori Tempo»). Vincendo, il finale dipende da come hai giocato: <b>Pagina Lucida</b> (Follia finale ≤ 25 e picco ≤ 45), <b>Pagina Folle</b> (picco di Follia ≥ 75), <b>Pagina Divorata</b> (Aza finale ≥ 60), <b>Pagina dei Poteri</b> (almeno 6 scariche di termometro, di cui 2 di livello 3), <b>Pagina Fusa</b> (almeno 3 carte multi-Runa nel mazzo); altrimenti <b>Pagina Scritta</b>. Il riepilogo mostra anche i «quasi-finali» mancati per poco e, se hai vinto, il pulsante <b>∞ Prova Endless</b> per continuare.`],
       ['Controlli', `<b>PC</b>: passa il mouse su una carta per la pergamena con la spiegazione; clicca per giocarla o sceglierla. <b>Telefono</b>: tocca una carta per aprirla ingrandita nella pergamena; tieni il telefono in orizzontale. <b>Tasti</b>: <b>G</b> apre/chiude il Glossario, <b>Esc</b> chiude popup e dialoghi o salta il dialogo.`],
       ['Dialoghi', `Il Professore, i Cultisti e le entità del Necronomicon parlano prima degli scontri importanti e durante il combattimento (fumetti sopra i ritratti). Con Esc o «Salta» puoi saltare i dialoghi.`],
       ['Glossario e icone', `Il pulsante con il libro in basso a destra (o il tasto <b>G</b>) apre sempre il glossario di keyword, stati e regole, con ricerca. Le carte e le creature mostrano piccole icone per ogni keyword o stato: passaci sopra per la spiegazione o cliccale per aprire la voce nel glossario.`]]]
@@ -3641,19 +3693,25 @@ function fuseKind(ra, rb) {
 const stripEco = t => (t || '').replace(/\bEco(?::[^.]*)?\.\s*/g, '').trim();
 const ecoTxt = n => n ? (n === 1 ? 'Eco: alla giocata pesca 1 carta.' : `Eco: alla giocata pesca ${n} carte.`) : '';
 const impOk = (rc, rs) => CARDS[rc.id].t === 'c' && CARDS[rs.id].t === 's';
+/** Impeto/Egida da mutazione o da glifo che non stanno nello slot del glifo della carta fusa: restano come flag (nessun effetto va perso). */
+function xGlyphs(main, cards) {
+  const has = k => cards.some(x => x.glyph === k || x[k + 'X']);
+  return { impetoX: has('impeto') && main !== 'impeto', egidaX: has('egida') && main !== 'egida' };
+}
 /** Specifica numerica (salvabile) della carta fusa: le statistiche includono già potenziamenti e incisioni delle carte originali. */
 function fuseSpec(ra, rb, kind) {
-  const a = baseEff(ra), b = baseEff(rb), sp = { kind, a: ra.id, b: rb.id };
+  const a = { ...baseEff(ra) }, b = { ...baseEff(rb) }, sp = { kind, a: ra.id, b: rb.id };
+  if (ra.st) a.cost = Math.max(0, a.cost - 1); if (rb.st) b.cost = Math.max(0, b.cost - 1);   // il +1 Mana di Macchiata si riapplica alla carta fusa (che resta Macchiata): non contarlo due volte
   if (kind === 'cc') {
     const hi = (x, y) => Math.max(x, y) + Math.ceil(Math.min(x, y) / 2);
     Object.assign(sp, { n: `${wordOf(a.n)}-${wordOf(b.n)}`.slice(0, 22), atk: hi(a.atk, b.atk), hp: hi(a.hp, b.hp), cost: Math.min(10, Math.max(a.cost, b.cost) + 1 + Math.floor(Math.min(a.cost, b.cost) / 3)),
-      glyph: a.glyph || b.glyph || null, eco: Math.min(3, (a.eco || 0) + (b.eco || 0)), ur: [...new Set([...(a.ur || []), ...(b.ur || [])])].slice(0, 2), drain: !!(a.drain || b.drain), twice: !!(a.twice || b.twice), kwPar: !!(a.kwPar || b.kwPar), res: Math.max(a.res || 0, b.res || 0),
+      glyph: a.glyph || b.glyph || null, ...xGlyphs(a.glyph || b.glyph, [a, b]), eco: Math.min(3, (a.eco || 0) + (b.eco || 0)), ur: [...new Set([...(a.ur || []), ...(b.ur || [])])].slice(0, 2), drain: !!(a.drain || b.drain), twice: !!(a.twice || b.twice), kwPar: !!(a.kwPar || b.kwPar), res: Math.max(a.res || 0, b.res || 0),
       blood: Math.max(a.blood || 0, b.blood || 0), disc: Math.max(a.disc || 0, b.disc || 0), fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0) });
   } else if (kind === 'ss') {
     Object.assign(sp, { n: `${wordOf(a.n)} & ${wordOf(b.n)}`.slice(0, 24), cost: Math.max(2, a.cost + b.cost - (Math.min(a.cost, b.cost) >= 2 ? 1 : 0)), fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0), res: Math.max(a.res || 0, b.res || 0), blood: Math.max(a.blood || 0, b.blood || 0), disc: Math.max(a.disc || 0, b.disc || 0) });
   } else {
     Object.assign(sp, { n: `${a.n} Impiantato`.slice(0, 26), atk: a.atk, hp: a.hp, cost: Math.min(10, a.cost + Math.max(1, Math.ceil(b.cost / 2))),
-      glyph: a.glyph || null, eco: a.eco || 0, ur: a.ur || [], drain: !!a.drain, twice: !!a.twice, kwPar: !!a.kwPar, res: a.res || 0, blood: a.blood || 0, disc: a.disc || 0, fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0) });
+      glyph: a.glyph || null, ...xGlyphs(a.glyph, [a]), eco: a.eco || 0, ur: a.ur || [], drain: !!a.drain, twice: !!a.twice, kwPar: !!a.kwPar, res: a.res || 0, blood: a.blood || 0, disc: a.disc || 0, fol: (a.fol || 0) + (b.fol || 0), aza: (a.aza || 0) + (b.aza || 0) });
   }
   return sp;
 }
@@ -3694,7 +3752,7 @@ function buildFused(key, sp) {
     d.mx = mergeMx(A.mx, B.mx, 'ss', A, B);
   } else {
     Object.assign(d, { atk: sp.atk, hp: sp.hp });
-    ['glyph', 'eco', 'drain', 'twice', 'kwPar'].forEach(f => { if (sp[f]) d[f] = sp[f]; });
+    ['glyph', 'eco', 'drain', 'twice', 'kwPar', 'impetoX', 'egidaX'].forEach(f => { if (sp[f]) d[f] = sp[f]; });
     if (sp.ur && sp.ur.length) d.ur = sp.ur;
     if (d.glyph === 'ultimo') { d.ur = [...new Set([...(d.ur || []), 'face2'])]; delete d.glyph; }   // salvataggi vecchi: Ultimo Respiro era un glifo
     if (d.glyph === 'eco') { d.eco = (d.eco || 0) + 1; delete d.glyph; }   // salvataggi vecchi: Eco era un glifo
@@ -3711,7 +3769,8 @@ function fusePreview(ra, rb, kind, back, done) {
   const sp = fuseSpec(ra, rb, kind), cost = kind === 'imp' ? IMP_COST : FUSE_COST;
   const d = buildFused('fz_tmp', sp);
   const o = modal(`<h2>${kind === 'imp' ? 'Impianto' : 'Fusione'}</h2><p>${kind === 'imp' ? `${CARDS[ra.id].n} riceve l'effetto di ${CARDS[rb.id].n}.` : `${CARDS[ra.id].n} e ${CARDS[rb.id].n} diventano una carta sola.`}</p>
-    <div class="deckgrid"><div class="tile">${face(d, { cls: 'fc', info: 'id:fz_tmp' })}</div></div>
+    <div class="deckgrid"><div class="tile">${face(d, { cls: 'fc', info: 'id:fz_tmp', st: (ra.st || rb.st) ? 'macchiata' : null })}</div></div>
+    <p class="updiff">${kind === 'imp' ? `Costo carta ${CARDS[ra.id].cost} → ${d.cost} · Follia e Aza si sommano · mantiene le soglie di Follia di ${CARDS[ra.id].n}` : kind === 'cc' ? `ATK/PV: la maggiore + metà della minore · Costo ${CARDS[ra.id].cost} e ${CARDS[rb.id].cost} → ${d.cost} · Eco sommati (max 3) · glifi e parole-chiave uniti · Follia e Aza si sommano · soglie di Follia unite` : `Si lanciano insieme · Costo ${CARDS[ra.id].cost} e ${CARDS[rb.id].cost} → ${d.cost} · Eco sommati (max 3) · Follia e Aza si sommano · soglie di Follia unite`}${(ra.st || rb.st) ? ' · resta Macchiata (+1 Mana)' : ''}.</p>
     <p class="wal">Costo: ${costHtml(cost)} · le due carte originali escono dal mazzo. Hai ${walHtml()}.</p>
     <div class="brow"><button class="btn" id="mback">Indietro</button><button class="btn" id="fzgo" ${canPay(cost) ? '' : 'disabled'}>Conferma</button></div>`, true);
   $('#mback').onclick = back;
@@ -3740,14 +3799,14 @@ function nodeCalderone() {
   const canI = RUN.deck.some(r => RUN.deck.some(x => x !== r && impOk(r, x))) && RUN.deck.length > START.minDeck && canPay(IMP_COST);
   const canG = RUN.deck.some(r => !r.gr) && canPay(GRAFT_COST);
   const opts = [
-    { t: 'Fusione', d: `${costHtml(FUSE_COST)} · Due creature (statistiche sommate, effetti uniti) o due incantesimi compatibili (si lanciano insieme) diventano una carta sola.`, dis: !canF, fn: () => fuseFlow('fuse') },
-    { t: 'Impianto', d: `${costHtml(IMP_COST)} · Un incantesimo si impianta su una creatura e diventa il suo effetto di Evocazione (bersaglio automatico).`, dis: !canI, fn: () => fuseFlow('imp') },
+    { t: 'Fusione', d: `${costHtml(FUSE_COST)} · Due creature (ATK e PV: il valore maggiore + metà del minore; effetti uniti) o due incantesimi compatibili (si lanciano insieme) diventano una carta sola. Vedi l'anteprima prima di confermare.`, dis: !canF, fn: () => fuseFlow('fuse') },
+    { t: 'Impianto', d: `${costHtml(IMP_COST)} · Un incantesimo si impianta su una creatura e diventa il suo effetto di Evocazione (bersaglio automatico); la creatura costa di più (metà del costo dell'incantesimo, min 1) e ne somma Follia e Aza.`, dis: !canI, fn: () => fuseFlow('imp') },
     { t: 'Mutazione', d: `${costHtml(GRAFT_COST)} · Scegli una carta e una di 3 mutazioni casuali: ali, zanne, occhi extra, Seme Folle (soglie di Follia anticipate)…`, dis: !canG, fn: graftFlow },
   ];
   if (!canF && !canI && !canG) opts.push(consolation(nodeDone, 'Il Calderone è freddo per te.'));
   opts.push(puzzleOpt(() => nodeCalderone()));                           // rituale: una Prova del Sigillo per sbloccare blocchi del Tessuto
   opts.push({ t: 'Lascia', d: 'Prosegui.', fn: nodeDone });
-  const body = () => options('Calderone della Fusione', `Hai ${walHtml()}. Le carte fuse mantengono le soglie di Follia di entrambe.`, opts);
+  const body = () => options('Calderone della Fusione', `Hai ${walHtml()}. Le Fusioni uniscono le soglie di Follia delle due carte; l\'Impianto mantiene quelle della creatura.`, opts);
   seenDlg('calderone') ? body() : dialog(LINES.calderone, body);
 }
 
@@ -3988,7 +4047,7 @@ function renderPick() {
   $('#talBtn').innerHTML = `Talenti · ${fragGet()} ✦`;
   const sv = loadSave(), c = $('#contBtn');
   c.style.display = sv ? '' : 'none';
-  if (sv) c.textContent = `Continua run (tappa ${Math.min(sv.stage + 1, sv.levels.length)}/${sv.levels.length} · ${sv.runes.map(r => GOD[r].sin).join(', ')})`;
+  if (sv) c.textContent = `Continua run (${sv.cyc ? '∞ ciclo ' + sv.cyc + ' · ' : ''}tappa ${Math.min(sv.stage + 1, sv.levels.length)}/${sv.levels.length} · ${sv.runes.map(r => GOD[r].sin).join(', ')})`;
   document.body.dataset.portal = 'none';
 }
 /* ---- Pacchetti tematici: 3 scelte (una per Runa) + 1 Fusione multi-Runa, 4 carte ciascuno. Si può riscegliere la stessa Runa (3/0/0, 2/1/0, 1/1/1) ---- */
@@ -4193,7 +4252,7 @@ function confirmDeck() {
 /* ---- Guida rapida (prima run) ---- */
 function quickGuide(done) {
   const st = [
-    ['🗺', 'Il labirinto', 'Scegli una stanza per riga: scontri, riposi, Calderone per fondere le carte, Scriptorium per potenziarle. Vincendo guadagni Inchiostro, Ossa e Sigilli.'],
+    ['🗺', 'Il labirinto', 'Scegli una stanza per riga: scontri, riposi, Calderone (fondi due carte, impianta un incantesimo su una creatura o applica una mutazione), Scriptorium (alza di un grado una carta o copiala). Vincendo guadagni Inchiostro, Ossa e Sigilli: prima di confermare vedi sempre l\'anteprima della carta.'],
     ['🧵', 'Più avanti', 'Le prime run sono durissime: ogni run, anche persa, ti dà Frammenti da spendere nei Talenti permanenti. Dalla prossima run: Patti, Ricercato (il Culto ti dà la caccia), gradi di rarità e il Tessuto della Realtà con le Prove del Sigillo.']];
   let i = 0;
   const paint = () => { const [ic, h, t] = st[i];
@@ -4321,6 +4380,7 @@ document.addEventListener('click', e => {
   if (t.closest('#toMap')) return winCombat();
   if (t.closest('#ambGo')) return startCombat('ambush');
   if (t.closest('#ambRun')) return ambushEscape();
+  if (t.closest('#endlessGo')) return startEndless();
   if (t.closest('#again')) return resetToPick();
   if (t.closest('#tbtn')) { closeModal(); G = null; RUN = null; return showTalents(); }
   const nd = t.closest('[data-node]'); if (nd && RUN && !G) return enterNode(+nd.dataset.node);
@@ -4393,7 +4453,7 @@ function fit() {
      s.setProperty('--W', VIEW.w.toFixed(2) + 'px'); s.setProperty('--H', VIEW.h.toFixed(2) + 'px');
     document.body.classList.toggle('narrow', VIEW.w < 860); };       // finestre strette: il draft impila lista e anteprima
   document.body.classList.toggle('compact', compact);
-  const base = clamp(compact ? Math.min(innerWidth / 1100, innerHeight / (scr === 'map' ? 610 : 730)) : Math.min(innerWidth / 1280, innerHeight / 800), .4, 1.3);
+  const base = clamp(compact ? Math.min(innerWidth / 1100, innerHeight / (scr === 'map' ? 610 : 730)) : scr === 'map' ? Math.min(innerWidth / 1280, Math.max(innerHeight / 800, .9)) : Math.min(innerWidth / 1280, innerHeight / 800), .4, 1.3);   // desktop, mappa: la scala dipende dalla larghezza (con un minimo), se non ci sta in altezza la mappa scorre
   apply(base);
   if (scr === 'pick' || scr === 'build' || scr === 'talents') {          // schermate di testo: scala più grande possibile senza sbordare né scorrere
     const el = $('#' + scr), inner = () => scr === 'build' ? ['#bgrid', '#bprev .pvtop'].map(q => $(q)).filter(Boolean) : scr === 'talents' ? [document.querySelector('.tl-cols'), ...document.querySelectorAll('.tl-col')].filter(Boolean) : [];
