@@ -783,6 +783,8 @@ body[data-mad="2"] .necro .eye,body[data-mad="3"] .necro .eye{filter:drop-shadow
 
 /* ---- Labirinto a due facce ---- */
 #map{gap:6px}#map h1{font-size:30px;white-space:nowrap}.mtop{gap:14px;flex-wrap:nowrap;justify-content:space-between;padding:0 6px}.mtop .btn{padding:7px 14px;font-size:calc(13px*var(--tz,1));white-space:nowrap}.mtop .mstats{flex:1;font-size:calc(13px*var(--tz,1));min-width:0}.mtop .wal{flex:none}
+/* telefono in orizzontale: titolo+bottoni+statistiche non stanno su una riga (a 568px le statistiche andavano a capo una parola per riga e "Concludi run" usciva dallo schermo) -> le statistiche vanno su una riga propria sotto */
+body.compact .mtop{flex-wrap:wrap;row-gap:0;justify-content:center}body.compact .mtop .mstats{flex:1 1 100%;order:3;font-size:calc(11.5px*var(--tz,1));line-height:1.25}body.compact .mtop .btn{padding:5px 12px;font-size:calc(12px*var(--tz,1))}
 .mapgrid .ed{stroke:#2e2150;stroke-width:6}.mapgrid .ed.taken{stroke:var(--crema);stroke-width:5}.mapgrid .ed.live{stroke:#b89bff;stroke-width:5}
 .mapgrid .ed.ghost{stroke:#c9a2ff55;stroke-width:3;stroke-dasharray:2 8}
 .mapgrid .node{padding:2px 6px;border-radius:10px;gap:0}.mapgrid .node .ic{font-size:calc(17px*var(--tz,1))}.mapgrid .node b{font-size:calc(12.5px*(1 + (var(--tz,1) - 1)*.5))}.mapgrid .node .bdg i{font-size:10.5px;padding:0 5px}
